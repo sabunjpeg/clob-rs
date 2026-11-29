@@ -13,7 +13,8 @@ def quantile(values, probability):
 
 
 def distribution(values):
-    return {f"p{q}": quantile(values, q / 100) for q in (50, 95, 99)}
+    ordered = sorted(values)
+    return {f"p{q}": ordered[math.ceil(q * len(ordered) / 100) - 1] for q in (50, 95, 99)}
 
 
 def backlog_curve(intervals, begin, end):
