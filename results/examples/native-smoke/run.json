@@ -1,0 +1,146 @@
+{
+  "command": [
+    "cargo",
+    "run",
+    "--release",
+    "--locked",
+    "-p",
+    "clob-rs-bench",
+    "--",
+    "--config",
+    "experiments/native-smoke.json"
+  ],
+  "config": {
+    "profile": {
+      "batch_size": 64,
+      "initial_book_size": 256,
+      "mix_percent": {
+        "aggressive": 20,
+        "cancel": 30,
+        "passive": 50
+      },
+      "operations": 10000
+    },
+    "repetitions": 3,
+    "seeds": [
+      41
+    ],
+    "warmups": 1
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "available_cpus": 4,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max_bytes": "17179869184",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "git_dirty": false,
+    "git_revision": "57ee178f70fbb6ec476c814d565b563d25f6c276",
+    "host_memory_total": "18440100 kB",
+    "kernel": "Linux 6.18.57",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "profile": "release",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "source_sha256": "7ac4100ced63d46d63b4dee9718652dc0be8b02a1b680026cd9f2f5cf58eacef"
+  },
+  "format_version": 1,
+  "latency_samples": 0,
+  "measurement": "sequential in-memory execute + ordered receipt collection; preallocated outer receipt vector; includes engine/fill allocations; no per-operation clock",
+  "seeds": [
+    {
+      "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+      "policy": "stable-cancels-first/v1",
+      "runs": [
+        {
+          "accepted_commands_per_second": 3540696.589565638,
+          "attempted_commands_per_second": 3540696.589565638,
+          "counts": {
+            "accepted_placements": 7000,
+            "attempted_commands": 10000,
+            "completed_commands": 10000,
+            "failed_cancellations": 0,
+            "filled_lots": 2000,
+            "fills": 2000,
+            "rejected_commands": 0,
+            "rejected_placements": 0,
+            "rejections_by_reason": {},
+            "submitted_gtc": 5000,
+            "submitted_ioc": 2000,
+            "successful_cancellations": 3000,
+            "successful_commands": 10000
+          },
+          "elapsed_ns": 2824303,
+          "final_resting_orders": 1460,
+          "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+          "initial_resting_orders": 256,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+          "repetition": 1
+        },
+        {
+          "accepted_commands_per_second": 3422500.8898502314,
+          "attempted_commands_per_second": 3422500.8898502314,
+          "counts": {
+            "accepted_placements": 7000,
+            "attempted_commands": 10000,
+            "completed_commands": 10000,
+            "failed_cancellations": 0,
+            "filled_lots": 2000,
+            "fills": 2000,
+            "rejected_commands": 0,
+            "rejected_placements": 0,
+            "rejections_by_reason": {},
+            "submitted_gtc": 5000,
+            "submitted_ioc": 2000,
+            "successful_cancellations": 3000,
+            "successful_commands": 10000
+          },
+          "elapsed_ns": 2921840,
+          "final_resting_orders": 1460,
+          "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+          "initial_resting_orders": 256,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+          "repetition": 2
+        },
+        {
+          "accepted_commands_per_second": 3258942.538325164,
+          "attempted_commands_per_second": 3258942.538325164,
+          "counts": {
+            "accepted_placements": 7000,
+            "attempted_commands": 10000,
+            "completed_commands": 10000,
+            "failed_cancellations": 0,
+            "filled_lots": 2000,
+            "fills": 2000,
+            "rejected_commands": 0,
+            "rejected_placements": 0,
+            "rejections_by_reason": {},
+            "submitted_gtc": 5000,
+            "submitted_ioc": 2000,
+            "successful_cancellations": 3000,
+            "successful_commands": 10000
+          },
+          "elapsed_ns": 3068480,
+          "final_resting_orders": 1460,
+          "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+          "initial_resting_orders": 256,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+          "repetition": 3
+        }
+      ],
+      "seed": 41,
+      "summary": {
+        "measured_repetitions": 3,
+        "pooled_accepted_commands_per_second": 3403435.4050082457,
+        "pooled_attempted_commands_per_second": 3403435.4050082457,
+        "total_elapsed_ns": 8814623
+      },
+      "trace": "trace-41.json",
+      "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3",
+      "untimed_warmups": 1
+    }
+  ],
+  "status": "complete"
+}
