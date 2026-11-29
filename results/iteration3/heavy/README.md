@@ -32,7 +32,7 @@ Points show medians over three trace seeds. On the left each seed contributes it
 
 All real trials used four optimized QUIC validator processes on the same four logical CPUs, a real sequential CLOB inside each validator, 16 warm-up heights and 128 measured heights over a 2.586-second offered window. A result counted as verified after three distinct validators observed both its native execution and the signed ordered anchor at h+3. The offline verifier reconstructed every command, ordered receipt, state commitment and actual consecutive-view certificate witness. The independent operator audited all 64 declared trials, including the original partial prefix. Time quantiles rely on local monotonic clocks. Startup, drained finality, short-window throughput, readiness failures and per-node vote chronology remain separately observable. The two collections reuse the same cloud machine, optimized binary and library. They do not establish sustainable or wide-area performance. [Input hashes and trial order](primary/plan.json) · [Primary signed audits](primary/audits) · [Independent evidence](../heavy-independent) · [Commands for rebuilding, collection and figures](../../../experiments/iteration3/heavy/README.md)
 
-To rebuild from the committed archives, extract each trial into the directory containing its panel's plan. The public archives hold only rosters, certificate histories, events, arrivals, run settings and failure logs. Use the independent directory's witness JSON or rerun the offline audit. The figure and tables accept compressed native observations directly.
+To rebuild from the committed archives, extract each trial into the directory containing its panel's plan. The public archives hold only rosters, certificate histories, events, arrivals, run settings and failure logs. The reducer reads the committed independent witness archives and compressed native observations directly. Comparing its output with the tracked analysis directory checks both the tables and figures.
 
 ```bash
 P=experiments/iteration3/heavy
@@ -46,6 +46,10 @@ for panel in primary repeat holdout; do
   cp "$origin/plan.json" "$SCRATCH/$panel/"
   for archive in "$origin"/*.tar.gz; do tar -xzf "$archive" -C "$SCRATCH/$panel"; done
 done
-# For an independent archive without full witness JSON, recreate it from the
-# fixed plan, generated bodies and BLS checker using the linked replay runbook.
+python3 -B "$P/reduce.py" "$SCRATCH/figures" \
+  --panel "$SCRATCH/primary" "$D/primary/audits" \
+  --panel "$SCRATCH/repeat" "$I/audit/repeat-witnesses.json.gz" \
+  --panel "$SCRATCH/holdout" "$I/audit/holdout-witnesses.json.gz" \
+  --native primary "$D/primary/native" --native repeat "$I/native"
+diff -rq "$D/analysis" "$SCRATCH/figures"
 ```

@@ -77,6 +77,12 @@ def reduce_panel(root, audits):
     if plan["trials"] != make_plan(panel):
         raise ValueError("unexpected panel order or membership")
     rows, failures, nodes = [], [], []
+    witness_map = None
+    if audits.is_file():
+        with gzip.open(audits, "rt") as source:
+            witness_map = json.load(source)
+        if set(witness_map) != {t["key"] for t in plan["trials"]}:
+            raise ValueError("witness archive does not match trial plan")
     for trial in plan["trials"]:
         key = trial["key"]
         path = root / key
@@ -87,7 +93,7 @@ def reduce_panel(root, audits):
                 or report["worker_delay_us"] != 1000 * trial["sleep_ms"] or report["restart"]
                 or len(report["affinity"]) != 4):
             raise ValueError(f"trial differs from frozen configuration: {key}")
-        audit = json.loads((audits / (key + ".json")).read_bytes())
+        audit = json.loads((audits / (key + ".json")).read_bytes()) if witness_map is None else witness_map[key]
         if report["status"] == "failed":
             if audit.get("original_status") != "failed" or audit["error"] != report["error"]:
                 raise ValueError(f"missing signed failed-prefix audit: {key}")
