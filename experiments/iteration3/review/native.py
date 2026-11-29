@@ -67,7 +67,7 @@ def main():
     with a.report.open("x") as out:
         try:
             for n in SIZES:
-                for seed in SEEDS:
+                for seed in (*SEEDS, 827) if n in (32, 1024) else SEEDS:
                     directory=a.fresh_inputs/f"{seed}-{HEIGHTS}-{n}"
                     prepare(directory,seed,HEIGHTS,n)
                     report["cases"].append(check_input(lib,directory))
