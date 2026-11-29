@@ -108,7 +108,10 @@ def main():
     p.add_argument('probe');p.add_argument('measure');p.add_argument('schedule')
     p.add_argument('--adapter',type=Path,default=ROOT/'experiments/evm/markets/adapter.py')
     p.add_argument('--generator',type=Path,default=ROOT/'experiments/scheduling/generate.py')
+    p.add_argument('--check-fixture', type=Path, help='include a directed v2 fixture in the correctness gate')
     args=p.parse_args()
+    if args.check_fixture and args.phase != 'check':
+        p.error('--check-fixture is only valid in the correctness phase')
     sdk=module('abi_v2',args.adapter)
     generator=module('schedule_generator',args.generator)
     bins={k:str(Path(getattr(args,k)).resolve()) for k in ('probe','measure','schedule')}
@@ -133,8 +136,14 @@ def main():
             scenarios=list(generator.SCENARIOS) if args.phase=='check' else CASES
             cells=[(scenario,seed) for scenario in scenarios for seed in SEEDS]
             rng.shuffle(cells)
+            if args.check_fixture:
+                cells.append(('directed', None))
             for scenario,seed in cells:
-                path=folder/'trace.json';generator.write_trace(path,scenario,seed)
+                path=folder/'trace.json'
+                if scenario == 'directed':
+                    path.write_bytes(args.check_fixture.read_bytes())
+                else:
+                    generator.write_trace(path,scenario,seed)
                 trace=json.loads(path.read_bytes());payload=sdk.prepare(trace,contract)
                 reference=call([bins['schedule'],'replay',str(path),'seq','1'])
                 assert sha(path) == reference['trace_sha256']
