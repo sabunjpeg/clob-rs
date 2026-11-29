@@ -1,0 +1,26 @@
+name: Monad signed evidence
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the offline signer verifier
+        run: |
+          cargo fmt --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml -- --check
+          cargo clippy --locked --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml -- -D warnings
+          cargo build --release --locked --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml
+      - name: Check archived signatures, application roots and outage chronology
+        run: |
+          python3 -m venv "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify/bin/pip" install blake3==1.0.8 eth-account==0.13.7 coincurve==21.0.0
+          source "$RUNNER_TEMP/verify/bin/activate"
+          checker=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+          python -B experiments/iteration3/c-audit/test_wal.py
+          python -B experiments/iteration3/c-audit/test_proofs.py "$checker"
+          mkdir "$RUNNER_TEMP/monad-qualification"
+          tar -xzf results/iteration3/c-audit/independent-public.tar.gz -C "$RUNNER_TEMP/monad-qualification"
+          python -B experiments/iteration3/c-audit/audit.py "$RUNNER_TEMP/monad-qualification/certificates" \
+            results/iteration2/consensus/qualification/inputs "$checker" > "$RUNNER_TEMP/audit.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' \
+            "$RUNNER_TEMP/audit.json" results/iteration3/c-audit/independent-qualification.json
