@@ -28,7 +28,7 @@ case "$profile" in
     release) output=release ;;
     *) echo "CLOB_BUILD_PROFILE must be dev or release" >&2; exit 2 ;;
 esac
-cargo +1.79.0 build --locked -j1 -p example --profile "$profile"
+cargo +1.79.0 build --locked --jobs "${CLOB_BUILD_JOBS:-1}" -p example --profile "$profile"
 cp "$CARGO_TARGET_DIR/$output/example" "$stage/clob-quic-validator"
 cargo +1.79.0 test --locked -j1 -p hotstuff2 --lib application::tests::reject_bad_application_inputs_and_bound_delayed_work -- --exact
 sha256sum "$stage/clob-quic-validator" "$library" "$source_dir/application.rs" "$source_dir/validator.patch" | tee "$stage/SHA256SUMS"
