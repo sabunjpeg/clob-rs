@@ -6,7 +6,7 @@ use monad_consensus_types::{block::{BlockRange, ConsensusBlockHeader, Optimistic
 use monad_executor_glue::{BlockSyncEvent, LedgerCommand};
 use monad_types::BlockId;
 use serde_json::json;
-use std::{collections::VecDeque, fs::{self,File},io::Write,path::{Path,PathBuf}};
+use std::{collections::{HashSet,VecDeque}, fs::{self,File},io::Write,path::{Path,PathBuf}};
 
 pub fn decode<T:Decodable>(bytes:&[u8])->Result<T>{
     let mut input=bytes;
@@ -30,7 +30,7 @@ pub(crate) fn store(dir:&Path,name:&str,data:&[u8])->Result<()>{
     Ok(())
 }
 
-pub struct Ledger { dir:PathBuf, tip:u64, durable_at_open:u64 }
+pub struct Ledger { dir:PathBuf, tip:u64, durable_at_open:u64, headers_seen:HashSet<BlockId>, bodies_seen:HashSet<ConsensusBlockBodyId> }
 
 impl Ledger{
     pub fn open(dir:&Path)->Result<Self>{
@@ -41,7 +41,7 @@ impl Ledger{
             if name==".writing"{continue}
             durable=durable.max(name.strip_suffix(".json").context("bad finality filename")?.parse()?);
         }
-        Ok(Self{dir:dir.into(),tip:0,durable_at_open:durable})
+        Ok(Self{dir:dir.into(),tip:0,durable_at_open:durable,headers_seen:HashSet::new(),bodies_seen:HashSet::new()})
     }
     pub fn finish_replay(&self)->Result<()>{
         ensure!(self.tip>=self.durable_at_open,"WAL did not reproduce durable finality");
@@ -56,6 +56,8 @@ impl Ledger{
         let body_id=hex::encode(block.get_body_id().0.0);
         store(&self.dir.join("headers"),&id,&alloy_rlp::encode(block.header()))?;
         store(&self.dir.join("bodies"),&body_id,&alloy_rlp::encode(block.body()))?;
+        self.headers_seen.insert(block.get_id());
+        self.bodies_seen.insert(block.get_body_id());
         if finalized{
             let height=block.get_seq_num().0;
             ensure!(height==self.tip+1, "unexpected finalized sequence {} after {}", height,self.tip);
@@ -86,7 +88,7 @@ impl Ledger{
         let mut result=VecDeque::new();
         for _ in 0..range.num_blocks.0 {
             let path=self.dir.join("headers").join(hex::encode(current.0.0));
-            if !path.exists(){return Ok(BlockSyncHeadersResponse::NotAvailable(range));}
+            if !self.headers_seen.contains(&current){return Ok(BlockSyncHeadersResponse::NotAvailable(range));}
             let header:ConsensusBlockHeader<ST,SCT,EPT>=decode(&fs::read(path)?)?;
             ensure!(header.get_id()==current,"corrupt stored header");
             current=header.get_parent_id();
@@ -96,7 +98,7 @@ impl Ledger{
     }
     fn body(&self,id:ConsensusBlockBodyId)->Result<BlockSyncBodyResponse<EPT>>{
         let path=self.dir.join("bodies").join(hex::encode(id.0.0));
-        if !path.exists(){return Ok(BlockSyncBodyResponse::NotAvailable(id));}
+        if !self.bodies_seen.contains(&id){return Ok(BlockSyncBodyResponse::NotAvailable(id));}
         let body:ConsensusBlockBody<EPT>=decode(&fs::read(path)?)?;
         ensure!(body.get_id()==id,"corrupt stored payload");
         Ok(BlockSyncBodyResponse::Found(body))
