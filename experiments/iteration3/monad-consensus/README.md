@@ -14,10 +14,10 @@ cargo build --manifest-path experiments/consensus/native-evaluator/Cargo.toml --
 export LIBRARY_PATH="$(realpath experiments/consensus/native-evaluator/target/release)"
 export LD_LIBRARY_PATH="$LIBRARY_PATH"
 cd /tmp/monad-pinned
-cargo +1.97.1 build --offline -j1 -p clob-monad-harness
+cargo +1.97.1 build --locked --offline -j1 -p clob-monad-harness
 ```
 
-The first Cargo invocation adds the harness package to the upstream workspace lock. Record and retain the generated lock and the exact dynamic library and binary hashes. Set `CARGO_TARGET_DIR` to reuse a dependency cache. The cloud qualification and optimized run records state the actual profile and flags. When dependencies are not cached, provision the packages in the upstream lock before using the offline build command.
+Staging applies the frozen harness-only addition to the upstream Cargo lock. Record the exact dynamic library and binary hashes. Set `CARGO_TARGET_DIR` to reuse a dependency cache. The cloud qualification and optimized run records state the actual profile and flags. When dependencies are not cached, provision the packages in the upstream lock before using the offline build command.
 
 The external controller allocates four endpoints and writes `peers.json`, an array of four IPv4-loopback address/port strings. Run `clob-monad keygen CLUSTER` once. The command creates `roster.json` and four local seed files under `nodeN/identity`. The public-keys document is index ordered. Each node validates its own keys against its listed member. Each native application requires its own manifest and `inbox/`, under `nodeN/app/`. Start each actor with `clob-monad run CLUSTER INDEX`. Set `CLOB_MONAD_DELTA_MS` to the experimental pacemaker parameter (default 50 ms). The executor uses a real-time timestamp update every ten milliseconds and upstream-generated vote and pacemaker timers.
 

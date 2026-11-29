@@ -28,6 +28,12 @@ def main():
     changes=subprocess.check_output(["git","-C",source,"diff","HEAD","--name-only"],text=True).splitlines()
     if any(p not in {"Cargo.lock","monad-execution"} for p in changes):
         raise ValueError(f"Unexpected tracked upstream source changes: {changes}")
+    patch=HERE/"dependencies.patch"
+    diff=subprocess.check_output(["git","-C",source,"diff","HEAD","--","Cargo.lock"])
+    if not diff:
+        subprocess.run(["git","-C",source,"apply",str(patch)],check=True)
+    elif diff != patch.read_bytes():
+        raise ValueError("upstream lock differs from the frozen harness-only addition")
     crate=source/"monad-clob-harness"
     (crate/"src").mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE/"Cargo.toml",crate/"Cargo.toml")
