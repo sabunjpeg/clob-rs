@@ -1,0 +1,73 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2529,6 +2529,15 @@
+ version = "0.7.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a1d728cc89cf3aee9ff92b05e62b19ee65a02b5702cff7d5a377e32c6ae29d8d"
++
++[[package]]
++name = "clob-rs-core"
++version = "0.1.0"
++dependencies = [
++ "serde",
++ "serde_json",
++ "sha2",
++]
+ 
+ [[package]]
+ name = "cmake"
+@@ -5294,10 +5303,12 @@
+  "alloy-primitives",
+  "alloy-signer",
+  "alloy-signer-local",
++ "clob-rs-core",
+  "itertools 0.13.0",
+  "monad-chain-config",
+  "monad-consensus-types",
+  "monad-crypto",
++ "monad-eth-block-validator",
+  "monad-eth-testutil",
+  "monad-eth-types",
+  "monad-execution-state-read",
+@@ -5309,6 +5320,7 @@
+  "proptest",
+  "rstest",
+  "serde",
++ "serde_json",
+  "sorted_vector_map",
+  "test-case",
+  "tracing",
+@@ -8608,16 +8620,16 @@
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.148"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3084b546a1dd6289475996f182a22aba973866ea8e8b02c51d9f46b1336a22da"
++version = "1.0.145"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "402a6f66d8c709116cf22f558eab210f5a50187f702eb4d7e5ef38d9a7f1c79c"
+ dependencies = [
+  "indexmap 2.12.1",
+  "itoa",
+  "memchr",
++ "ryu",
+  "serde",
+  "serde_core",
+- "zmij",
+ ]
+ 
+ [[package]]
+@@ -10713,12 +10725,6 @@
+ ]
+ 
+ [[package]]
+-name = "zmij"
+-version = "1.0.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2fc5a66a20078bf1251bde995aa2fdcc4b800c70b5d92dd2c62abc5c60f679f8"
+-
+-[[package]]
+ name = "zstd"
+ version = "0.13.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
