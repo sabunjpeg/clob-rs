@@ -60,7 +60,7 @@ def estimate(table,scenario,base,base_workers,arm,workers,resamples):
 
 def save_csv(path,items):
     with path.open("w",newline="") as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(items[0]))
+        writer=csv.DictWriter(stream,fieldnames=list(items[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(items)
 
@@ -93,7 +93,7 @@ def ablation_figure(items,out):
         ax.set_title(label,loc="left",fontsize=12,fontweight="bold")
         ax.tick_params(length=0)
         for sp in ax.spines.values():sp.set_visible(False)
-    fig.text(.025,.025,"Blue indicates faster replay; red indicates slower replay. Planning, dispatch, validation, fallback, and receipt assembly are included.",fontsize=9)
+    fig.text(.025,.025,"Blue indicates faster replay and red indicates slower replay. Planning, dispatch, validation, fallback, and receipt assembly are included.",fontsize=9)
     save_figure(fig,out/"ablations.svg")
 
 
