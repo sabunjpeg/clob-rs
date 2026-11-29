@@ -417,6 +417,20 @@ def main():
         checks=check_repeat_metrics(rows,args.independent_metrics)
         bc["write_csv"](args.out/"repeat-crosscheck.csv",checks)
         summary+=f"\nThe separate event-level reduction of the eight repeat trials matched {sum(r['checked_fields'] for r in checks)} timing and provenance fields.\n"
+    summary += """
+## Reproduction
+
+With the raw archives restored under `$RAW`, run from the repository root.
+
+```sh
+python3 -B experiments/iteration4/attribution/reduce.py \\
+  --raw "$RAW" --audits results/iteration4/attribution/audits \\
+  --independent-metrics results/iteration4/attribution/independent/metrics.json \\
+  --out "$OUTPUT"
+```
+
+Matplotlib 3.7 or later renders the figure. Adding `--no-figures` regenerates the same CSVs and Markdown using only the Python standard library.
+"""
     (args.out/"summary.md").write_text(summary)
     if not args.no_figures:
         plot(rows,probes,args.out)
