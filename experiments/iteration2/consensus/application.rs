@@ -68,6 +68,7 @@ struct Ledger {
     executed: usize,
     ordered: usize,
     log: File,
+    last_stall: Option<(usize, bool)>,
 }
 struct Task {
     height: usize,
@@ -207,6 +208,7 @@ pub fn init() -> Result<ID> {
         executed: 0,
         ordered: 0,
         log,
+        last_stall: None,
     };
     APP.set(App {
         dir,
@@ -286,7 +288,22 @@ impl App {
             );
         }
         if h == l.entries.len() {
-            let (digest, bytes) = self.body(h)?;
+            let (digest, bytes) = match self.body(h) {
+                Ok(result) => result,
+                Err(error) => {
+                    let missing = error
+                        .downcast_ref::<std::io::Error>()
+                        .map_or(false, |e| e.kind() == std::io::ErrorKind::NotFound);
+                    if l.last_stall != Some((h, missing)) {
+                        l.last_stall = Some((h, missing));
+                        event(
+                            &mut l,
+                            json!({"kind":"body_stalled","height":h,"missing":missing}),
+                        );
+                    }
+                    return Err(error);
+                }
+            };
             while h.saturating_sub(DELAY) > l.executed {
                 let wait = deadline.saturating_duration_since(Instant::now());
                 ensure!(!wait.is_zero(), "delayed result unavailable");
