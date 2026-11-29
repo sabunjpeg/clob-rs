@@ -1,0 +1,83 @@
+{
+  "panel": "repeat",
+  "baseline": "B",
+  "order_seed": 967,
+  "estimates_blocks_s": {
+    "B": 54.84744620475063,
+    "C": 3.282097457179104
+  },
+  "trials": [
+    {
+      "key": "937-4.92-C",
+      "arm": "C",
+      "seed": 937,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "937-68-32"
+    },
+    {
+      "key": "937-4.92-B",
+      "arm": "B",
+      "seed": 937,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "937-68-32"
+    },
+    {
+      "key": "937-3.28-C",
+      "arm": "C",
+      "seed": 937,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "937-48-32"
+    },
+    {
+      "key": "937-3.28-B",
+      "arm": "B",
+      "seed": 937,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "937-48-32"
+    },
+    {
+      "key": "947-3.28-C",
+      "arm": "C",
+      "seed": 947,
+      "rate": 3.28,
+      "restart": true,
+      "heights": 48,
+      "input": "947-48-32"
+    },
+    {
+      "key": "947-3.28-B",
+      "arm": "B",
+      "seed": 947,
+      "rate": 3.28,
+      "restart": true,
+      "heights": 48,
+      "input": "947-48-32"
+    },
+    {
+      "key": "937-1.97-B",
+      "arm": "B",
+      "seed": 937,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "937-32-32"
+    },
+    {
+      "key": "937-1.97-C",
+      "arm": "C",
+      "seed": 937,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "937-32-32"
+    }
+  ]
+}
