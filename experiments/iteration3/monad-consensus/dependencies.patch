@@ -1,0 +1,48 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index d719304..29caefe 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2530,6 +2530,43 @@ version = "0.7.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a1d728cc89cf3aee9ff92b05e62b19ee65a02b5702cff7d5a377e32c6ae29d8d"
+ 
++[[package]]
++name = "clob-monad-harness"
++version = "0.1.0"
++dependencies = [
++ "alloy-consensus",
++ "alloy-eips",
++ "alloy-primitives",
++ "alloy-rlp",
++ "alloy-signer",
++ "alloy-signer-local",
++ "anyhow",
++ "hex",
++ "libc",
++ "monad-blocksync",
++ "monad-bls",
++ "monad-chain-config",
++ "monad-consensus",
++ "monad-consensus-state",
++ "monad-consensus-types",
++ "monad-crypto",
++ "monad-eth-block-policy",
++ "monad-eth-block-validator",
++ "monad-eth-testutil",
++ "monad-eth-types",
++ "monad-execution-state-read",
++ "monad-executor-glue",
++ "monad-node-config",
++ "monad-secp",
++ "monad-state",
++ "monad-types",
++ "monad-validator",
++ "serde",
++ "serde_json",
++ "sha2",
++ "tracing-subscriber",
++]
++
+ [[package]]
+ name = "cmake"
+ version = "0.1.57"

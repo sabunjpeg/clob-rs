@@ -1,5 +1,7 @@
 # Cloud experiment findings
 
+The [second research iteration](iteration2-findings.md) adds paired EIP-7928 measurements, scheduler ablations, four-validator execution-finality experiments, and native MonadBFT integration evidence. The first iteration and its independent repeats are retained below.
+
 These development experiments ran on a single shared AMD EPYC 9V74 Linux host with a quota of four CPU equivalents and 16 GiB. Component comparisons used fresh state, identical canonical inputs and ordered receipt checks. Each primary timing panel held an exclusive slot among the research workers. Another researcher reproduced the comparisons in a clean checkout. The question trackers link the code reviews, CI and open dependencies.
 
 ## RQ1 · Native and EVM execution

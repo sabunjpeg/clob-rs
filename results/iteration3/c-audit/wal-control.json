@@ -1,0 +1,1 @@
+{"valid_samples": 1, "rejected": ["tail_truncation", "different_binding", "wrong_checksum", "empty_frame", "duplicate_sequence"]}

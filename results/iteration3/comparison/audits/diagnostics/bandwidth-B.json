@@ -1,0 +1,124 @@
+{
+  "arm": "B",
+  "case": "bandwidth",
+  "status": "complete",
+  "error": null,
+  "public_roster_sha256": "65c4a5cdfb696413400b8e21af2379573c59a3ecdf93bba58d4a52d5ed2b1493",
+  "input_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "distinct_aggregate_signatures_verified": 22,
+  "verified_tips": [
+    18,
+    18,
+    18,
+    18
+  ],
+  "nodes": [
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 21,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 23,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 21,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 23,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 21,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 23,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 21,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 23,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    }
+  ],
+  "bandwidth": {
+    "unix_window_ns": [
+      1795967287017547313,
+      1795967287642649690
+    ],
+    "successful_calls_in_window": {
+      "sendmmsg": 240
+    },
+    "udp_payload_bytes": [
+      [
+        0,
+        4783,
+        5028,
+        5028
+      ],
+      [
+        4244,
+        0,
+        4487,
+        4487
+      ],
+      [
+        4856,
+        5033,
+        0,
+        5067
+      ],
+      [
+        4865,
+        5042,
+        5076,
+        0
+      ]
+    ],
+    "remote_peer_bytes": 57996,
+    "self_addressed_bytes": 0,
+    "remote_peer_bytes_per_s": 92778.4026007631,
+    "remote_peer_bytes_per_nonempty_block": 3222.0
+  }
+}

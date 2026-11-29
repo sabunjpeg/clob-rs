@@ -1,0 +1,26 @@
+{
+  "panel": "calibration",
+  "baseline": "B",
+  "order_seed": 953,
+  "estimates_blocks_s": {},
+  "trials": [
+    {
+      "key": "907-64-C",
+      "arm": "C",
+      "seed": 907,
+      "rate": 64,
+      "restart": false,
+      "heights": 48,
+      "input": "907-48-32"
+    },
+    {
+      "key": "907-64-B",
+      "arm": "B",
+      "seed": 907,
+      "rate": 64,
+      "restart": false,
+      "heights": 48,
+      "input": "907-48-32"
+    }
+  ]
+}

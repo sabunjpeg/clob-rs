@@ -1,0 +1,314 @@
+{
+  "status": "passed",
+  "mode": "overlap",
+  "argv": [
+    "/workspace/dsr3-monad-assembly/experiments/iteration3/monad-consensus/qualify.py",
+    "/tmp/dsr3-monad-release-frozen",
+    "/workspace/dsr2-native/experiments/consensus/native-evaluator/target/release/libclob_pipeline_eval.so",
+    "/tmp/dsr2-consensus-gate-input",
+    "/tmp/dsr3-monad-q-release",
+    "--controller",
+    "/workspace/dsr3-comparison/experiments/iteration3/comparison/cluster_c.py",
+    "--keep-directory",
+    "/tmp/dsr3-monad-private-release",
+    "--timeout",
+    "45"
+  ],
+  "delay_us": 75000,
+  "monad_delta_ms": 150,
+  "binary_sha256": "13a435a09f4f6c9de4d94510447fb01c7bb62e55377460d7551c6cb3ca4516ba",
+  "library_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "controller_sha256": "da11ca19f4029671b2153e0d75311acf2d9cce7b34de4c4f7dc6d3ba87963156",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "phases": [
+    {
+      "name": "missing_body_observed",
+      "mono_ns": 10612512884453
+    },
+    {
+      "name": "wrong_digest_observed",
+      "mono_ns": 10612516316390
+    },
+    {
+      "name": "four_verified_2",
+      "mono_ns": 10614054127124
+    },
+    {
+      "name": "validator_3_killed",
+      "mono_ns": 10614057425572
+    },
+    {
+      "name": "three_verified_8_while_down",
+      "mono_ns": 10618334079801
+    },
+    {
+      "name": "validator_3_restarted",
+      "mono_ns": 10618335815143
+    },
+    {
+      "name": "four_verified_8_after_recovery",
+      "mono_ns": 10621090408430
+    },
+    {
+      "name": "four_verified_18",
+      "mono_ns": 10626047274945
+    }
+  ],
+  "arrivals": [
+    {
+      "height": 1,
+      "scheduled_ns": 10612516322690,
+      "started_ns": 10612516323401,
+      "delivered_ns": [
+        10612516600789,
+        10612516718786,
+        10612516830965,
+        10612516897235
+      ]
+    },
+    {
+      "height": 2,
+      "scheduled_ns": 10612516899558,
+      "started_ns": 10612516899779,
+      "delivered_ns": [
+        10612516966519,
+        10612517075203,
+        10612517107832,
+        10612517137797
+      ]
+    },
+    {
+      "height": 3,
+      "scheduled_ns": 10612517139219,
+      "started_ns": 10612517139349,
+      "delivered_ns": [
+        10612517220832,
+        10612517302786,
+        10612517424559,
+        10612517457368
+      ]
+    },
+    {
+      "height": 4,
+      "scheduled_ns": 10612517458670,
+      "started_ns": 10612517458780,
+      "delivered_ns": [
+        10612517523147,
+        10612517582306,
+        10612517622897,
+        10612517716498
+      ]
+    },
+    {
+      "height": 5,
+      "scheduled_ns": 10612517717870,
+      "started_ns": 10612517717981,
+      "delivered_ns": [
+        10612517747836,
+        10612517776058,
+        10612517910450,
+        10612517938753
+      ]
+    },
+    {
+      "height": 6,
+      "scheduled_ns": 10612517939574,
+      "started_ns": 10612517939654,
+      "delivered_ns": [
+        10612517967797,
+        10612518048979,
+        10612518127227,
+        10612518166736
+      ]
+    },
+    {
+      "height": 7,
+      "scheduled_ns": 10612518167748,
+      "started_ns": 10612518167848,
+      "delivered_ns": [
+        10612518208139,
+        10612518235350,
+        10612518294499,
+        10612518340067
+      ]
+    },
+    {
+      "height": 8,
+      "scheduled_ns": 10614057429348,
+      "started_ns": 10614057429799,
+      "delivered_ns": [
+        10614057573514,
+        10614057648527,
+        10614057709679,
+        10614057774115
+      ]
+    },
+    {
+      "height": 9,
+      "scheduled_ns": 10614057776078,
+      "started_ns": 10614057776228,
+      "delivered_ns": [
+        10614057886143,
+        10614058043319,
+        10614058112683,
+        10614058245573
+      ]
+    },
+    {
+      "height": 10,
+      "scheduled_ns": 10614058248437,
+      "started_ns": 10614058248607,
+      "delivered_ns": [
+        10614058321296,
+        10614058376489,
+        10614058423590,
+        10614058469759
+      ]
+    },
+    {
+      "height": 11,
+      "scheduled_ns": 10614058471281,
+      "started_ns": 10614058471401,
+      "delivered_ns": [
+        10614058521677,
+        10614058618061,
+        10614058680014,
+        10614058725823
+      ]
+    },
+    {
+      "height": 12,
+      "scheduled_ns": 10614058727455,
+      "started_ns": 10614058727586,
+      "delivered_ns": [
+        10614058771532,
+        10614058816819,
+        10614058913054,
+        10614059025573
+      ]
+    },
+    {
+      "height": 13,
+      "scheduled_ns": 10614059027105,
+      "started_ns": 10614059027205,
+      "delivered_ns": [
+        10614059082198,
+        10614059129158,
+        10614059174246,
+        10614059215568
+      ]
+    },
+    {
+      "height": 14,
+      "scheduled_ns": 10614059216479,
+      "started_ns": 10614059216559,
+      "delivered_ns": [
+        10614059276399,
+        10614059329028,
+        10614059376169,
+        10614059465463
+      ]
+    },
+    {
+      "height": 15,
+      "scheduled_ns": 10614059466764,
+      "started_ns": 10614059466855,
+      "delivered_ns": [
+        10614059509779,
+        10614059582538,
+        10614059641717,
+        10614059684401
+      ]
+    },
+    {
+      "height": 16,
+      "scheduled_ns": 10614059685593,
+      "started_ns": 10614059685703,
+      "delivered_ns": [
+        10614059806364,
+        10614059855007,
+        10614059951001,
+        10614060042208
+      ]
+    },
+    {
+      "height": 17,
+      "scheduled_ns": 10621090412236,
+      "started_ns": 10621090412756,
+      "delivered_ns": [
+        10621090761531,
+        10621090831256,
+        10621090877937,
+        10621090914722
+      ]
+    },
+    {
+      "height": 18,
+      "scheduled_ns": 10621090916725,
+      "started_ns": 10621090916835,
+      "delivered_ns": [
+        10621090949474,
+        10621091004046,
+        10621091039280,
+        10621091073541
+      ]
+    }
+  ],
+  "max_outstanding": 3,
+  "votes": 150,
+  "votes_before_local_execution": 53,
+  "final_block": "cd3c5a03d291e4dbf8781282a543376a67927b2af8296c48d087a0defb15eab2",
+  "final_anchor": "9cb355f508142b9b22f1e0a62e0c277e3b146959465d7c915abf9d18cecfb8e2",
+  "launches": [
+    {
+      "node": 0,
+      "mono_ns": 10612498851413,
+      "args": [
+        "/tmp/dsr3-monad-release-frozen",
+        "run",
+        "/tmp/dsr3-monad-private-release",
+        "0"
+      ]
+    },
+    {
+      "node": 1,
+      "mono_ns": 10612499244595,
+      "args": [
+        "/tmp/dsr3-monad-release-frozen",
+        "run",
+        "/tmp/dsr3-monad-private-release",
+        "1"
+      ]
+    },
+    {
+      "node": 2,
+      "mono_ns": 10612499533440,
+      "args": [
+        "/tmp/dsr3-monad-release-frozen",
+        "run",
+        "/tmp/dsr3-monad-private-release",
+        "2"
+      ]
+    },
+    {
+      "node": 3,
+      "mono_ns": 10612499851950,
+      "args": [
+        "/tmp/dsr3-monad-release-frozen",
+        "run",
+        "/tmp/dsr3-monad-private-release",
+        "3"
+      ]
+    },
+    {
+      "node": 3,
+      "mono_ns": 10618335813270,
+      "args": [
+        "/tmp/dsr3-monad-release-frozen",
+        "run",
+        "/tmp/dsr3-monad-private-release",
+        "3"
+      ]
+    }
+  ]
+}

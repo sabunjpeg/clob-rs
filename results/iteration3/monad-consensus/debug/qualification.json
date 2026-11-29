@@ -1,0 +1,314 @@
+{
+  "status": "passed",
+  "mode": "overlap",
+  "argv": [
+    "experiments/iteration3/monad-consensus/qualify.py",
+    "/tmp/dsr3-clob-monad-dev0",
+    "/workspace/dsr2-native/experiments/consensus/native-evaluator/target/release/libclob_pipeline_eval.so",
+    "/tmp/dsr2-consensus-gate-input",
+    "/tmp/dsr3-monad-q0",
+    "--controller",
+    "/workspace/dsr3-comparison/experiments/iteration3/comparison/cluster_c.py",
+    "--keep-directory",
+    "/tmp/dsr3-monad-private0",
+    "--timeout",
+    "20"
+  ],
+  "delay_us": 75000,
+  "monad_delta_ms": 150,
+  "binary_sha256": "74ed5f05bc1797c2f378254ec59343b8cc49d0f8f8c993306cdd09b6032545f4",
+  "library_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "controller_sha256": "21260f9b3ce7a53067ebb2f89c9be454f34993254ce79146892e69828e85df9c",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "phases": [
+    {
+      "name": "missing_body_observed",
+      "mono_ns": 10317339352366
+    },
+    {
+      "name": "wrong_digest_observed",
+      "mono_ns": 10317339697974
+    },
+    {
+      "name": "four_verified_2",
+      "mono_ns": 10318883509007
+    },
+    {
+      "name": "validator_3_killed",
+      "mono_ns": 10318884922297
+    },
+    {
+      "name": "three_verified_8_while_down",
+      "mono_ns": 10323795691178
+    },
+    {
+      "name": "validator_3_restarted",
+      "mono_ns": 10323797115197
+    },
+    {
+      "name": "four_verified_8_after_recovery",
+      "mono_ns": 10325984246148
+    },
+    {
+      "name": "four_verified_18",
+      "mono_ns": 10330912741810
+    }
+  ],
+  "arrivals": [
+    {
+      "height": 1,
+      "scheduled_ns": 10317339703733,
+      "started_ns": 10317339704314,
+      "delivered_ns": [
+        10317339804083,
+        10317339866847,
+        10317339912145,
+        10317339952846
+      ]
+    },
+    {
+      "height": 2,
+      "scheduled_ns": 10317339954990,
+      "started_ns": 10317339955160,
+      "delivered_ns": [
+        10317340050633,
+        10317340089732,
+        10317340120318,
+        10317340167578
+      ]
+    },
+    {
+      "height": 3,
+      "scheduled_ns": 10317340169331,
+      "started_ns": 10317340169441,
+      "delivered_ns": [
+        10317340219236,
+        10317340257503,
+        10317340285245,
+        10317340314148
+      ]
+    },
+    {
+      "height": 4,
+      "scheduled_ns": 10317340315160,
+      "started_ns": 10317340315270,
+      "delivered_ns": [
+        10317340346517,
+        10317340377143,
+        10317340406046,
+        10317340480908
+      ]
+    },
+    {
+      "height": 5,
+      "scheduled_ns": 10317340481900,
+      "started_ns": 10317340482000,
+      "delivered_ns": [
+        10317340549652,
+        10317340583943,
+        10317340630633,
+        10317340675000
+      ]
+    },
+    {
+      "height": 6,
+      "scheduled_ns": 10317340676241,
+      "started_ns": 10317340676332,
+      "delivered_ns": [
+        10317340708009,
+        10317340754198,
+        10317340798084,
+        10317340826236
+      ]
+    },
+    {
+      "height": 7,
+      "scheduled_ns": 10317340826978,
+      "started_ns": 10317340827048,
+      "delivered_ns": [
+        10317341038034,
+        10317341107398,
+        10317341149111,
+        10317341203943
+      ]
+    },
+    {
+      "height": 8,
+      "scheduled_ns": 10318885034345,
+      "started_ns": 10318885034956,
+      "delivered_ns": [
+        10318885270309,
+        10318885382247,
+        10318885447795,
+        10318885574726
+      ]
+    },
+    {
+      "height": 9,
+      "scheduled_ns": 10318885576929,
+      "started_ns": 10318885577069,
+      "delivered_ns": [
+        10318885665802,
+        10318885698571,
+        10318887865242,
+        10318887909819
+      ]
+    },
+    {
+      "height": 10,
+      "scheduled_ns": 10318887911962,
+      "started_ns": 10318887912082,
+      "delivered_ns": [
+        10318887945512,
+        10318887974906,
+        10318888048116,
+        10318888088567
+      ]
+    },
+    {
+      "height": 11,
+      "scheduled_ns": 10318888089979,
+      "started_ns": 10318888090059,
+      "delivered_ns": [
+        10318888138051,
+        10318888189388,
+        10318888222398,
+        10318888267004
+      ]
+    },
+    {
+      "height": 12,
+      "scheduled_ns": 10318888268647,
+      "started_ns": 10318888268727,
+      "delivered_ns": [
+        10318888318862,
+        10318888355948,
+        10318888402177,
+        10318888434135
+      ]
+    },
+    {
+      "height": 13,
+      "scheduled_ns": 10318888435417,
+      "started_ns": 10318888435497,
+      "delivered_ns": [
+        10318888465432,
+        10318888510460,
+        10318888582578,
+        10318888632322
+      ]
+    },
+    {
+      "height": 14,
+      "scheduled_ns": 10318888633644,
+      "started_ns": 10318888633745,
+      "delivered_ns": [
+        10318888665562,
+        10318888773154,
+        10318888804921,
+        10318888901757
+      ]
+    },
+    {
+      "height": 15,
+      "scheduled_ns": 10318888903079,
+      "started_ns": 10318888903169,
+      "delivered_ns": [
+        10318888937700,
+        10318888967165,
+        10318888994556,
+        10318889038852
+      ]
+    },
+    {
+      "height": 16,
+      "scheduled_ns": 10318889039924,
+      "started_ns": 10318889040004,
+      "delivered_ns": [
+        10318889094396,
+        10318889131631,
+        10318889193484,
+        10318889239052
+      ]
+    },
+    {
+      "height": 17,
+      "scheduled_ns": 10325984249624,
+      "started_ns": 10325984250204,
+      "delivered_ns": [
+        10325984361231,
+        10325984462263,
+        10325984505738,
+        10325984643434
+      ]
+    },
+    {
+      "height": 18,
+      "scheduled_ns": 10325984645988,
+      "started_ns": 10325984646118,
+      "delivered_ns": [
+        10325984688472,
+        10325984725648,
+        10325984774010,
+        10325984809494
+      ]
+    }
+  ],
+  "max_outstanding": 3,
+  "votes": 141,
+  "votes_before_local_execution": 50,
+  "final_block": "cd3c5a03d291e4dbf8781282a543376a67927b2af8296c48d087a0defb15eab2",
+  "final_anchor": "9cb355f508142b9b22f1e0a62e0c277e3b146959465d7c915abf9d18cecfb8e2",
+  "launches": [
+    {
+      "node": 0,
+      "mono_ns": 10317325420839,
+      "args": [
+        "/tmp/dsr3-clob-monad-dev0",
+        "run",
+        "/tmp/dsr3-monad-private0",
+        "0"
+      ]
+    },
+    {
+      "node": 1,
+      "mono_ns": 10317325756101,
+      "args": [
+        "/tmp/dsr3-clob-monad-dev0",
+        "run",
+        "/tmp/dsr3-monad-private0",
+        "1"
+      ]
+    },
+    {
+      "node": 2,
+      "mono_ns": 10317326142150,
+      "args": [
+        "/tmp/dsr3-clob-monad-dev0",
+        "run",
+        "/tmp/dsr3-monad-private0",
+        "2"
+      ]
+    },
+    {
+      "node": 3,
+      "mono_ns": 10317326356182,
+      "args": [
+        "/tmp/dsr3-clob-monad-dev0",
+        "run",
+        "/tmp/dsr3-monad-private0",
+        "3"
+      ]
+    },
+    {
+      "node": 3,
+      "mono_ns": 10323797112904,
+      "args": [
+        "/tmp/dsr3-clob-monad-dev0",
+        "run",
+        "/tmp/dsr3-monad-private0",
+        "3"
+      ]
+    }
+  ]
+}

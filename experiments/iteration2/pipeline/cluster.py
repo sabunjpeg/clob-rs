@@ -43,10 +43,11 @@ def bind_endpoints():
 
 
 class Nodes:
-    def __init__(self, root, binary, mode, manifest, network_delay):
+    def __init__(self, root, binary, mode, manifest, network_delay, worker_delay_us=0):
         self.root=root
         self.env={k:v for k,v in os.environ.items() if not k.startswith("CLOB_")}
-        self.env.update(TOKIO_WORKER_THREADS="1", RUST_LOG="warn", CLOB_APP_MODE=mode)
+        self.env.update(TOKIO_WORKER_THREADS="1", RUST_LOG="warn", CLOB_APP_MODE=mode,
+                        CLOB_EXEC_DELAY_US=str(worker_delay_us))
         self.binary=binary
         self.delay=network_delay
         self.processes={}
@@ -157,7 +158,7 @@ def archive_certificates(nodes, out):
             shutil.copyfileobj(inp,packed)
 
 
-def run(args,root,out,report):
+def run(args,root,out,report, *, node_factory=Nodes, archive=archive_certificates):
     inputs=args.inputs.resolve()
     config=json.loads((inputs/"config.json").read_bytes())
     manifest=(inputs/"manifest.json").read_bytes()
@@ -172,7 +173,7 @@ def run(args,root,out,report):
     if [hashlib.sha256(x).hexdigest() for x in bodies]!=json.loads(manifest)["payload_sha256"]:
         raise ValueError("Input bytes differ from frozen manifest")
     expected=json.loads(expected_raw)
-    nodes=Nodes(root,args.binary.resolve(),args.mode,manifest,args.network_delay)
+    nodes=node_factory(root,args.binary.resolve(),args.mode,manifest,args.network_delay,args.worker_delay_us)
     obs=Observer(nodes,expected)
     stop=threading.Event()
     pub_error=[]
@@ -180,7 +181,7 @@ def run(args,root,out,report):
     fault=[]
     publisher=None
     report.update(input=config,mode=args.mode,offered_blocks_s=args.rate,prelude=args.prelude,
-                  network_delay=args.network_delay, restart=args.restart,
+                  network_delay=args.network_delay, worker_delay_us=args.worker_delay_us, restart=args.restart,
                   public_keys_sha256=hashlib.sha256((root/"public_keys").read_bytes()).hexdigest())
     def healthy(excluded=()):
         for i,proc in nodes.processes.items():
@@ -253,7 +254,7 @@ def run(args,root,out,report):
             for item in obs.rows:
                 log.write(json.dumps(item,separators=(",",":"))+"\n")
         write(out/"quorum.json",[{ "kind":k,"height":h,"observed_ns":v} for (k,h),v in obs.quorum.items()])
-        archive_certificates(nodes,out/"certificates")
+        archive(nodes,out/"certificates")
         if report["status"]!="complete":
             for i in range(4):
                 p=root/f"node{i}.log"
@@ -266,22 +267,26 @@ def main():
     ap.add_argument("inputs",type=Path)
     ap.add_argument("out",type=Path)
     ap.add_argument("mode",choices=["gated","overlap"])
+    ap.add_argument("--study",choices=["RQ3A","RQ3B"],default="RQ3A")
     ap.add_argument("--rate",type=float,required=True,help="offered blocks/second after warm-up")
     ap.add_argument("--prelude",type=int,default=8)
     ap.add_argument("--timeout",type=float,default=20)
     ap.add_argument("--network-delay",default="50ms")
+    ap.add_argument("--worker-delay-us",type=int,default=0,help="sleep before each native worker job")
     ap.add_argument("--restart",action="store_true")
     ap.add_argument("--outage",type=float,default=1)
     ap.add_argument("--protocol-revision",required=True)
     ap.add_argument("--native-revision",required=True)
     ap.add_argument("--library",type=Path,required=True,help="verified native application shared library")
     args=ap.parse_args()
+    if not 0 <= args.worker_delay_us <= 1_000_000:
+        ap.error("--worker-delay-us must be between 0 and 1000000")
     args.out.mkdir(parents=True,exist_ok=False)
     git=lambda *s:subprocess.check_output(["git","-C",Path(__file__).parent,*s],text=True).strip()
     if args.library:
         libdir=str(args.library.resolve().parent)
         os.environ["LD_LIBRARY_PATH"]=os.pathsep.join([libdir,os.environ.get("LD_LIBRARY_PATH","")]).rstrip(os.pathsep)
-    report=dict(status="incomplete",panel="RQ3A",issue=64,argv=os.sys.argv,platform=platform.platform(),
+    report=dict(status="incomplete",panel=args.study,issue=84 if args.study=="RQ3B" else 64,argv=os.sys.argv,platform=platform.platform(),
                 affinity=sorted(os.sched_getaffinity(0)),cpu_max=limit("cpu.max"),memory_max=limit("memory.max"),
                 driver_sha=git("rev-parse","HEAD"),driver_dirty=git("status","--porcelain"),
                 upstream_revision="9c0694bae302c062609e425436fad4cf710b7fd7",

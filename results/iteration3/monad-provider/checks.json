@@ -1,0 +1,15 @@
+{
+  "bad_anchor_rejected": true,
+  "bounded_outstanding": 3,
+  "branch_finality_gate": true,
+  "complete_frame_corruption_rejected": true,
+  "concurrent_open_rejected": true,
+  "fixture": "results/iteration2/consensus/qualification/inputs",
+  "genesis_manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "independent_process_restart": true,
+  "oracle_prefixes": 6,
+  "pending_replay": true,
+  "torn_tail_truncated": true,
+  "verified_heights": 3,
+  "wrong_signed_body_rejected": true
+}

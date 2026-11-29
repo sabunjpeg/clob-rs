@@ -1,0 +1,44 @@
+{
+  "assembled_source": "23eba7acb7d57bc496c6f508cdc8852b4dd88842",
+  "upstream": "4d03eac861510cb0c09f80221e55b5ac430d09d0",
+  "execution_submodule": "833104bca023e02e7fa6fce0a47626c5b91c3372",
+  "native_evaluator_revision": "983f98599c75b209c4eacd75135cb140bd648dc7",
+  "compiler": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "binary: rustc",
+    "commit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+    "commit-date: 2026-07-14",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.97.1",
+    "LLVM version: 22.1.6"
+  ],
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "profile": "upstream release, opt-level 3, thin LTO, debug symbols, panic=abort",
+  "build_argv": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--offline",
+    "--locked",
+    "--release",
+    "-j2",
+    "-p",
+    "clob-monad-harness"
+  ],
+  "binary_sha256": "13a435a09f4f6c9de4d94510447fb01c7bb62e55377460d7551c6cb3ca4516ba",
+  "native_library_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "files_sha256": {
+    "main.rs": "fb3a10142559b7ca0ddbaa83e99a0b2fd3e9553047a9ab61b48af4f04f50c28b",
+    "ledger.rs": "43a54ac7f4e6fccf535b543c5de16e96ff0dadf34cfe3abf1af58c552ec93425",
+    "identity.rs": "30ff4ea758a14eb82ed826472e1f891d4244be78687c8db9972212357296fbac",
+    "wal.rs": "c8d4bd9ffb37cf8e64c547ea51fa239a72560a166989effe20bb38aea0035878",
+    "provider.rs": "5e8e711ef3e7ff1bb0cd6cd1fc04fa9f13ca52f5dc051e55b731014fc4b057ba",
+    "reader.rs": "e954b1eea6fb4a12938ec0458a4e32c3b5becdc12a136e49dc47da4d2111aa12",
+    "network.rs": "8cd47e59830cd133fed6c5422fcc6a2eb18eda5ed40d06dbdb0974b1cf2e70fc",
+    "application.rs": "6ff2cd4c09d31af3b629e5566efac63e44f00abdaa182c314ea996636ed91bbd",
+    "application_tests.rs": "eae81ff0782cc4189d1886dafc93f45409090b318d1875f62e6a2b7dccc65b72"
+  },
+  "staged_cargo_lock_sha256": "44cce6080a37547d40fc43be366941785dc5b7cc691d3d28cd9bea678fc49ca4",
+  "manifest_sha256": "47aa785efac59ace430faeaa4f0d96fd323225652a6ae6d531c5997a846dbac5",
+  "inputs_manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586"
+}

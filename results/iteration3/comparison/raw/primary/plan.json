@@ -1,0 +1,191 @@
+{
+  "panel": "primary",
+  "baseline": "B",
+  "order_seed": 953,
+  "estimates_blocks_s": {
+    "B": 54.84744620475063,
+    "C": 3.282097457179104
+  },
+  "trials": [
+    {
+      "key": "919-3.28-B",
+      "arm": "B",
+      "seed": 919,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "919-48-32"
+    },
+    {
+      "key": "919-3.28-C",
+      "arm": "C",
+      "seed": 919,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "919-48-32"
+    },
+    {
+      "key": "929-3.28-C",
+      "arm": "C",
+      "seed": 929,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "929-48-32"
+    },
+    {
+      "key": "929-3.28-B",
+      "arm": "B",
+      "seed": 929,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "929-48-32"
+    },
+    {
+      "key": "941-3.28-B",
+      "arm": "B",
+      "seed": 941,
+      "rate": 3.28,
+      "restart": true,
+      "heights": 48,
+      "input": "941-48-32"
+    },
+    {
+      "key": "941-3.28-C",
+      "arm": "C",
+      "seed": 941,
+      "rate": 3.28,
+      "restart": true,
+      "heights": 48,
+      "input": "941-48-32"
+    },
+    {
+      "key": "911-3.28-C",
+      "arm": "C",
+      "seed": 911,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "911-48-32"
+    },
+    {
+      "key": "911-3.28-B",
+      "arm": "B",
+      "seed": 911,
+      "rate": 3.28,
+      "restart": false,
+      "heights": 48,
+      "input": "911-48-32"
+    },
+    {
+      "key": "929-4.92-B",
+      "arm": "B",
+      "seed": 929,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "929-68-32"
+    },
+    {
+      "key": "929-4.92-C",
+      "arm": "C",
+      "seed": 929,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "929-68-32"
+    },
+    {
+      "key": "911-4.92-C",
+      "arm": "C",
+      "seed": 911,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "911-68-32"
+    },
+    {
+      "key": "911-4.92-B",
+      "arm": "B",
+      "seed": 911,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "911-68-32"
+    },
+    {
+      "key": "919-4.92-C",
+      "arm": "C",
+      "seed": 919,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "919-68-32"
+    },
+    {
+      "key": "919-4.92-B",
+      "arm": "B",
+      "seed": 919,
+      "rate": 4.92,
+      "restart": false,
+      "heights": 68,
+      "input": "919-68-32"
+    },
+    {
+      "key": "929-1.97-B",
+      "arm": "B",
+      "seed": 929,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "929-32-32"
+    },
+    {
+      "key": "929-1.97-C",
+      "arm": "C",
+      "seed": 929,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "929-32-32"
+    },
+    {
+      "key": "919-1.97-B",
+      "arm": "B",
+      "seed": 919,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "919-32-32"
+    },
+    {
+      "key": "919-1.97-C",
+      "arm": "C",
+      "seed": 919,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "919-32-32"
+    },
+    {
+      "key": "911-1.97-B",
+      "arm": "B",
+      "seed": 911,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "911-32-32"
+    },
+    {
+      "key": "911-1.97-C",
+      "arm": "C",
+      "seed": 911,
+      "rate": 1.97,
+      "restart": false,
+      "heights": 32,
+      "input": "911-32-32"
+    }
+  ]
+}
