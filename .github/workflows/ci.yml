@@ -15,3 +15,5 @@ jobs:
         run: python3 experiments/verify_examples.py
       - name: Check generated and supplied trace replay against v1 evidence
         run: python3 experiments/verify_timed_replay.py
+      - name: Compare shared-ledger Solidity and native multi-book replay
+        run: python3 -B experiments/evm/markets/verify.py "${{ runner.temp }}/evm-multibook-verification.json"

@@ -53,6 +53,13 @@ def compare(path, contract, tmp):
         "commands": len(outcomes), "gas_used": sum(r["gas"] for r in vm_rows), "markets": trace["markets"]}
 
 
+def cgroup_limit(name):
+    try:
+        return (Path("/sys/fs/cgroup") / name).read_text().strip()
+    except FileNotFoundError:
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -68,8 +75,8 @@ def main():
         "platform": platform.platform(), "python": platform.python_version(), "affinity": sorted(os.sched_getaffinity(0)),
         "rustc": subprocess.check_output(["rustc", "-Vv"], text=True).strip(),
         "solar": subprocess.check_output([ROOT / "target/evm-tools/solar-x86_64-unknown-linux-gnu/solar", "--version"], text=True).strip(),
-        "cpu_quota": Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
-        "memory_limit_bytes": Path("/sys/fs/cgroup/memory.max").read_text().strip(),
+        "cpu_quota": cgroup_limit("cpu.max"),
+        "memory_limit_bytes": cgroup_limit("memory.max"),
         "init_code_sha256": hashlib.sha256(bytes.fromhex(contract["bin"])).hexdigest(), "runtime_sha256": hashlib.sha256(bytes.fromhex(contract["bin-runtime"])).hexdigest(),
         "vm_binary_sha256": hashlib.sha256(VM.read_bytes()).hexdigest(),
         "oracle_binary_sha256": hashlib.sha256(ORACLE.read_bytes()).hexdigest(), "observations": [],
