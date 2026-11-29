@@ -80,6 +80,7 @@ pub struct ProjectionProfile {
 }
 
 pub struct Projection {
+    changed_orders: Option<Vec<u64>>,
     #[cfg(feature = "projection-profile")]
     pub profile: ProjectionProfile,
     origin: Arc<()>,
@@ -243,6 +244,7 @@ impl MultiMarket {
             profile.delta_extraction_ns = extraction_start.elapsed().as_nanos();
         }
         Projection {
+            changed_orders: None,
             #[cfg(feature = "projection-profile")]
             profile,
             origin: Arc::clone(&self.identity),
@@ -253,6 +255,59 @@ impl MultiMarket {
             accounts,
             consumed,
             receipts,
+        }
+    }
+
+    /// Execute one optimistic command using a partial read view. The book
+    /// version covers both scanned makers and the absence of earlier makers.
+    pub fn project_one(&self, position: u64, input: MarketCommand) -> Projection {
+        let original = &self.books[input.market];
+        let mut book = original.command_view(input.command);
+        let mut reads = BTreeSet::from([
+            Resource::Book(input.market),
+            Resource::Account(input.owner()),
+            Resource::Id(input.id()),
+        ]);
+        let mut accounts = BTreeMap::new();
+        for owner in std::iter::once(input.owner()).chain(book.orders().map(|o| o.owner)) {
+            if let Some(&balance) = self.accounts.get(&owner) {
+                accounts.insert(owner, balance);
+            }
+        }
+        let mut used = BTreeSet::new();
+        if self.used.contains(&input.id()) {
+            used.insert(input.id());
+        }
+        let receipt = execute(&mut book, &mut accounts, &mut used, position, input);
+        let mut changed_orders = Vec::new();
+        let mut consumed = Vec::new();
+        match &receipt.receipt.outcome {
+            Outcome::Placed { fills, rested, .. } => {
+                for f in fills {
+                    reads.insert(Resource::Account(original.orders[&f.maker].owner));
+                    changed_orders.push(f.maker);
+                }
+                if *rested > 0 {
+                    changed_orders.push(input.id());
+                }
+                consumed.push(input.id());
+            }
+            Outcome::Cancelled => changed_orders.push(input.id()),
+            Outcome::Rejected(_) => {}
+        }
+        accounts.retain(|k, v| self.accounts.get(k) != Some(v));
+        Projection {
+            changed_orders: Some(changed_orders),
+            market: input.market,
+            origin: Arc::clone(&self.identity),
+            revision: self.revision,
+            book,
+            reads,
+            accounts,
+            consumed,
+            receipts: vec![receipt],
+            #[cfg(feature = "projection-profile")]
+            profile: ProjectionProfile::default(),
         }
     }
 
@@ -272,7 +327,16 @@ impl MultiMarket {
             .any(|r| !matches!(r.receipt.outcome, Outcome::Rejected(_)))
         {
             self.revision = self.revision.checked_add(1).expect("revision overflow");
-            self.books[tx.market] = tx.book;
+            if let Some(changed) = tx.changed_orders {
+                let target = &mut self.books[tx.market];
+                for id in changed {
+                    target.write_order(id, tx.book.orders.get(&id).copied());
+                }
+                target.next_sequence = tx.book.next_sequence;
+                target.used.extend(tx.consumed.iter().copied());
+            } else {
+                self.books[tx.market] = tx.book;
+            }
             self.changed
                 .insert(Resource::Book(tx.market), self.revision);
             for (id, account) in tx.accounts {
@@ -340,3 +404,6 @@ impl MultiSnapshot {
         Ok(())
     }
 }
+
+#[cfg(feature = "partition-experiment")]
+mod partition;

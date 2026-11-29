@@ -198,7 +198,20 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let workers: usize = args[4].parse()?;
     if workers == 0
-        || !["seq", "static", "occ", "dag", "dag-empty-hints"].contains(&args[3].as_str())
+        || ![
+            "seq",
+            "static",
+            "occ",
+            "dag",
+            "dag-empty-hints",
+            "static-coarse",
+            "static-move",
+            "occ-sparse",
+            "dag-sparse",
+            "dag-inline",
+            "adaptive",
+        ]
+        .contains(&args[3].as_str())
     {
         return Err("unknown method or invalid worker count".into());
     }

@@ -133,6 +133,52 @@ impl Engine {
         self.book_mut(order.side).remove(&order.key());
     }
 
+    /// Build the smallest private book on which a single command can observe
+    /// the same v1 matching path. Business validation still happens in execute.
+    pub(crate) fn command_view(&self, command: Command) -> Self {
+        let mut local = Self {
+            next_sequence: self.next_sequence,
+            ..Self::default()
+        };
+        match command {
+            Command::Cancel { id, .. } => {
+                if let Some(&order) = self.orders.get(&id) {
+                    local.write_order(id, Some(order));
+                }
+            }
+            Command::Place(p) if p.quantity != 0 && p.price != 0 => {
+                let mut remaining = p.quantity;
+                for &(_, _, id) in self.book(p.side.opposite()) {
+                    let maker = self.orders[&id];
+                    let crosses = match p.side {
+                        Side::Buy => maker.price <= p.price,
+                        Side::Sell => maker.price >= p.price,
+                    };
+                    if !crosses {
+                        break;
+                    }
+                    local.write_order(id, Some(maker));
+                    remaining = remaining.saturating_sub(maker.remaining);
+                    if remaining == 0 || maker.owner == p.owner {
+                        break;
+                    }
+                }
+            }
+            Command::Place(_) => {}
+        }
+        local
+    }
+
+    pub(crate) fn write_order(&mut self, id: u64, after: Option<Order>) {
+        if let Some(&before) = self.orders.get(&id) {
+            self.remove(before);
+        }
+        if let Some(order) = after {
+            self.book_mut(order.side).insert(order.key());
+            self.orders.insert(id, order);
+        }
+    }
+
     fn place(&mut self, p: Place) -> Result<Outcome, Reject> {
         let account = self
             .accounts
