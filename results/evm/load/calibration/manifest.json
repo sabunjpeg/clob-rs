@@ -1,0 +1,77 @@
+{
+  "issue": 17,
+  "source": "19ab3abfc9a768e14066b3be5b8824f0adcc4e44",
+  "status_before": "",
+  "command": [
+    "experiments/evm/open_loop.py",
+    "calibrate",
+    "target/load-calibration"
+  ],
+  "binary_sha256": "1bfcbc0388eae95d2f5100b255ffbdcbba3ce2eb0e940fc6bd5f1736075a720b",
+  "compiled_artifact_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cpu_quota": "400000 100000",
+  "memory_limit": "17179869184",
+  "clock": "std::time::Instant, same process",
+  "profile": "release",
+  "gas_fork": "Cancun",
+  "producer_threads": 1,
+  "service_threads": 1,
+  "plan": {
+    "phase": "calibration",
+    "commands": 131072,
+    "cells": [
+      {
+        "method": "evm",
+        "rate": 100000000,
+        "seed": 41
+      },
+      {
+        "method": "native",
+        "rate": 100000000,
+        "seed": 41
+      }
+    ]
+  },
+  "status": "complete",
+  "runs": [
+    {
+      "method": "evm",
+      "rate": 100000000,
+      "seed": 41,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "evm",
+        "100000000"
+      ],
+      "status": "complete",
+      "raw": "00-evm-41-100000000.json.gz",
+      "raw_sha256": "8ae07b0e80130586ae2d78a6833d9897f28c0d64c6c657f68e1b96d04057cd51"
+    },
+    {
+      "method": "native",
+      "rate": 100000000,
+      "seed": 41,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "native",
+        "100000000"
+      ],
+      "status": "complete",
+      "raw": "01-native-41-100000000.json.gz",
+      "raw_sha256": "9ad887c364e03c69870b39352668de8b1fd4ab0814c3b4a0423bfa1837d210f9"
+    }
+  ]
+}
