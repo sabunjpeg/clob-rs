@@ -1,0 +1,57 @@
+{
+  "panel": "holdout",
+  "order_seed": 3607,
+  "rate": 49.5,
+  "prelude": 16,
+  "measured_heights": 128,
+  "inputs": {
+    "827-144-32": {
+      "seed": 827,
+      "heights": 144,
+      "batch_size": 32,
+      "manifest_sha256": "00d11beb65c2dc086f9e843977c18d2fe727bd5ff3dc21fb3e58ecbe09cce785",
+      "oracle_sha256": "f9556c35818e4c8caae5066cfbf31a58317bdae7ae6d3b42fc3675af49551036"
+    },
+    "827-144-1024": {
+      "seed": 827,
+      "heights": 144,
+      "batch_size": 1024,
+      "manifest_sha256": "d02dad352f8b315bd09b49432b1a87080d7b3faba5fc50be441500a1bafab176",
+      "oracle_sha256": "0da8633f7681c12162d382c382b77ae3e4c60202e6e3d6847b49bf9f91fcd065"
+    }
+  },
+  "trials": [
+    {
+      "key": "827-32-30-overlap",
+      "seed": 827,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "overlap",
+      "input": "827-144-32"
+    },
+    {
+      "key": "827-32-30-gated",
+      "seed": 827,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "gated",
+      "input": "827-144-32"
+    },
+    {
+      "key": "827-1024-0-overlap",
+      "seed": 827,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "827-144-1024"
+    },
+    {
+      "key": "827-1024-0-gated",
+      "seed": 827,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "827-144-1024"
+    }
+  ]
+}
