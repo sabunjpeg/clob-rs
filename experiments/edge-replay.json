@@ -1,0 +1,5 @@
+{
+  "warmups": 1,
+  "repetitions": 3,
+  "trace": "../crates/clob-rs-workload/tests/fixtures/edge-v1.json"
+}
