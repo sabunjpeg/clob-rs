@@ -1,88 +1,153 @@
 # clob-rs
 
-A Rust research prototype for a high-performance decentralized central limit order book (CLOB). This repository accompanies the study **Design and Experimental Evaluation of High-Performance Decentralized Limit Order Books**.
+A trading-focused Layer 1 blockchain in development, built in Rust around a native central limit order book (CLOB).
 
-A blockchain exchange must do more than match orders quickly: validators must agree on the order of transactions and verify their financial results. This project investigates which execution and consensus choices improve that process, while keeping the matching and settlement rules equivalent.
+[Architecture](#architecture) · [Getting started](#getting-started) · [Development status](#development-status) · [Roadmap](#roadmap) · [Research](#research)
 
-The `main` branch contains the integrated research implementation, experiment protocols, archived measurements, figures and independent reproduction evidence. It is the starting point for readers and researchers; historical branches record the development of individual experiments.
+## Overview
 
-**Status:** Experimental research prototype. The distributed experiments used four independently keyed validator processes on one shared Linux host. A multi-host live beta is planned, not deployed.
+clob-rs is designed to make order placement, cancellation, matching and settlement part of the blockchain's replicated state transition. Rather than implementing the exchange entirely as smart contracts or relying on an external matching engine, validators execute the order book directly.
 
-## Research questions and findings
+The project aims to combine low-cost native execution with efficient Byzantine fault-tolerant consensus, while preserving deterministic financial outcomes across validators.
 
-| Research question | Comparison | Main finding |
-| --- | --- | --- |
-| **RQ1 — Execution runtime** | Native Rust vs. equivalent Solidity/EVM execution | Native execution was approximately 69–85× faster in sequential component replay across four synthetic workload profiles. |
-| **RQ2 — Transaction scheduling** | Sequential native execution vs. static, optimistic and dependency-graph scheduling | Scheduler optimizations reduced overhead, but direct sequential execution remained faster than the tested parallel alternatives. |
-| **RQ3 — Execution and consensus coordination** | Execution-before-vote vs. asynchronous execution | At 1,024 commands per block, overlapping execution and voting reduced verified p95 latency by factors of 2.29–2.78 and increased verified throughput by 21–25%, including the independent repeat and separate validation seed. Both modes still accumulated backlog. |
-| **RQ4 — Consensus implementation** | HotStuff-2-family prototype vs. upstream MonadBFT state machine | At 4.92 offered blocks/s, reducing MonadBFT's vote pace from 300 to 100 ms while retaining the 500 ms base round timeout reduced verified p95 latency from about 7.37 s to 0.84 s (88.6%). The result concerns the tested configurations, not universal protocol superiority. |
+## Goals
 
-Together, the experiments support native sequential matching with execution and consensus voting able to overlap at the validator level. The consensus configuration must also reflect the offered workload and network conditions.
+- **Native trading execution.** Minimize the cost of order-book operations without compromising price-time priority or accounting correctness.
+- **Low-latency verification.** Allow execution and consensus to overlap when beneficial, while explicitly verifying execution results.
+- **Modular architecture.** Keep the matching engine, execution pipeline, consensus integration and benchmarking tools independently testable.
+- **Reproducible performance.** Measure architectural choices against equivalent workloads and retain the raw evidence, including negative results.
 
-The experiments preserve deterministic price-time matching, cancellation priority, balance and reservation accounting, and ordered receipts. Component throughput is not blockchain throughput. The results do not establish production capacity, general Byzantine liveness, order-fairness or MEV resistance.
+## Architecture
 
-See the [complete findings index](docs/experiment-index.md) for measurement boundaries, uncertainty, independent repeats and links to the underlying evidence.
+The native engine is shared across the validator experiments. Consensus orders blocks; the execution pipeline applies their trading commands; subsequent signed blocks authenticate earlier execution commitments.
 
-## Quick start
+```mermaid
+flowchart TD
+    A[Trading commands] --> B[Block admission and validation]
+    B --> C[Consensus: proposal and voting]
+    B --> D[Execution pipeline]
+    D --> E[Native CLOB: matching and settlement]
+    E --> F[State and receipt commitments]
+    C --> G[Ordered blocks]
+    F --> H[Delayed commitment verification]
+    G --> H
+    H --> I[Verified execution results]
+```
+
+The diagram describes the experimental asynchronous execution path. Voting may overlap current-block execution after admission and validation of the required earlier commitment. A result for block H is verified against a finalized carrier at H+3 in the tested design.
+
+| Component | Implementation |
+| --- | --- |
+| Native execution | Deterministic Rust spot matching, reservations, balances and settlement; integer ticks and lots, cancellation-first batches and price-time priority. |
+| Execution pipeline | Sequential native execution with bounded outstanding work; execution-before-vote and asynchronous execution modes for comparison. |
+| Consensus | HotStuff-2-family validator prototype and an adapter hosting the upstream MonadBFT state machine. |
+| Persistence and verification | Per-validator durable histories in the experiment harnesses, signed quorum evidence, canonical state and ordered receipt commitments. |
+
+See the [matching specification](docs/specification.md), [execution and consensus design](docs/iteration2-consensus-design.md) and [validator implementation guide](docs/iteration2-consensus-implementation.md).
+
+## Development status
+
+| Capability | Status |
+| --- | --- |
+| Native spot order book and deterministic settlement | Implemented and tested |
+| Cross-runtime execution and native scheduler benchmarks | Implemented and independently reproduced |
+| Asynchronous execution with delayed commitments | Evaluated in four-validator experiments |
+| HotStuff-family and MonadBFT consensus integrations | Evaluated in four-validator experiments |
+| Multi-host devnet and general competing payloads | Planned |
+| Public trading API, node synchronization and live beta | Planned |
+
+The current validators are experimental integrations with a fixed-body-per-height workload. The distributed measurements use four independently keyed processes on a single shared host. There is no public network, production node release or real-funds deployment yet. EVM execution is a comparison baseline, not an integrated general-purpose smart contract layer.
+
+## Getting started
+
+### Build and test
 
 Install Git, [Rust via rustup](https://rustup.rs/) and Python 3. The repository pins Rust 1.100.1 in [rust-toolchain.toml](rust-toolchain.toml).
 
 ```sh
 git clone https://github.com/sabunjpeg/clob-rs.git
 cd clob-rs
+cargo build --workspace --locked --release
 cargo test --workspace --locked
+```
+
+### Run the native engine
+
+Generate and replay a seeded trading workload:
+
+```sh
 cargo run --release --locked -p clob-rs-bench -- --config experiments/native-smoke.json
 python3 experiments/verify_examples.py
 ```
 
-The benchmark generates and replays a seeded workload. Completed runs write their trace, status and report under `results/runs/`. The verifier replays the archived examples and checks input, state and receipt digests. Timing varies by host.
+Each completed benchmark writes its trace, status and report to `results/runs/`. The verifier checks the archived inputs, canonical state and ordered receipts. See the [native reproduction guide](docs/reproduction.md) for more workloads and correctness checks.
 
-These commands exercise the native component locally; they do not launch a public blockchain. The [native reproduction guide](docs/reproduction.md) covers additional workloads, existing trace replay and extended correctness checks.
+### Run local validators
 
-## Repository structure
+The two experimental validator integrations can be built and run on Linux using their respective pinned dependencies and documented harnesses.
 
-| Path | Purpose |
+| Integration | Instructions |
 | --- | --- |
-| [`crates/clob-rs-core/`](crates/clob-rs-core/) | Deterministic matching, collateral reservation and settlement |
-| [`crates/clob-rs-workload/`](crates/clob-rs-workload/) | Seeded workload generation, canonical traces and fixtures |
-| [`crates/clob-rs-bench/`](crates/clob-rs-bench/) | Benchmark runner, replay checks and run reports |
-| [`experiments/`](experiments/) | EVM adapters, transaction schedulers, validator implementations and experiment drivers |
-| [`results/`](results/) | Archived inputs, raw measurements, signed evidence, figures and independent reproductions |
-| [`docs/`](docs/) | Matching specification, experimental protocols and research findings |
+| HotStuff-family | [Build and qualify four local QUIC validators](docs/iteration2-consensus-implementation.md) |
+| MonadBFT | [Build and qualify four local MonadBFT validator processes](experiments/iteration3/monad-consensus/README.md) |
+| Matched comparison | [Run and verify the four-validator comparison](results/iteration3/comparison/README.md) |
 
-Start with the [matching specification](docs/specification.md) and [experimental protocol](docs/experimental-protocol.md) to understand the invariants and measurement methodology.
+These are local experiments, not commands for joining a public network. Standalone node packaging, genesis configuration and public RPC instructions will be added as the devnet is developed.
 
-## Reproduce the research
+## Project layout
 
-Choose an experiment below to inspect its evidence, verify archived observations or rerun the measured configuration.
+| Path | Description |
+| --- | --- |
+| [`crates/clob-rs-core/`](crates/clob-rs-core/) | Native matching and settlement engine |
+| [`crates/clob-rs-workload/`](crates/clob-rs-workload/) | Seeded order flow, canonical traces and test fixtures |
+| [`crates/clob-rs-bench/`](crates/clob-rs-bench/) | Benchmark and replay tooling |
+| [`experiments/consensus/`](experiments/consensus/) | Native evaluator and consensus integration support |
+| [`experiments/iteration2/consensus/`](experiments/iteration2/consensus/) | HotStuff-family validator integration |
+| [`experiments/iteration3/monad-consensus/`](experiments/iteration3/monad-consensus/) | MonadBFT integration |
+| [`experiments/evm/`](experiments/evm/) · [`experiments/scheduling/`](experiments/scheduling/) | Execution and scheduling comparisons |
+| [`experiments/`](experiments/) · [`results/`](results/) | Experiment drivers, protocols, raw measurements and verification evidence |
+| [`docs/`](docs/) | Specifications, development guides and research findings |
 
-| Research question | Reproduction instructions | Results and evidence |
+## Roadmap
+
+The next development milestone is a live beta testnet where traders, market makers and researchers can interact with the chain using test assets.
+
+### 1. Devnet
+
+- Package a reproducible node build with genesis and validator configuration.
+- Extend the fixed-body research prototype to authenticated transaction admission and general competing proposals.
+- Establish multi-host peer networking, persistent state, restart recovery and node synchronization.
+- Qualify the consensus and execution pipeline under network delay, interruptions and leader changes.
+
+### 2. Live beta testnet
+
+- Operate validators across separate hosts and evaluate consensus configuration under real network conditions.
+- Expose order placement, cancellation, balances, order books, fills and verified execution status through a trading API.
+- Provide a minimal client and test-asset funding flow so participants can run strategies and submit continuous order flow.
+- Measure verified throughput, latency distributions, backlog, resource usage and recovery under live workloads.
+- Publish deployment instructions, configurations, measurements and known limitations.
+
+### 3. Towards production
+
+Production readiness would require further protocol qualification, security review, adversarial and long-duration testing, and a design for validator participation and network operation. No mainnet date or production guarantees are announced.
+
+## Research
+
+The project builds on the experimental study *Design and Experimental Evaluation of High-Performance Decentralized Limit Order Books*. The paper investigates four architectural questions that inform the chain's development.
+
+| Experiment | Selected result | Reproduce |
 | --- | --- | --- |
-| **RQ1** | [EVM build and verification](docs/evm-replay.md) (x86-64 Linux; pinned Solar and REVM) | [Paired runtime results](results/paired/), [parallel EVM comparisons](results/parallel-evm/), [Reth/EIP-7928 holdouts](results/iteration3/holdout/README.md) |
-| **RQ2** | [Scheduler implementation and ablation guide](docs/iteration2/scheduler.md); `cargo test --manifest-path experiments/scheduling/Cargo.toml --locked` | [Scheduler results and independent repeat](results/iteration2/scheduler/), [held-out workloads](results/iteration3/holdout/README.md) |
-| **RQ3** | [Four-validator pipeline reproduction](results/iteration2/pipeline/README.md) | [Pipeline measurements and signed audit](results/iteration2/pipeline/), [heavier workloads and retained failure](results/iteration3/heavy/README.md) |
-| **RQ4** | [Matched four-validator comparison](results/iteration3/comparison/README.md), [vote-pacing evidence replay](experiments/iteration4/attribution/evidence.md) | [Load and recovery findings](docs/iteration3-findings.md), [consensus timing experiments](results/iteration4/attribution/README.md) |
+| **RQ1 — Native vs. EVM execution** | Native sequential replay was 69–85× faster across four synthetic workload profiles. | [EVM guide](docs/evm-replay.md) · [Results](results/paired/) · [Parallel EVM](results/parallel-evm/) |
+| **RQ2 — Native transaction scheduling** | Coordination costs outweighed the tested parallel scheduling benefits; direct sequential execution remained the strongest general baseline. | [Scheduler guide](docs/iteration2/scheduler.md) · [Results](results/iteration2/scheduler/) · [Holdouts](results/iteration3/holdout/README.md) |
+| **RQ3 — Asynchronous execution** | At 1,024 commands/block, verified p95 latency improved by 2.29–2.78× and verified throughput by 21–25%; both modes accumulated backlog. | [Pipeline](results/iteration2/pipeline/README.md) · [Heavier workloads](results/iteration3/heavy/README.md) |
+| **RQ4 — Consensus timing** | At 4.92 offered blocks/s, the tested MonadBFT configuration's p95 fell from about 7.37 s to 0.84 s after shortening its vote pace while retaining the 500 ms base timeout. | [Comparison](results/iteration3/comparison/README.md) · [Timing controls](results/iteration4/attribution/README.md) · [Evidence replay](experiments/iteration4/attribution/evidence.md) |
 
-Some historical reports use **RQ3A** for the execution pipeline and **RQ3B** for the consensus comparison. These correspond to **RQ3** and **RQ4**, respectively, in the paper.
+These results are measurements of specific implementations and workloads, not claims about production blockchain capacity or universal protocol superiority. The original host had four CPU equivalents and 16 GiB of memory. The [findings index](docs/experiment-index.md), [experimental protocol](docs/experimental-protocol.md) and [independent reproduction guide](results/reproduction/README.md) provide the detailed methodology and evidence. Historical RQ3A/RQ3B labels correspond to RQ3/RQ4 in the paper.
 
-The original measurements ran on an AMD EPYC 9V74 Linux host with four CPU equivalents and 16 GiB of memory. Reproduction of published timings requires the measured source revision, pinned dependencies, workload seeds and comparable hardware. Each experiment's manifest and guide specify its own measurement boundary and build identity. See the [independent reproduction guide](results/reproduction/README.md).
+The `main` branch is the canonical development branch and includes all integrated experiments. The fixed research artifact snapshot is [`8af4e4d`](https://github.com/sabunjpeg/clob-rs/tree/8af4e4d). Use each experiment's measured commit, configuration and dependency versions for timing reproduction.
 
-For a stable research snapshot, use commit [`8af4e4d`](https://github.com/sabunjpeg/clob-rs/tree/8af4e4d), which contains the archived experiments and their evidence. Use `main` to browse the integrated repository and current documentation; use the individual measured revisions when rebuilding an experiment.
+## Contributing
 
-## Future development — live beta
+Contributions to the protocol, native execution, validator integration, testing and reproducibility are welcome. Open an [issue](https://github.com/sabunjpeg/clob-rs/issues) to discuss architectural changes or report a reproducible problem.
 
-The next stage is to move from controlled, single-host validator experiments to a **live multi-host beta testnet**. The goal is to evaluate the proposed architecture under real network conditions and continuous order flow, rather than only replaying synthetic traces in a controlled environment.
-
-Planned work:
-
-1. **Distributed validators.** Deploy independently operated validator processes on separate hosts and measure the effect of network latency, bandwidth and regional placement.
-2. **Trading interface.** Expose authenticated order placement, cancellation, market data and verified execution results through a minimal client/API using test assets.
-3. **Continuous workloads.** Exercise the chain with multiple simulated or beta trading participants, longer measurement windows and varied contention; measure verified throughput, p50/p95/p99 latency, backlog and resource usage.
-4. **Fault and recovery testing.** Test node interruptions, leader recovery, network delays and competing proposals; verify financial invariants and signed finality evidence after recovery.
-5. **Reproducible public evaluation.** Publish beta deployment instructions, workload generators, configurations and measurements so other researchers can independently evaluate the system.
-
-The beta is a research testnet, not a production exchange or a system for real funds. Its purpose is to test the limits of the current findings and identify the next architectural bottlenecks.
-
-## Research artifact
-
-The repository contains the implementation and experimental evidence accompanying the paper. When reporting or reproducing a result, identify the measured source revision and link to its protocol and archived observations. Contributions that reproduce the experiments, identify limitations or propose further controlled comparisons are welcome.
+Before submitting changes, run the relevant tests and preserve deterministic matching and settlement semantics. Follow the [repository development guidelines](AGENTS.md). Performance changes should include paired measurements, correctness checks and clearly stated measurement boundaries.
