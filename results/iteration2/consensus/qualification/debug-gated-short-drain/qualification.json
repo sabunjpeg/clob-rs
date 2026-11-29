@@ -1,0 +1,279 @@
+{
+  "status": "failed",
+  "mode": "gated",
+  "argv": [
+    "experiments/iteration2/consensus/qualify.py",
+    "/tmp/clob-protocol-probe/dsr2-debug-example",
+    "/workspace/dsr2-native/experiments/consensus/native-evaluator/target/release/libclob_pipeline_eval.so",
+    "/workspace/dsr2-coordinator/experiments/iteration2/pipeline",
+    "/tmp/dsr2-consensus-gate-input",
+    "/tmp/dsr2-consensus-debug-gated",
+    "gated"
+  ],
+  "delay_us": 75000,
+  "binary_sha256": "ec3184638809e2305e0788ddc921ecaa14504dffc11e8b4761b80c83e53b54c2",
+  "library_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "controller_sha256": "4896210bdefb3ef1ab11fc0c40556858b7684fac5a516bc76fbea74402408f43",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "phases": [
+    {
+      "name": "missing_body_observed",
+      "mono_ns": 5711745247849
+    },
+    {
+      "name": "wrong_digest_observed",
+      "mono_ns": 5711748859741
+    },
+    {
+      "name": "four_verified_2",
+      "mono_ns": 5713142651496
+    },
+    {
+      "name": "validator_3_killed",
+      "mono_ns": 5713143903492
+    }
+  ],
+  "arrivals": [
+    {
+      "height": 1,
+      "scheduled_ns": 5711748868934,
+      "started_ns": 5711748870056,
+      "delivered_ns": [
+        5711749071077,
+        5711749247752,
+        5711749319059,
+        5711749384146
+      ]
+    },
+    {
+      "height": 2,
+      "scheduled_ns": 5711749387371,
+      "started_ns": 5711749387591,
+      "delivered_ns": [
+        5711749638417,
+        5711752169179,
+        5711752260125,
+        5711752350120
+      ]
+    },
+    {
+      "height": 3,
+      "scheduled_ns": 5711752353375,
+      "started_ns": 5711752353555,
+      "delivered_ns": [
+        5711752426785,
+        5711752507055,
+        5711752572694,
+        5711752657441
+      ]
+    },
+    {
+      "height": 4,
+      "scheduled_ns": 5711752658983,
+      "started_ns": 5711752659103,
+      "delivered_ns": [
+        5711752764661,
+        5711752837400,
+        5711752934276,
+        5711753006223
+      ]
+    },
+    {
+      "height": 5,
+      "scheduled_ns": 5711753007395,
+      "started_ns": 5711753007515,
+      "delivered_ns": [
+        5711753080164,
+        5711753149788,
+        5711753232472,
+        5711753343258
+      ]
+    },
+    {
+      "height": 6,
+      "scheduled_ns": 5711753344751,
+      "started_ns": 5711753344851,
+      "delivered_ns": [
+        5711753436839,
+        5711753519893,
+        5711753590659,
+        5711753660003
+      ]
+    },
+    {
+      "height": 7,
+      "scheduled_ns": 5711753661295,
+      "started_ns": 5711753661385,
+      "delivered_ns": [
+        5711753754485,
+        5711753880634,
+        5711753953323,
+        5711754027193
+      ]
+    },
+    {
+      "height": 8,
+      "scheduled_ns": 5713143906277,
+      "started_ns": 5713143906677,
+      "delivered_ns": [
+        5713144179296,
+        5713144277523,
+        5713144357663,
+        5713144434588
+      ]
+    },
+    {
+      "height": 9,
+      "scheduled_ns": 5713144436321,
+      "started_ns": 5713144436431,
+      "delivered_ns": [
+        5713144532785,
+        5713144636431,
+        5713144715329,
+        5713144787687
+      ]
+    },
+    {
+      "height": 10,
+      "scheduled_ns": 5713144789039,
+      "started_ns": 5713144789129,
+      "delivered_ns": [
+        5713145116189,
+        5713145220686,
+        5713145298533,
+        5713145374847
+      ]
+    },
+    {
+      "height": 11,
+      "scheduled_ns": 5713145377180,
+      "started_ns": 5713145377291,
+      "delivered_ns": [
+        5713145451031,
+        5713145522378,
+        5713145592503,
+        5713145721376
+      ]
+    },
+    {
+      "height": 12,
+      "scheduled_ns": 5713145723369,
+      "started_ns": 5713145723509,
+      "delivered_ns": [
+        5713145830249,
+        5713145902007,
+        5713145971551,
+        5713146077219
+      ]
+    },
+    {
+      "height": 13,
+      "scheduled_ns": 5713146078611,
+      "started_ns": 5713146078742,
+      "delivered_ns": [
+        5713146153293,
+        5713146224740,
+        5713146310779,
+        5713146384109
+      ]
+    },
+    {
+      "height": 14,
+      "scheduled_ns": 5713146385401,
+      "started_ns": 5713146385471,
+      "delivered_ns": [
+        5713146455166,
+        5713146524359,
+        5713146641995,
+        5713146718180
+      ]
+    }
+  ],
+  "launches": [
+    {
+      "node": 0,
+      "mono_ns": 5710455208236,
+      "args": [
+        "-i",
+        "node0",
+        "run",
+        "-l",
+        "127.0.0.1:50383",
+        "-d",
+        "node0",
+        "-k",
+        "0.key",
+        "-p",
+        "public_keys",
+        "--peer-list",
+        "peers",
+        "--network-delay",
+        "150ms"
+      ]
+    },
+    {
+      "node": 1,
+      "mono_ns": 5710460090962,
+      "args": [
+        "-i",
+        "node1",
+        "run",
+        "-l",
+        "127.0.0.1:37614",
+        "-d",
+        "node1",
+        "-k",
+        "1.key",
+        "-p",
+        "public_keys",
+        "--peer-list",
+        "peers",
+        "--network-delay",
+        "150ms"
+      ]
+    },
+    {
+      "node": 2,
+      "mono_ns": 5710464431275,
+      "args": [
+        "-i",
+        "node2",
+        "run",
+        "-l",
+        "127.0.0.1:44074",
+        "-d",
+        "node2",
+        "-k",
+        "2.key",
+        "-p",
+        "public_keys",
+        "--peer-list",
+        "peers",
+        "--network-delay",
+        "150ms"
+      ]
+    },
+    {
+      "node": 3,
+      "mono_ns": 5710469223686,
+      "args": [
+        "-i",
+        "node3",
+        "run",
+        "-l",
+        "127.0.0.1:56772",
+        "-d",
+        "node3",
+        "-k",
+        "3.key",
+        "-p",
+        "public_keys",
+        "--peer-list",
+        "peers",
+        "--network-delay",
+        "150ms"
+      ]
+    }
+  ],
+  "error": "TimeoutError(\"failed phase three_verified_9_while_down; observed [('verified', 6), ('executed', 12), ('executed', 13), ('ordered', 10), ('verified', 7), ('ordered', 11), ('verified', 8), ('executed', 14)]\")"
+}
