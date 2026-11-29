@@ -113,7 +113,8 @@ def capacity_probe(path, trial, run):
     return dict(trial=trial["key"], condition=trial["condition"], seed=trial["seed"], pace_ms=trial["pace_ms"],
                 offered_blocks_s=run["offered_blocks_s"], h12_third_ns=clock[0], h40_third_ns=clock[-1],
                 verified_increments=28, elapsed_s=elapsed, plateau_blocks_s=rate,
-                interval_ms=elapsed*1000/28, pace_reference_blocks_s=1000/trial["pace_ms"],
+                interval_ms=elapsed*1000/28, interval_minus_pace_ms=elapsed*1000/28-trial["pace_ms"],
+                pace_reference_blocks_s=1000/trial["pace_ms"],
                 queued_at_h12=points[0]["available_minus_verified"], queued_at_h40=points[-1]["available_minus_verified"],
                 min_available_minus_verified=min(x["available_minus_verified"] for x in points)), points
 
@@ -281,9 +282,16 @@ def report(rows, pairs, probes, historical):
               "sampled at every local third-verification event from H12 through H40. It includes work waiting for delayed finality. "
               "Each setting has one capacity probe."]
     parts.append(table(["Condition","Pace (ms)","H12–H40 time (s)","Verified blocks/s","Mean interval (ms)",
-                        "Min. available backlog","H12 backlog","H40 backlog"],
+                        "Interval minus pace (ms)","Min. available backlog","H12 backlog","H40 backlog"],
                        ([r[k] for k in ("condition","pace_ms","elapsed_s","plateau_blocks_s","interval_ms",
-                        "min_available_minus_verified","queued_at_h12","queued_at_h40")] for r in sorted(probes,key=lambda r:r["pace_ms"]))))
+                        "interval_minus_pace_ms","min_available_minus_verified","queued_at_h12","queued_at_h40")] for r in sorted(probes,key=lambda r:r["pace_ms"]))))
+    if len(probes) == 4:
+        fit = statistics.linear_regression([p["pace_ms"] for p in probes], [p["interval_ms"] for p in probes])
+        residual = max(abs(p["interval_ms"] - fit.intercept - fit.slope*p["pace_ms"]) for p in probes)
+        parts.append(f"Across the four sampled settings, a descriptive linear fit gave {fit.slope*100:.2f} ms "
+                     f"of additional mean verified interval for each additional 100 ms of configured pace. "
+                     f"The intercept was {fit.intercept:.2f} ms and the largest absolute residual was {residual:.2f} ms. "
+                     "The capacity panel has one workload seed and one run per setting.")
     parts += ["## Original stock workload reproduction",
               "Seeds 911 and 929 share the original study’s exact input manifest, oracle, stock validator executables and native library. Ratios divide fresh p95 latency by the historical p95 on that seed and arm.",
               table(["Arm","Seed","Earlier p95 (ms)","Fresh p95 (ms)","Fresh / earlier","Earlier pass","Fresh pass"],
