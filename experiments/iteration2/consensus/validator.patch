@@ -1,0 +1,421 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index a283867..2453d56 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -900,9 +900,12 @@ dependencies = [
+  "blst",
+  "hex",
+  "itertools 0.12.1",
++ "libc",
+  "parking_lot",
+  "proptest",
+  "rand",
++ "serde_json",
++ "sha2",
+  "tracing",
+  "tracing-subscriber",
+ ]
+diff --git a/Cargo.toml b/Cargo.toml
+index 00824d0..3a3a178 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -9,6 +9,9 @@ resolver = "2"
+ 
+ # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+ [dependencies]
++libc = "0.2"
++serde_json = "1"
++sha2 = "0.10"
+ blst = "0.3.11"
+ bit-vec = "0.6.3"
+ anyhow = "1.0"
+diff --git a/example/src/history.rs b/example/src/history.rs
+index 58f496e..34988f6 100644
+--- a/example/src/history.rs
++++ b/example/src/history.rs
+@@ -58,6 +58,11 @@ fn schema() -> &'static str {
+         signature blob not null,
+         signers blob not null
+     );
++    create table if not exists commit_witness (
++        committed integer not null, height integer not null, view integer not null,
++        block_id blob not null, block_prev blob not null, signature blob not null,
++        signers blob not null, primary key(committed, height)
++    );
+     create unique index if not exists history_by_view on history(view asc);
+     "#
+ }
+@@ -142,6 +147,24 @@ impl History {
+         ))
+     }
+ 
++    pub(crate) async fn voted_view(&self) -> Result<View> {
++        let view: i64 = sqlx::query_scalar("select voted from safety").fetch_one(&self.0).await?;
++        Ok(View(view as u64))
++    }
++
++    pub(crate) async fn report_commit(&self, height: u64, check: impl Fn(&Certificate<Vote>) -> Result<()>) -> Result<()> {
++        if height == 0 { return Ok(()); }
++        let rows = sqlx::query("select height, view, block_id, block_prev, signature, signers from commit_witness where committed = ? order by height")
++            .bind(height as i64).fetch_all(&self.0).await?;
++        let pair: Vec<_> = rows.into_iter().map(decode_row_into_cert).collect();
++        anyhow::ensure!(pair.len() == 2, "missing two-chain evidence");
++        let (parent, child) = (&pair[0], &pair[1]);
++        anyhow::ensure!(parent.height == height && child.height == height + 1 && parent.view + 1 == child.view && child.prev == parent.id, "invalid ordering witness at {height}");
++        check(parent)?;
++        check(child)?;
++        hotstuff2::application::ordered(height, parent.id)
++    }
++
+     pub(crate) async fn stats(&self) -> Result<Stats> {
+         let voted: i64 = sqlx::query_scalar("select voted from safety")
+             .fetch_one(&self.0)
+@@ -176,7 +199,7 @@ impl History {
+     pub(crate) async fn load_chain_after(&self, height: u64) -> Result<Vec<Certificate<Vote>>> {
+         let mut rows = sqlx::query(
+             "select height, view, block_id, block_prev, signature, signers from history 
+-            where height > ?",
++            where height > ? order by height",
+         )
+         .bind(height as i64)
+         .fetch(&self.0);
+@@ -191,7 +214,7 @@ impl History {
+     pub(crate) async fn load_chain_from(&self, height: u64) -> Result<Vec<Certificate<Vote>>> {
+         let mut rows = sqlx::query(
+             "select height, view, block_id, block_prev, signature, signers from history 
+-            where height >= ?",
++            where height >= ? order by height",
+         )
+         .bind(height as i64)
+         .fetch(&self.0);
+@@ -233,14 +256,14 @@ impl History {
+     ) -> anyhow::Result<()> {
+         let mut tx = self.0.begin().await.context("begin tx")?;
+         if let Some(voted) = voted {
+-            sqlx::query("update safety set voted = ?")
++            sqlx::query("update safety set voted = max(voted, ?)")
+                 .bind(voted.0 as i64)
+                 .execute(&mut *tx)
+                 .await
+                 .context("update voted")?;
+         }
+         if let Some(commit) = commit {
+-            sqlx::query("update safety set commit_height = ?")
++            sqlx::query("update safety set commit_height = max(commit_height, ?)")
+                 .bind(commit as i64)
+                 .execute(&mut *tx)
+                 .await
+@@ -267,6 +290,15 @@ impl History {
+                 .await
+                 .context("insert commit")?;
+         }
++        // Preserve the exact supporting certificates even if an equivalent
++        // application block is certified again with a different view later.
++        if let Some(height) = commit.filter(|h| *h > 0) {
++            sqlx::query("insert or ignore into commit_witness
++                select ?, height, view, block_id, block_prev, signature, signers
++                from history where height in (?, ?)")
++                .bind(height as i64).bind(height as i64).bind(height as i64 + 1)
++                .execute(&mut *tx).await.context("retain ordering witness")?;
++        }
+         tx.commit().await.context("commit tx")?;
+         Ok(())
+     }
+diff --git a/example/src/node.rs b/example/src/node.rs
+index 5cc0dbe..83e53f4 100644
+--- a/example/src/node.rs
++++ b/example/src/node.rs
+@@ -183,7 +183,8 @@ impl Node {
+         peers: Vec<SocketAddr>,
+         network_delay: Duration,
+     ) -> anyhow::Result<Self> {
+-        let genesis = protocol::genesis(genesis);
++        let mut genesis = protocol::genesis(genesis);
++        genesis.inner.block.id = hotstuff2::application::init()?;
+         history::insert_genesis(&db, &genesis).await?;
+         let history = History::new(db);
+         let stats = history.stats().await?;
+@@ -198,6 +199,16 @@ impl Node {
+         );
+         let chain = history.load_chain_from(stats.commit.block.height).await?;
+         let consensus = TokioConsensus::new(&participants, &keys, stats.last, stats.voted, &chain);
++        let restored = history.load_chain_from(0).await?;
++        anyhow::ensure!(restored.first() == Some(&genesis), "wrong durable genesis");
++        for (h, cert) in restored.iter().enumerate() {
++            anyhow::ensure!(cert.height == h as u64, "durable height gap");
++            if h > 0 {
++                anyhow::ensure!(cert.prev == restored[h-1].id && cert.view > restored[h-1].view, "invalid durable ancestry");
++            }
++            consensus.verify_app_certificate(cert)?;
++        }
++        history.report_commit(stats.commit.height, |cert| consensus.verify_app_certificate(cert)).await?;
+         let (cert, key) = ensure_cert(&dir, &listen)?;
+         let server_crypto = rustls::ServerConfig::builder()
+             .with_safe_defaults()
+@@ -218,6 +229,7 @@ impl Node {
+                 .transport_config(Arc::new(cfg))
+                 .clone(),
+         );
++        hotstuff2::application::ready()?;
+         Ok(Self {
+             peers,
+             history: history,
+diff --git a/example/src/protocol.rs b/example/src/protocol.rs
+index e188255..2a67f55 100644
+--- a/example/src/protocol.rs
++++ b/example/src/protocol.rs
+@@ -12,7 +12,7 @@ use hotstuff2::types::{
+     View, Vote, ID,
+ };
+ use parking_lot::Mutex;
+-use rand::{thread_rng, Rng};
++
+ use tokio::select;
+ use tokio::sync::mpsc::{self, Receiver};
+ use tokio::time::{interval, Instant};
+@@ -342,14 +342,33 @@ pub(crate) async fn process_events(
+     history: &History,
+     router: &Router,
+     local: HashSet<PublicKey>,
+-    consensus: &(impl Proposer + OnMessage + EventsAccess<TokioSink>),
++    consensus: &TokioConsensus,
+ ) {
+     let mut average_latency: f64 = 0.0;
+     let mut last = Instant::now();
+     let mut receiver = consensus.events().take_receiver();
+-    while let Some(Some(action)) = ctx.select(receiver.recv()).await {
++    let mut retry = false;
++    loop {
++        let next = if retry {
++            tokio::select! {
++                next = ctx.select(receiver.recv()) => next,
++                _ = tokio::time::sleep(Duration::from_millis(2)) => {
++                    retry = consensus.propose(ID::default()).is_err();
++                    continue;
++                },
++            }
++        } else {
++            ctx.select(receiver.recv()).await
++        };
++        let Some(Some(action)) = next else { break };
+         match action {
+             Event::Send(msg, to) => {
++                if let Message::Vote(vote) = &msg {
++                    let view = history.voted_view().await.unwrap_or_else(|e| fatal(e));
++                    if view > vote.view { continue; }
++                    if view != vote.view { fatal(anyhow::anyhow!("vote dispatch before durable state")); }
++                    hotstuff2::application::vote_dispatch(&vote.block).unwrap_or_else(|e| fatal(e));
++                }
+                 if to.is_empty() {
+                     if let Err(err) = consensus.on_message(msg.clone()) {
+                         tracing::warn!(error = ?err, "failed to validate own message")
+@@ -392,19 +411,23 @@ pub(crate) async fn process_events(
+                         last = Instant::now();
+                     });
+                 }
+-                if let Err(err) = history.update(voted, commit, timeout, chain).await {
+-                    tracing::error!(error = ?err, "state change");
+-                };
++                history.update(voted, commit, timeout, chain).await.unwrap_or_else(|e| fatal(e));
++                if let Some(height) = commit {
++                    history.report_commit(height, |cert| consensus.verify_app_certificate(cert)).await.unwrap_or_else(|e| fatal(e));
++                }
+             }
+             Event::ReadyPropose => {
+-                if let Err(err) = consensus.propose(thread_rng().gen::<[u8; 32]>().into()) {
+-                    tracing::error!(error = ?err, "propose block");
+-                }
++                retry = consensus.propose(ID::default()).is_err();
+             }
+         }
+     }
+ }
+ 
++fn fatal(error: anyhow::Error) -> ! {
++    eprintln!("validator persistence or evidence failure: {error:#}");
++    std::process::abort()
++}
++
+ pub(crate) fn generate_proofs(keys: &[PrivateKey]) -> Box<[ProofOfPossession]> {
+     keys.iter()
+         .map(|key| ProofOfPossession {
+diff --git a/src/lib.rs b/src/lib.rs
+index 5fcf6d6..2fe2853 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,3 +1,4 @@
++pub mod application;
+ mod common;
+ mod crypto;
+ pub mod pipelined;
+diff --git a/src/pipelined.rs b/src/pipelined.rs
+index 9258c7e..9ea7613 100644
+--- a/src/pipelined.rs
++++ b/src/pipelined.rs
+@@ -162,6 +162,17 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+         }
+     }
+ 
++    pub fn verify_app_certificate(&self, cert: &Certificate<Vote>) -> Result<()> {
++        if cert.height == 0 {
++            ensure!(cert.view == View(0) && cert.signers.is_empty()
++                && cert.signature == AggregateSignature::empty(), "invalid genesis sentinel");
++        } else {
++            ensure!(cert.view > View(0), "unexpected zero view");
++            self.verify_certificate(Domain::Vote, &cert.inner, &cert.signature, &cert.signers)?;
++        }
++        crate::application::verify(&cert.block)
++    }
++
+     pub fn public_keys(&self) -> impl IntoIterator<Item = (Signer, PublicKey)> + '_ {
+         self.keys.iter().map(|(signer, key)| (*signer, key.public()))
+     }
+@@ -171,7 +182,8 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+         fields(view = ?cert.view, height = cert.block.height),
+     )]
+     pub(crate) fn on_synced_certificate(&self, cert: Certificate<Vote>) -> Result<()> {
+-        self.verify_certificate(Domain::Vote, &cert.inner, &cert.signature, &cert.signers)?;
++        ensure!(cert.height > 0);
++        self.verify_app_certificate(&cert)?;
+ 
+         let mut state = self.state.lock();
+         let last_cert: &Certificate<Vote> = state.chain.last_key_value().map(|(_, cert)| cert).unwrap();
+@@ -209,20 +221,26 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+         tracing::debug!(propose = ?propose, "received propose");
+         ensure!(propose.signer == self.participants.leader(propose.view));
+         self.verify_one(Domain::Propose, &propose.inner, &propose.signature, propose.signer)?;
+-        if propose.block.height > 1 {
+-            ensure!(propose.block.height == propose.lock.height + 1);
+-            ensure!(propose.block.prev == propose.lock.id);
+-            self.verify_certificate(Domain::Vote, &propose.lock.inner, &propose.lock.signature, &propose.lock.signers)?;
++        ensure!(propose.block.height > 0 && propose.lock.height.checked_add(1) == Some(propose.block.height));
++        ensure!(propose.block.prev == propose.lock.id);
++        if propose.block.height == 1 {
++            ensure!(propose.commit == propose.lock);
++        } else {
++            ensure!(propose.commit.height.checked_add(1) == Some(propose.lock.height));
++            ensure!(propose.lock.prev == propose.commit.id && propose.lock.view > propose.commit.view);
+         }
+-        if propose.block.height > 2 {
+-            ensure!(propose.lock.height == propose.commit.height + 1);
+-            ensure!(propose.lock.block.prev == propose.commit.block.id);
+-            if !self.state.lock().is_known_cert(&propose.commit) {
+-                self.verify_certificate(Domain::Vote, &propose.commit.inner, &propose.commit.signature, &propose.commit.signers)?;
+-            }
++        ensure!(propose.view > propose.lock.view);
++        {
++            let state = self.state.lock();
++            let highest = state.chain.last_key_value().context("missing chain")?.1;
++            ensure!(propose.view == state.view.max(propose.lock.view + 1));
++            ensure!(propose.view > state.voted && propose.lock.view >= highest.view);
+         }
+-        
+-        let (commit, update) = {
++        self.verify_app_certificate(&propose.commit)?;
++        self.verify_app_certificate(&propose.lock)?;
++        crate::application::verify(&propose.block)?;
++
++        {
+             let mut state = self.state.lock();
+ 
+             if propose.lock.view + 1 > state.view {
+@@ -244,38 +262,27 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+             } else {
+                 None
+             };
+-            if propose.lock.view > View(1) {
++            if propose.lock.height > 0 {
+                 update.push(propose.lock.clone());
+                 state.update_chain(propose.lock.clone(), commit.clone());
+             }
+ 
+             state.voted = propose.view;
+-            (commit, update)
+-        };
+-        self.events.send(
+-            Event::StateChange {
++            self.events.send(Event::StateChange {
+                 voted: Some(propose.view),
+-                commit: commit,
++                commit,
+                 chain: update,
+                 timeout: None,
+-            }
+-        );
+-
+-        let vote = Vote {
+-            view: propose.view,
+-            block: propose.block.clone(),
+-        };
+-        let to_sign = &vote.to_bytes();
+-        self.keys.iter().for_each(|(signer, pk)| {
+-            self.send_leader(
+-                Message::Vote(Signed {
+-                    inner: vote.clone(),
+-                    signer: *signer,
+-                    signature: CRYPTO::sign(pk, Domain::Vote, to_sign),
+-                }),
+-                propose.view + 1,
+-            );
+-        });
++            });
++            let vote = Vote { view: propose.view, block: propose.block.clone() };
++            let to_sign = vote.to_bytes();
++            self.keys.iter().for_each(|(signer, pk)| {
++                self.send_leader(Message::Vote(Signed {
++                    inner: vote.clone(), signer: *signer,
++                    signature: CRYPTO::sign(pk, Domain::Vote, &to_sign),
++                }), propose.view + 1);
++            });
++        }
+         Ok(())
+     }
+ 
+@@ -286,9 +293,16 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+     pub(crate) fn on_vote(&self, vote: Signed<Vote>) -> Result<()> {
+         ensure!(vote.view == self.state.lock().view);
+         self.verify_one(Domain::Vote, &vote.inner, &vote.signature, vote.signer)?;
++        {
++            let state = self.state.lock();
++            let highest = state.chain.last_key_value().context("missing chain")?.1;
++            ensure!(vote.view == state.view && vote.prev == highest.id && vote.height == highest.height + 1);
++        }
++        crate::application::verify(&vote.block)?;
+ 
+         let votes = {
+             let mut state = self.state.lock();
++            ensure!(state.view == vote.view);
+ 
+             let last_cert = state.chain.last_key_value().map(|(_, cert)| cert).unwrap();
+             ensure!(vote.block.height == last_cert.block.height + 1);
+@@ -318,10 +332,12 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+                 signers: votes.signers().into(),
+             };
+             let mut state = self.state.lock();
++            ensure!(state.view == cert.view);
+             let prev_cert = state.chain
+                 .get(&(cert.height - 1))
+-                .expect("commit certificate is never pruned from the chain")
++                .context("candidate parent unavailable")?
+                 .clone();
++            ensure!(prev_cert.id == cert.prev);
+ 
+             tracing::debug!(
+                 view=%cert.inner.view, height=%cert.height, 
+@@ -447,8 +463,14 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+     }
+ 
+     #[tracing::instrument(skip(self))]
+-    fn propose(&self, id: ID) -> Result<()> {
+-        let mut proposal = self.state.lock().take_proposal()?;
++    fn propose(&self, _unused: ID) -> Result<()> {
++        let template = self.state.lock().proposal.clone().context("no pending proposal")?;
++        let id = crate::application::build(&template.block)?;
++        let mut state = self.state.lock();
++        let current = state.proposal.as_ref().context("proposal changed while waiting")?;
++        ensure!(current.view == template.view && current.block == template.block && current.lock == template.lock);
++        ensure!(state.view <= current.view && current.view <= state.view + 1);
++        let mut proposal = state.take_proposal()?;
+         proposal.block.id = id;
+         self.send_proposal(proposal);
+         Ok(())
