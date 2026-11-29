@@ -91,6 +91,8 @@ def main():
                "--rate",str(t["rate"]),"--timeout","60","--prelude",str(PRELUDE),
                "--library",str(args.library.resolve()),"--protocol-revision",B_SOURCE if b else args.c_revision,
                "--native-revision",NATIVE]
+        if b:
+            cmd.extend(["--study", "RQ3B"])
         if t["restart"]:
             cmd.append("--restart")
         print(t["key"],flush=True)

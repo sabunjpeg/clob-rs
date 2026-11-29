@@ -267,6 +267,7 @@ def main():
     ap.add_argument("inputs",type=Path)
     ap.add_argument("out",type=Path)
     ap.add_argument("mode",choices=["gated","overlap"])
+    ap.add_argument("--study",choices=["RQ3A","RQ3B"],default="RQ3A")
     ap.add_argument("--rate",type=float,required=True,help="offered blocks/second after warm-up")
     ap.add_argument("--prelude",type=int,default=8)
     ap.add_argument("--timeout",type=float,default=20)
@@ -285,7 +286,7 @@ def main():
     if args.library:
         libdir=str(args.library.resolve().parent)
         os.environ["LD_LIBRARY_PATH"]=os.pathsep.join([libdir,os.environ.get("LD_LIBRARY_PATH","")]).rstrip(os.pathsep)
-    report=dict(status="incomplete",panel="RQ3A",issue=64,argv=os.sys.argv,platform=platform.platform(),
+    report=dict(status="incomplete",panel=args.study,issue=84 if args.study=="RQ3B" else 64,argv=os.sys.argv,platform=platform.platform(),
                 affinity=sorted(os.sched_getaffinity(0)),cpu_max=limit("cpu.max"),memory_max=limit("memory.max"),
                 driver_sha=git("rev-parse","HEAD"),driver_dirty=git("status","--porcelain"),
                 upstream_revision="9c0694bae302c062609e425436fad4cf710b7fd7",

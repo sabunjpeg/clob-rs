@@ -69,3 +69,21 @@ to the quorum height at relaunch and continued progress while down. A normal
 node outage is a distinct measurement from a targeted leader interruption.
 Report peer bandwidth from process-scoped UDP measurement in separate dedicated
 diagnostic runs; any unavailable metric must be identified explicitly.
+
+## Separate diagnostics
+
+Use the shared seed-347, 18-height, eight-command qualification trace, fresh
+keys and the same 150 ms pacemaker parameter in each arm. For targeted outage
+withhold H1 until an elected proposer requests the missing body. In C also
+retain its actual CreateProposal round. Before H1 exists, B can reach that
+application gate only by building the elected proposal. Kill that process,
+release H1–15, await quorum verification of H8, rejoin it, release H16–18 and
+require full-prefix verification on all four. Preserve the witness, kill and
+release times, third-observed verified events and public certificates.
+
+In a separate intact run, trace successful UDP send syscalls per validator.
+Measure from the first body release boundary until all four verify H18. Record
+per-roster-peer UDP payload bytes, including QUIC overhead where applicable,
+and count self-addressed sends separately. Bandwidth includes protocol traffic
+for empty finality carriers in the same window and excludes network-layer
+headers. Report the traced diagnostic apart from the untraced load panel.
