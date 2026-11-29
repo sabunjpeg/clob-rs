@@ -1,6 +1,6 @@
 # clob-rs
 
-`clob-rs` is a thesis research artifact for studying how replicated exchanges execute and verify central limit order book (CLOB) trades. It uses a deterministic Rust spot matching engine as a reference for experiments on Solidity/EVM execution, native parallel scheduling, and the interaction between execution and consensus.
+`clob-rs` is a research artifact for experimenting how replicated exchanges execute and verify central limit order book (CLOB) trades. It uses a deterministic Rust spot matching engine as a reference for experiments on Solidity/EVM execution, native parallel scheduling, and the interaction between execution and consensus.
 
 ## Run locally
 
