@@ -1,0 +1,43 @@
+name: Matched B/C evidence
+on: [push, pull_request]
+jobs:
+  restore-and-verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore all preregistered cases and reproduce the tables
+        shell: bash
+        run: |
+          driver=experiments/iteration3/comparison
+          result=results/iteration3/comparison
+          scratch="$RUNNER_TEMP/comparison"
+          python3 -B "$driver/restore.py" "$result/raw" "$scratch"
+          python3 -B "$driver/reduce.py" --primary "$scratch/primary" --calibration "$scratch/calibration" --repeat "$scratch/repeat" \
+            --diagnostic "$scratch/diagnostics/leader-B" --diagnostic "$scratch/diagnostics/leader-C" \
+            --diagnostic "$scratch/diagnostics/bandwidth-B" --diagnostic "$scratch/diagnostics/bandwidth-C" \
+            --independent-metrics "$result/independent-repeat/metrics.json" --no-figure --output "$scratch/analysis"
+          for file in "$result"/analysis/*.csv; do cmp "$file" "$scratch/analysis/$(basename "$file")"; done
+      - name: Recheck all 34 independent signed-history reports
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/decoder"
+          source "$RUNNER_TEMP/decoder/bin/activate"
+          pip install blake3==1.0.8 eth-account==0.13.7 coincurve==21.0.0
+          cargo build --locked --release --manifest-path experiments/consensus/vote-check/Cargo.toml
+          cargo build --locked --release --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml
+          b=experiments/consensus/vote-check/target/release/clob-vote-check
+          c=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+          scratch="$RUNNER_TEMP/comparison"
+          for panel in calibration primary repeat diagnostics; do
+            inputs="$scratch/inputs"
+            if [[ $panel == diagnostics ]]; then inputs="$inputs/inputs"; fi
+            python -B experiments/iteration3/comparison/verify_b.py "$panel" "$scratch/$panel" "$inputs" "$b" "$scratch/check/$panel"
+            python -B experiments/iteration3/c-audit/panel.py "$scratch/$panel" "$scratch/inputs" "$scratch/check/$panel" "$c"
+            python - "$panel" "$scratch/check/$panel" <<'PY'
+          import json, pathlib, sys
+          expected = pathlib.Path("results/iteration3/comparison/audits", sys.argv[1])
+          def reports(path):
+              return {f.name: json.loads(f.read_bytes()) for f in path.glob("*.json")}
+          assert reports(expected) == reports(pathlib.Path(sys.argv[2]))
+          PY
+          done
