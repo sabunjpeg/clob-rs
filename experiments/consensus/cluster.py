@@ -151,7 +151,7 @@ def main():
     cli.add_argument('--archive', type=Path, default=Path('results/examples/native-smoke'))
     args = cli.parse_args()
     binary = args.binary.resolve()
-    evidence = {'upstream_revision': SOURCE, 'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'timeout_seconds_per_phase': args.timeout, 'scope': 'consensus block identity, four local QUIC processes, random proposal IDs' if not args.observer else 'consensus with an application input ID; independent post-commit observers'}
+    evidence = {'expected_upstream_revision': SOURCE, 'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'timeout_seconds_per_phase': args.timeout, 'scope': 'consensus block identity, four local QUIC processes, random proposal IDs' if not args.observer else 'consensus with an application input ID; independent post-commit observers'}
     with args.output.open('x') as output, tempfile.TemporaryDirectory(prefix='clob-quic-') as tmp:
         try:
             run(binary, Path(tmp), args.timeout, evidence, args.observer.resolve() if args.observer else None, args.archive)

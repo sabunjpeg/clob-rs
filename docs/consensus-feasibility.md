@@ -24,7 +24,9 @@ The Rust example's `on_propose` validates the signed proposal and chain certific
 
 ## Reproduce the HotStuff probes
 
-Use fresh directories and empty output paths. The cluster script deletes only its private temporary keys, node databases and scratch files when it exits. Its JSON preserves the protocol source SHA, binary digest, launch arguments, per-replica prefix hashes, endpoints, public-key file digest and observed outcomes. New runs use new keys, random block IDs and ports, so compare the per-run agreement predicates. Use `results/consensus/2026-11-29` for the retained observations. The test machine ran Debian 13 x86-64, Linux 6.18.57, AMD EPYC 9V74, four CPUs of cgroup quota and 16 GiB of memory. Builds and functional checks shared the host. No benchmark used their elapsed times.
+Use fresh directories and empty output paths. The cluster script deletes only its private temporary keys, node databases and scratch files when it exits. Its JSON records the expected source revision, binary digest, launch arguments, per-replica prefix hashes, endpoints, public-key file digest and observed outcomes. In the original two reports the field `upstream_revision` declares the expected SHA. The runner identifies the executable by hashing its bytes and cannot infer its build revision from that digest. The retained builds were made from the separately checked-out commits. The provenance manifest links observed checkout SHAs and lockfiles to the measured binaries, including the sole modified driver for the observer run. [Build identities](../results/consensus/2026-11-29/provenance.json)
+
+New runs use new keys, random block IDs and ports, so compare the per-run agreement predicates. Use `results/consensus/2026-11-29` for the retained observations. The test machine ran Debian 13 x86-64, Linux 6.18.57, AMD EPYC 9V74, four CPUs of cgroup quota and 16 GiB of memory. Builds and functional checks shared the host. No benchmark used their elapsed times.
 
 ```bash
 # From the clob-rs checkout
