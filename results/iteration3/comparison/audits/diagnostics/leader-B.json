@@ -1,0 +1,97 @@
+{
+  "arm": "B",
+  "case": "leader",
+  "status": "complete",
+  "error": null,
+  "public_roster_sha256": "8ee9fdfa9d455edd0c7096b3a2d1d08b80bad28b53411ce9cb32fe4a5ebf626b",
+  "input_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "distinct_aggregate_signatures_verified": 22,
+  "verified_tips": [
+    18,
+    18,
+    18,
+    18
+  ],
+  "nodes": [
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 13,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    }
+  ],
+  "election": {
+    "victim": 2,
+    "witness": {
+      "height": 1,
+      "kind": "body_stalled",
+      "missing": true,
+      "mono_ns": 11284342330584
+    },
+    "kill_to_3_observed_h8_ms": 9792.147436,
+    "relaunch_to_victim_h8_ms": 69.154032,
+    "relaunch_to_victim_h18_ms": 3083.842835
+  }
+}
