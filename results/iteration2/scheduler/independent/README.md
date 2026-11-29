@@ -31,3 +31,29 @@ python3 -B experiments/scheduling/review/verify_optimized.py /tmp/dsr2-ablation 
 ```
 
 [Independent reference observations](qualification/independent-oracle.json.gz) · [Archived workload observations](qualification/archived-matrix.jsonl.gz) · [Qualification manifest](qualification/archived-matrix-manifest.json)
+
+## Timing and allocator replication
+
+The independent build measured all 1,680 uninstrumented randomized cells and 90 allocation diagnostics in two consecutive exclusive runs. Both matrices have complete semantic agreement with their primary run. All 12 deterministic execution counters in each uninstrumented row matched across runs. The observations are closed-loop component timings on the recorded host. The allocation diagnostic measures cumulative requested bytes over replay.
+
+| Four-worker paired effect | Primary | Independent |
+| --- | ---: | ---: |
+| Uniform, original optimistic ÷ sparse optimistic | 2.47× | 2.52× |
+| Uniform, original DAG ÷ sparse DAG | 1.96× | 2.01× |
+| Hot book, sparse DAG ÷ inline singleton DAG | 8.44× | 7.16× |
+| Shared accounts, original partition ÷ coarse partition | 2.37× | 2.17× |
+| Large blocks, sequential ÷ adaptive | 0.45× | 0.41× |
+
+Each estimate first takes the median elapsed time of two repetitions within each seed, then the median of six paired seed ratios. On uniform inputs, sparse optimistic projection reduced the median requested bytes from 28,952,840 to 4,886,016 in both runs. Sparse DAG reduced 23,429,568 to 4,960,832 bytes. At four workers, each of the five replicated point estimates for the sparse optimistic method remained below 0.05× sequential throughput. The independent large-block adaptive estimate was 0.41× with a seed-bootstrap interval of 0.38–0.47×. Its 64-command uniform, shared and hot cases selected direct execution, with point estimates of 1.01×, 1.01× and 1.03× relative to direct execution.
+
+The complete paired effects include every seed ratio and percentile intervals. The independent reducer draws 10,000 sets of six paired seeds with Python's Mersenne Twister seeded at 20261130. The primary analysis uses NumPy's generator with the same seed, so simulated interval endpoints can differ. Point estimates are independent of the generator.
+
+```sh
+# With the two release binaries built as above, reserve the host for each run.
+(cd /tmp/dsr2-ablation && python3 -B experiments/scheduling/iteration2/ablate.py measure /tmp/dsr2-ablation-repeat)
+python3 -B experiments/scheduling/iteration2/postalloc.py run /tmp/dsr2-ablation /tmp/dsr2-postalloc-repeat
+python3 -B experiments/scheduling/review/ablation_comparison.py PRIMARY_TIMING /tmp/dsr2-ablation-repeat /tmp/dsr2-effects.json
+python3 -B experiments/scheduling/review/alloc_comparison.py PRIMARY_ALLOCATION /tmp/dsr2-postalloc-repeat /tmp/dsr2-allocations.json
+```
+
+[Raw ablation rows](ablation/observations.jsonl.gz) · [Timing manifest](ablation/manifest.json) · [Paired effects](ablation/comparison.json) · [Raw allocation rows](postalloc/observations.jsonl.gz) · [Allocation manifest](postalloc/manifest.json) · [Allocation estimates](postalloc/comparison.json)
