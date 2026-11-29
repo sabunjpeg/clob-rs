@@ -53,3 +53,15 @@ python3 -B experiments/independent/compare.py rq2 "$original_rq2" "$review_dir/r
 | RQ2 bounded, five scenarios × six seeds × ten methods/worker combinations | [Run manifest](rq2-repeat/manifest.json) · [300 observations](rq2-repeat/observations.jsonl.gz) · [Paired effects](rq2-repeat/variance.json) | All 300 original and reproduced observations matched trace, genesis, final-state and receipt hashes and business counts. All four-worker median speedups stayed below one. For four-worker static partitioning, the uniform scenario gave 0.140× originally and 0.143× on repetition. The shared-account scenario gave 0.418× and 0.377×. |
 
 These medium-to-short component runs share the host and synthetic traces. Reproduction measures run-to-run variation on those inputs. New machines, workloads and implementations require their own measurements. The [packaged verification rerun](packaged-checks.json) records the full source and binary hashes for the independent EVM and scheduling correctness entry points.
+
+## Scheduled-arrival replication
+
+The RQ2 finite-window replication used a clean release build at `417ab611f2b397be3f1ab844f512f04e203be35f`. The load generator consumed the original bounded primary calibration and repeated both workloads, six seeds, four methods and ten offered rates per workload. An independent endpoint checker integrates a timeline of arrivals and completions to derive backlog, using exact rational arithmetic for each quarter-window average. It also reconstructs scheduled arrivals, deadline completion, maximum producer lateness, drain, nearest-rank p95 and the finite pass criterion. It checks complete semantic outputs between collections. Throughput eligibility is conditional on the short 24-block windows.
+
+```bash
+git worktree add --detach "$review_dir/scheduling-load" 417ab611f2b397be3f1ab844f512f04e203be35f
+(cd "$review_dir/scheduling-load" && python3 -B experiments/scheduling/load.py "$original_rq2/observations.jsonl" "$review_dir/rq2-open-repeat")
+python3 -B experiments/independent/check_flow.py "$original_rq2_open" "$review_dir/rq2-open-repeat"
+```
+
+Across 480 paired seed/workload/method/rate cells, inputs, states, receipts and business counts reproduced in every cell. The independently reconstructed finite-window pass/fail results agreed between collections in 449 cells. For uniform sequential execution, the highest tested rate at which all six seeds passed shifted from 524,288 to 262,144 offered commands/s. Shared-account sequential and static execution both repeated at 262,144. At least one scenario/method combination changed between having and lacking an all-seed pass. See the complete pass counts and supplied rate grid before interpreting any individual crossing. [Manifest](rq2-open-repeat/manifest.json) · [480 raw event records](rq2-open-repeat/observations.jsonl.gz) · [Reconstructed endpoints and counts](rq2-open-repeat/endpoints.json)
