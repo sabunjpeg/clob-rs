@@ -1,0 +1,10 @@
+=== RUN   TestIntegration_FourNodesHappyPath
+    integration_test.go:119: Node 0 committed 63 blocks
+    integration_test.go:121: Node 1 committed 62 blocks
+    integration_test.go:121: Node 2 committed 63 blocks
+    integration_test.go:121: Node 3 committed 63 blocks
+    integration_test.go:135: ✅ All 4 nodes committed at least 62 blocks with matching hashes
+    integration_test.go:136: Total network messages: 257
+--- PASS: TestIntegration_FourNodesHappyPath (0.15s)
+PASS
+ok  	github.com/edgedlt/hotstuff2	0.155s
