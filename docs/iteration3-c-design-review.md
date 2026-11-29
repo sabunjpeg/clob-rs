@@ -17,3 +17,15 @@ Each worker exclusively owns one identity, independent durable storage and its n
 Before comparison, qualify genuine signed ordering across four peers, exact roots and identifier agreement, missing inputs/delayed results, a bounded live executor, and an ordinary killed validator's independently verified catch-up to three live peers. Use the same files, proposal bounds, engine and workload, offered clocks, topology, CPU envelope, warm-up, duration, drains, finality barrier and failure definitions in both arms. Record each stack's transport and retry behavior, signing and storage cost, fsync/grouping policy, polling and native worker configuration. Implementations with different transport or durability costs support a matched-demand whole-system comparison. They cannot isolate an effect caused solely by the consensus algorithm. A stock-client comparison requires a production validator path, and scripted input selection can coexist with independently produced, authenticated validator messages. Scope conclusions to the tested adapters and local deployment.
 
 The proposed deployment is approved for functional qualification under these conditions. The matched performance panel depends on passing the evidence gates on the actual binaries.
+
+## Offline verification
+
+Build the small signature verifier with the repository Rust toolchain. Run the Python decoder with the BLAKE3/RLP/eth-account versions used for the [file-ledger reproduction](../results/iteration2/monad-ledger-independent/README.md). It reads the controller's public `certificates/` tree, the exact prepared `manifest.json` and numbered `bodies/` files. It never needs the validators’ private identities.
+
+```sh
+cargo build --locked --release -j1 --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml
+python3 -B experiments/iteration3/c-audit/audit.py PUBLIC_CERTIFICATES PREPARED_INPUTS \
+  experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+```
+
+The independent decoder checks BLAKE3 block/body names and secp256k1 envelope/tip authors, hashes every framed consensus input and signing-fence record, authenticates individual BLS votes, embedded QCs and actual round signatures, and checks each finalized H against a consecutive-round witness already supported by that validator's logged inputs/outputs. A local quorum of three signed votes can supply the same certified subject at the third input, even before the collector sends its aggregate. It verifies each native journal record against per-height Python CLOB roots, maps the durable upstream lineage to the agreed application identifiers, and compares each actual signed vote transmission with local queue/execution history. Survivor/restart behavior and arrival-time statistics are separately checked against the controller's recorded clock and interruption timeline.
