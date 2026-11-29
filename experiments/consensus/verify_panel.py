@@ -25,6 +25,15 @@ def compare(ours, published):
     checked(all(math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12) for a, b in fields), "service/backlog mismatch")
     checked(service["finite_window_pass"] == published["sustainable_over_trial"], "finite-window classification")
 
+    recovered = ours["recovery"]
+    if recovered:
+        for own, primary in (("target_at_restart", "quorum_verified_h_at_restart"),
+                             ("prior_target_known", "height_known_before_stop"),
+                             ("local_ready_ms", "relaunch_to_ready_ms"), ("catchup_ms", "node3_catch_up_ms")):
+            checked(recovered[own] == published["recovery"][primary], f"recovery {own}")
+    else:
+        checked(published["recovery"] is None, "spurious recovery metric")
+
 
 def audit(panel, inputs, verifier, published):
     plan = json.loads((panel / "plan.json").read_bytes())

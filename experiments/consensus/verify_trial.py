@@ -271,6 +271,28 @@ def partial_qualification(trial, inputs, verifier):
                 public_roster_sha256=roster_hash, distinct_aggregate_signatures_verified=count)
 
 
+def recovery(report, logs, local, n):
+    if not report["restart"]:
+        checked(not report["fault"], "unexpected interruption in ordinary trial")
+        return None
+    stopped, restarted = report["fault"]
+    checked(stopped["node"] == restarted["node"] == 3 and stopped["kind"] == "stopped"
+            and restarted["kind"] == "restarted", "wrong interruption schedule")
+    stop, start = stopped["mono_ns"], restarted["mono_ns"]
+    checked(stop < start and not any(stop < e["mono_ns"] < start for e in logs[3]),
+            "unexpected activity on interrupted node")
+    third = {h: sorted(local["verified", h].values())[2] for h in range(1, n+1)}
+    target = max((h for h,t in third.items() if t <= start), default=0)
+    at_stop = max((h for h,t in third.items() if t <= stop), default=0)
+    known = target == 0 or any(e["kind"] == "verified" and e["height"] == target and e["mono_ns"] < stop
+                               for e in logs[3])
+    restored = [e for e in logs[3] if e["mono_ns"] >= start]
+    ready = min(e["mono_ns"] for e in restored if e["kind"] == "ready")
+    checkpoint = min(e["mono_ns"] for e in restored if e["kind"] == "verified" and e["height"] >= target)
+    return dict(target_at_restart=target, prior_target_known=known, local_ready_ms=(ready-start)/1e6,
+                catchup_ms=(max(ready, checkpoint)-start)/1e6, quorum_progress_while_down=target-at_stop)
+
+
 def verify(trial, inputs, verifier):
     report = json.loads((trial / "run.json").read_bytes())
     checked(report["status"] == "complete", "trial is not completed")
@@ -320,6 +342,7 @@ def verify(trial, inputs, verifier):
                 distinct_aggregate_signatures_verified=count,
                 confirmed_commands=sum(h["commands"] for h in chain[1:n+1]),
                 confirmed_fills=sum(h["fills"] for h in chain[1:n+1]), nodes=nodes,
+                recovery=recovery(report, logs, local_first, n),
                 observation_metrics=timing(report, arrivals, observed_quorum, local_first, chain))
 
 
