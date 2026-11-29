@@ -4,7 +4,7 @@ The validator overlay targets the upstream Rust QUIC prototype at `9c0694bae302c
 
 ## Build
 
-Build the release native evaluator from the research checkout containing `experiments/consensus/native-evaluator`. The Rust 1.79 toolchain builds the upstream consensus client and its original locked dependency graph. Protobuf tooling and a native C toolchain are required by the example. The script creates a fresh upstream checkout, applies the committed patch, overlays the application module, builds the validator and runs the generated admission test. Historical debug evidence uses the same code with `CLOB_BUILD_PROFILE=dev`. Use an absolute new directory for the build.
+Build the release native evaluator from the research checkout containing `experiments/consensus/native-evaluator`. The Rust 1.79 toolchain builds the upstream consensus client and its original locked dependency graph. The build uses a native C toolchain and the Protobuf compiler bundled by `prost-build` on this Linux host. The script creates a fresh upstream checkout, applies the committed patch, overlays the application module, builds the validator and runs the generated admission test. Historical debug evidence uses the same code with `CLOB_BUILD_PROFILE=dev`. Use an absolute new directory for the build.
 
 ```sh
 cargo build --manifest-path experiments/consensus/native-evaluator/Cargo.toml --locked --release -j1
