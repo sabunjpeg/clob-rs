@@ -53,3 +53,39 @@ independent-seed reproduction. Verify fresh signed ordering and D=3 results
 offline, with a second analyst examining the causal evidence. Single-host
 results depend on the tested implementation, timing configuration and file
 system. This experiment does not estimate production-network protocol limits.
+
+## Repeating the live experiment
+
+The original, rebuilt and native binaries used here are identified in the
+[qualification receipt](../../../results/iteration4/profile-qualification/build.json)
+and [iteration-three release receipt](../../../results/iteration3/monad-consensus/release/build.json).
+The [profiler instructions](../profile/README.md) describe staging the pinned
+upstream checkout and applying the explicit vote-pace configuration. The same
+rebuilt validator runs every C parameter intervention. The controller records
+each process's actual pace at startup.
+
+From a committed checkout, supply absolute paths for the two original releases,
+the controlled C release and the native library. The runner as executed was
+`e33c794` and the controlled runtime source was `f194e89`. On a new host, a
+source rebuild with different build paths or toolchains can yield different
+binary fingerprints. For that replication, prepare a JSON object with the
+three locally built SHA-256 values keyed by `hotstuff`, `monad`, and `library`.
+Pass its path via `--reference-hashes` and retain the new build receipt. The
+default checks the published binary fingerprints.
+
+```bash
+driver=experiments/iteration4/attribution/campaign.py
+study=$(mktemp -d)
+args=(--out "$study/runs" --inputs "$study/inputs" --profiles "$study/profiles"
+      --hotstuff "$HOTSTUFF" --monad "$MONAD_ORIGINAL" --shadow "$MONAD_CONTROLLED"
+      --library "$NATIVE_LIB" --shadow-revision "$CONTROLLED_SOURCE")
+for panel in primary repeat capacity profile; do
+  python3 -B "$driver" "$panel" "${args[@]}" --prepare
+done
+for panel in primary repeat capacity profile; do
+  taskset -c 0-3 python3 -B "$driver" "$panel" "${args[@]}"
+done
+```
+
+The [offline evidence instructions](evidence.md) rebuild the reported results
+directly from the public archives, without running another timed network.
