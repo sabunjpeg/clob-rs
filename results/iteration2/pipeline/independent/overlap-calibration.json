@@ -20,7 +20,8 @@
       "execution_and_votes": {
         "vote_dispatches": 54,
         "before_current_execution": 0,
-        "max_outstanding": 1
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
       }
     },
     {
@@ -36,7 +37,8 @@
       "execution_and_votes": {
         "vote_dispatches": 54,
         "before_current_execution": 0,
-        "max_outstanding": 1
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
       }
     },
     {
@@ -52,7 +54,8 @@
       "execution_and_votes": {
         "vote_dispatches": 54,
         "before_current_execution": 0,
-        "max_outstanding": 1
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
       }
     },
     {
@@ -68,10 +71,12 @@
       "execution_and_votes": {
         "vote_dispatches": 55,
         "before_current_execution": 0,
-        "max_outstanding": 1
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
       }
     }
   ],
+  "recovery": null,
   "observation_metrics": {
     "ordered": {
       "on_time_heights": 33,
