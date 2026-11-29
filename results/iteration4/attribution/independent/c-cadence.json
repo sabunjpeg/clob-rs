@@ -1,0 +1,753 @@
+[
+  {
+    "panel": "primary",
+    "key": "911-C200-d50",
+    "condition": "C200-d50",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 200,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 194.0827805,
+    "third_vote_to_qc_egress_ms": 4.977022,
+    "qc_egress_to_next_proposal_ms": 3.393643,
+    "proposal_spacing_ms": 202.4991885
+  },
+  {
+    "panel": "primary",
+    "key": "911-C100-d100",
+    "condition": "C100-d100",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 9.657535500000002,
+    "third_vote_to_qc_egress_ms": 5.0460745,
+    "qc_egress_to_next_proposal_ms": 188.0917715,
+    "proposal_spacing_ms": 203.2616
+  },
+  {
+    "panel": "primary",
+    "key": "911-C300-d50",
+    "condition": "C300-d50",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 4,
+    "emitted_timeout_rounds": 1,
+    "unique_observed_standalone_votes": 239,
+    "same_round_send_vote_inputs": 238,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 238,
+      "send_vote_round_offset_-1": 1
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.830106,
+    "third_vote_to_qc_egress_ms": 4.378325500000001,
+    "qc_egress_to_next_proposal_ms": 2.8808610000000003,
+    "proposal_spacing_ms": 302.61816699999997
+  },
+  {
+    "panel": "primary",
+    "key": "929-C300-d50",
+    "condition": "C300-d50",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 238,
+    "same_round_send_vote_inputs": 235,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 1,
+      "send_vote_round_offset_+0": 235,
+      "send_vote_round_offset_-1": 2
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.7660575,
+    "third_vote_to_qc_egress_ms": 4.957113,
+    "qc_egress_to_next_proposal_ms": 3.09832,
+    "proposal_spacing_ms": 303.24657249999996
+  },
+  {
+    "panel": "primary",
+    "key": "929-C400-d50",
+    "condition": "C400-d50",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 400,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 394.9224775,
+    "third_vote_to_qc_egress_ms": 5.304722,
+    "qc_egress_to_next_proposal_ms": 2.6752335,
+    "proposal_spacing_ms": 402.932351
+  },
+  {
+    "panel": "primary",
+    "key": "929-C100-d100",
+    "condition": "C100-d100",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 10.575164000000001,
+    "third_vote_to_qc_egress_ms": 5.3486075,
+    "qc_egress_to_next_proposal_ms": 187.22290049999998,
+    "proposal_spacing_ms": 203.241872
+  },
+  {
+    "panel": "primary",
+    "key": "911-C300-d100",
+    "condition": "C300-d100",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 239,
+    "same_round_send_vote_inputs": 238,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 238,
+      "send_vote_round_offset_-1": 1
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.57386199999996,
+    "third_vote_to_qc_egress_ms": 5.265478,
+    "qc_egress_to_next_proposal_ms": 2.882434,
+    "proposal_spacing_ms": 302.2657865
+  },
+  {
+    "panel": "primary",
+    "key": "929-C300-d100",
+    "condition": "C300-d100",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 236,
+    "same_round_send_vote_inputs": 233,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 233,
+      "send_vote_round_offset_-1": 3
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.894263,
+    "third_vote_to_qc_egress_ms": 4.9424765,
+    "qc_egress_to_next_proposal_ms": 2.862088,
+    "proposal_spacing_ms": 302.91924200000005
+  },
+  {
+    "panel": "primary",
+    "key": "911-C100-d50",
+    "condition": "C100-d50",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 11.549661,
+    "third_vote_to_qc_egress_ms": 6.336315,
+    "qc_egress_to_next_proposal_ms": 184.739214,
+    "proposal_spacing_ms": 203.1829955
+  },
+  {
+    "panel": "primary",
+    "key": "929-C100-d50",
+    "condition": "C100-d50",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 10.1825935,
+    "third_vote_to_qc_egress_ms": 5.342879,
+    "qc_egress_to_next_proposal_ms": 186.93438650000002,
+    "proposal_spacing_ms": 203.1727795
+  },
+  {
+    "panel": "primary",
+    "key": "929-C200-d50",
+    "condition": "C200-d50",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 200,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 194.557378,
+    "third_vote_to_qc_egress_ms": 4.7930969999999995,
+    "qc_egress_to_next_proposal_ms": 2.7206115,
+    "proposal_spacing_ms": 202.619218
+  },
+  {
+    "panel": "primary",
+    "key": "911-C400-d50",
+    "condition": "C400-d50",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 400,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 239,
+    "same_round_send_vote_inputs": 238,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 238,
+      "send_vote_round_offset_-1": 1
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 395.17377,
+    "third_vote_to_qc_egress_ms": 4.741724,
+    "qc_egress_to_next_proposal_ms": 2.897017,
+    "proposal_spacing_ms": 402.87965099999997
+  },
+  {
+    "panel": "primary",
+    "key": "929-C-stock",
+    "condition": "C-stock",
+    "status": "complete",
+    "seed": 929,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 238,
+    "same_round_send_vote_inputs": 236,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 236,
+      "send_vote_round_offset_-1": 2
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.5874735,
+    "third_vote_to_qc_egress_ms": 4.766134,
+    "qc_egress_to_next_proposal_ms": 3.301831,
+    "proposal_spacing_ms": 302.885084
+  },
+  {
+    "panel": "primary",
+    "key": "911-C-stock",
+    "condition": "C-stock",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 238,
+    "same_round_send_vote_inputs": 235,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 1,
+      "send_vote_round_offset_+0": 235,
+      "send_vote_round_offset_-1": 2
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 295.176742,
+    "third_vote_to_qc_egress_ms": 4.5158835,
+    "qc_egress_to_next_proposal_ms": 2.705865,
+    "proposal_spacing_ms": 302.381203
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C400-d50",
+    "condition": "C400-d50",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 400,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 394.45764299999996,
+    "third_vote_to_qc_egress_ms": 5.226427,
+    "qc_egress_to_next_proposal_ms": 3.146876,
+    "proposal_spacing_ms": 403.13626
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C200-d50",
+    "condition": "C200-d50",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 200,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 194.4192305,
+    "third_vote_to_qc_egress_ms": 5.0876795,
+    "qc_egress_to_next_proposal_ms": 3.213755,
+    "proposal_spacing_ms": 202.47932350000002
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C-stock",
+    "condition": "C-stock",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 295.158471,
+    "third_vote_to_qc_egress_ms": 4.5675305,
+    "qc_egress_to_next_proposal_ms": 2.8500680000000003,
+    "proposal_spacing_ms": 303.1568985
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C300-d100",
+    "condition": "C300-d100",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 238,
+    "same_round_send_vote_inputs": 236,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 236,
+      "send_vote_round_offset_-1": 2
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.74172899999996,
+    "third_vote_to_qc_egress_ms": 4.6496375,
+    "qc_egress_to_next_proposal_ms": 3.1324555,
+    "proposal_spacing_ms": 302.2723845
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C300-d50",
+    "condition": "C300-d50",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 240,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 240
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.60249550000003,
+    "third_vote_to_qc_egress_ms": 4.3890825,
+    "qc_egress_to_next_proposal_ms": 3.3986330000000002,
+    "proposal_spacing_ms": 302.5848145
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C100-d100",
+    "condition": "C100-d100",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 10.0838155,
+    "third_vote_to_qc_egress_ms": 4.8302154999999996,
+    "qc_egress_to_next_proposal_ms": 188.0921315,
+    "proposal_spacing_ms": 203.2364965
+  },
+  {
+    "panel": "repeat",
+    "key": "1451-C100-d50",
+    "condition": "C100-d50",
+    "status": "complete",
+    "seed": 1451,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 10.5860315,
+    "third_vote_to_qc_egress_ms": 5.3131765,
+    "qc_egress_to_next_proposal_ms": 187.079278,
+    "proposal_spacing_ms": 203.1672725
+  },
+  {
+    "panel": "capacity",
+    "key": "1499-C200-d50",
+    "condition": "C200-d50",
+    "status": "complete",
+    "seed": 1499,
+    "expected_pace_ms": 200,
+    "measured_heights": 40,
+    "prelude_heights": 8,
+    "right_censored_at_H": 48,
+    "direct_certified_parent_steps": 40,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 158,
+    "same_round_send_vote_inputs": 156,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 156,
+      "send_vote_round_offset_-1": 2
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 40
+    },
+    "proposal_to_third_vote_ms": 194.44341250000002,
+    "third_vote_to_qc_egress_ms": 5.0083145,
+    "qc_egress_to_next_proposal_ms": 3.0954224999999997,
+    "proposal_spacing_ms": 202.6131545
+  },
+  {
+    "panel": "capacity",
+    "key": "1499-C100-d50",
+    "condition": "C100-d50",
+    "status": "complete",
+    "seed": 1499,
+    "expected_pace_ms": 100,
+    "measured_heights": 40,
+    "prelude_heights": 8,
+    "right_censored_at_H": 48,
+    "direct_certified_parent_steps": 40,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 159,
+    "same_round_send_vote_inputs": 158,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 158,
+      "send_vote_round_offset_-1": 1
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 40
+    },
+    "proposal_to_third_vote_ms": 94.4558555,
+    "third_vote_to_qc_egress_ms": 4.821521499999999,
+    "qc_egress_to_next_proposal_ms": 3.1076474999999997,
+    "proposal_spacing_ms": 102.424716
+  },
+  {
+    "panel": "capacity",
+    "key": "1499-C400-d50",
+    "condition": "C400-d50",
+    "status": "complete",
+    "seed": 1499,
+    "expected_pace_ms": 400,
+    "measured_heights": 40,
+    "prelude_heights": 8,
+    "right_censored_at_H": 48,
+    "direct_certified_parent_steps": 40,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 158,
+    "same_round_send_vote_inputs": 156,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 156,
+      "send_vote_round_offset_-1": 2
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 40
+    },
+    "proposal_to_third_vote_ms": 395.02653499999997,
+    "third_vote_to_qc_egress_ms": 4.7433385,
+    "qc_egress_to_next_proposal_ms": 2.7807705,
+    "proposal_spacing_ms": 402.65511200000003
+  },
+  {
+    "panel": "capacity",
+    "key": "1499-C300-d50",
+    "condition": "C300-d50",
+    "status": "complete",
+    "seed": 1499,
+    "expected_pace_ms": 300,
+    "measured_heights": 40,
+    "prelude_heights": 8,
+    "right_censored_at_H": 48,
+    "direct_certified_parent_steps": 40,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 160,
+    "same_round_send_vote_inputs": 160,
+    "observed_vote_wal_triggers": {
+      "send_vote_round_offset_+0": 160
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 40
+    },
+    "proposal_to_third_vote_ms": 295.130503,
+    "third_vote_to_qc_egress_ms": 4.6367615,
+    "qc_egress_to_next_proposal_ms": 2.657832,
+    "proposal_spacing_ms": 302.42130099999997
+  },
+  {
+    "panel": "profile",
+    "key": "911-C300-d50",
+    "condition": "C300-d50",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 300,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 232,
+    "same_round_send_vote_inputs": 224,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 1,
+      "send_vote_round_offset_+0": 224,
+      "send_vote_round_offset_-1": 7
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 294.668536,
+    "third_vote_to_qc_egress_ms": 4.673531499999999,
+    "qc_egress_to_next_proposal_ms": 2.732091,
+    "proposal_spacing_ms": 302.103953
+  },
+  {
+    "panel": "profile",
+    "key": "911-C100-d50",
+    "condition": "C100-d50",
+    "status": "complete",
+    "seed": 911,
+    "expected_pace_ms": 100,
+    "measured_heights": 60,
+    "prelude_heights": 8,
+    "right_censored_at_H": 68,
+    "direct_certified_parent_steps": 60,
+    "skipped_certified_rounds": 0,
+    "emitted_timeout_senders_rounds": 0,
+    "emitted_timeout_rounds": 0,
+    "unique_observed_standalone_votes": 240,
+    "same_round_send_vote_inputs": 8,
+    "observed_vote_wal_triggers": {
+      "incoming_consensus_message": 232,
+      "send_vote_round_offset_+0": 8
+    },
+    "interval_coverage": {
+      "direct_successor_complete": 60
+    },
+    "proposal_to_third_vote_ms": 10.0891175,
+    "third_vote_to_qc_egress_ms": 5.3972075,
+    "qc_egress_to_next_proposal_ms": 187.38576799999998,
+    "proposal_spacing_ms": 203.308406
+  }
+]

@@ -7,7 +7,6 @@ import gzip
 import json
 import math
 from pathlib import Path
-import re
 
 
 def check(ok, message):
@@ -106,14 +105,29 @@ def landmarks(path):
                 complete_at_horizon=sum(t <= horizon for t in finished.values()))
 
 
-def clock(run, values):
-    anchors = run["clock_anchors"]
+def clock(run, values, next_launch=None):
+    anchors = list(run["clock_anchors"])
     check([p["phase"] for p in anchors] == ["validators_launched", "before_shutdown"], "missing anchors")
-    mids = [(p["mono_before_ns"] + p["mono_after_ns"])//2 for p in anchors]
-    left, right = (p["unix_ns"] for p in anchors)
-    check(left < right and all(mids[0] <= v <= mids[1] for v in values), "unbracketed measurement")
-    converted = [left + (v - mids[0])*(right-left)//(mids[1]-mids[0]) for v in values]
-    return converted, dict(realtime_offset_change_ns=right - left - (mids[1]-mids[0]),
+    def midpoint(p):
+        return (p["mono_before_ns"] + p["mono_after_ns"])//2
+    left, right = anchors
+    exceeded = max(values) > midpoint(right)
+    if exceeded:
+        check(next_launch is not None and next_launch["phase"] == "validators_launched", "unbracketed trial end")
+        anchors.append(next_launch)
+    stamps = [(midpoint(p), p["unix_ns"]) for p in anchors]
+    converted = []
+    for value in values:
+        bracket = [(a, b) for a, b in zip(stamps, stamps[1:]) if a[0] <= value <= b[0]]
+        check(len(bracket) >= 1, "unbracketed measurement")
+        (x, u), (y, v) = bracket[0]
+        check(x < y and u < v, "nonmonotonic clock anchors")
+        converted.append((u*(y-value) + v*(value-x))//(y-x))
+    return converted, dict(realtime_offset_change_ns=(right["unix_ns"]-midpoint(right))-
+                            (left["unix_ns"]-midpoint(left)),
+                            horizon_after_shutdown_signal_ms=max(0, run["horizon_ns"]-midpoint(right))/1e6,
+                            horizon_after_process_exit_ms=max(0, run["horizon_ns"]-run["end_ns"])/1e6,
+                            shared_next_trial_clock_anchor=exceeded,
                             max_anchor_bracket_ns=max(p["mono_after_ns"]-p["mono_before_ns"] for p in anchors))
 
 
@@ -133,7 +147,7 @@ def validate_case(arm, root, primary, results, source):
     calls, threads = read_calls(path/"trace")
     values, tc = landmarks(path)
     _, uc = landmarks(controls)
-    (lo, horizon, done), meta = clock(run, values)
+    (lo, horizon, done), meta = clock(run, values, read(root/"C/run.json")["clock_anchors"][0] if arm == "B" else None)
     meta.update(threads=threads, all_successful_calls=sum(x[4] for x in calls),
                 all_failed_calls=sum(not x[4] for x in calls), traced=tc, untraced=uc)
     check(meta == source[arm], f"control comparison {arm}")
