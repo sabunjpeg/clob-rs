@@ -65,3 +65,14 @@ python3 -B experiments/independent/check_flow.py "$original_rq2_open" "$review_d
 ```
 
 Across 480 paired seed/workload/method/rate cells, inputs, states, receipts and business counts reproduced in every cell. The independently reconstructed finite-window pass/fail results agreed between collections in 449 cells. For uniform sequential execution, the highest tested rate at which all six seeds passed shifted from 524,288 to 262,144 offered commands/s. Shared-account sequential and static execution both repeated at 262,144. At least one scenario/method combination changed between having and lacking an all-seed pass. See the complete pass counts and supplied rate grid before interpreting any individual crossing. [Manifest](rq2-open-repeat/manifest.json) · [480 raw event records](rq2-open-repeat/observations.jsonl.gz) · [Reconstructed endpoints and counts](rq2-open-repeat/endpoints.json)
+
+## Multi-book Solidity and native prefixes
+
+The independent wealth/pledge model generated three deterministic, three-book traces for seeds 241, 9907 and 95811. At each of 162 batch boundaries, the verifier sampled the deployed Solidity contract's full reachable state via getters and compared it with the model's independently computed balances, open orders, priority and consumed IDs. The native sequential executor and the EVM each produced identical ordered receipts for all 1,122 commands. The EVM input adapter and native decoder also rejected the directed malformed boolean order ID. Recompiling the contract with pinned Solar produced byte-identical ABI, bytecode and method selectors. See `evm-markets-prefixes-final.json` for the verified revisions, binary hashes and all prefix commitments; the earlier valid-trace checks at `ec05532` are retained separately.
+
+After building the verified EVM checkout with `experiments/evm/markets/build.sh`, run the independent verifier from the checkout containing these fixtures. The native checkout may be the same EVM checkout where the v2 build also built its native oracle.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 experiments/independent/verify_evm_markets.py \
+  /path/to/evm-v2-checkout /path/to/native-v2-checkout /tmp/evm-v2-prefixes.json
+```

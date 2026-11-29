@@ -84,6 +84,19 @@ def main():
             "solar_binary_sha256":sha_file(compiler),"recompiled_artifact_matches":True}
     with args.result.open("x") as out, tempfile.TemporaryDirectory() as tmp:
         try:
+            source,_ = fixture(2,241)
+            source["batches"][0][0]["command"]["Place"]["id"] = True
+            malformed = Path(tmp)/"boolean-id.json"
+            malformed.write_bytes(encode(source))
+            rejected = subprocess.run([native,"replay",malformed,"seq","1"],capture_output=True).returncode != 0
+            if not rejected:
+                raise ValueError("native admitted a boolean order ID")
+            try:
+                adapter.prepare(source,contract)
+            except ValueError:
+                report["boolean_order_id_rejected_by_both"] = True
+            else:
+                raise ValueError("EVM adapter admitted a boolean order ID")
             for seed in (241,9907,95811):
                 check_seed(seed,adapter,contract,vm,native,Path(tmp),report)
             report["status"]="complete"
