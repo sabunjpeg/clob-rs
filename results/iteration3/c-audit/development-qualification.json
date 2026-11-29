@@ -1,0 +1,177 @@
+{
+  "roster_sha256": "dc5629fc2d10953275537662a46c4428d16552e2a078af4b4264e54464113183",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "measurement": null,
+  "required": 18,
+  "signatures": {
+    "timeout": 40,
+    "vote": 79,
+    "tc_group": 11,
+    "round": 23,
+    "qc": 23
+  },
+  "nodes": [
+    {
+      "node": 0,
+      "unique_fenced_vote_rounds": 23,
+      "input_events": 1490,
+      "wal_frames": 1531,
+      "signing_fences": 41,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 11,
+        "Vote": 41,
+        "AdvanceRound": 20,
+        "Proposal": 7
+      },
+      "final_height": 22,
+      "native": {
+        "Genesis": 1,
+        "Admission": 23,
+        "Execution": 23,
+        "Finalization": 22
+      },
+      "events": {
+        "ordered": 22,
+        "executed": 23,
+        "verified": 19
+      },
+      "frontiers": {
+        "votes": 41,
+        "matched_fenced_votes": 41,
+        "votes_before_execution": 15,
+        "max_native_outstanding": 2,
+        "process_starts": 1
+      },
+      "local_headers": 23,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 1,
+      "unique_fenced_vote_rounds": 23,
+      "input_events": 1495,
+      "wal_frames": 1534,
+      "signing_fences": 39,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 11,
+        "Proposal": 5,
+        "Vote": 41,
+        "AdvanceRound": 17
+      },
+      "final_height": 22,
+      "native": {
+        "Genesis": 1,
+        "Admission": 23,
+        "Execution": 23,
+        "Finalization": 22
+      },
+      "events": {
+        "ordered": 22,
+        "executed": 23,
+        "verified": 19
+      },
+      "frontiers": {
+        "votes": 41,
+        "matched_fenced_votes": 41,
+        "votes_before_execution": 15,
+        "max_native_outstanding": 2,
+        "process_starts": 1
+      },
+      "local_headers": 23,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 2,
+      "unique_fenced_vote_rounds": 23,
+      "input_events": 1497,
+      "wal_frames": 1536,
+      "signing_fences": 39,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 11,
+        "Vote": 41,
+        "AdvanceRound": 16,
+        "Proposal": 5
+      },
+      "final_height": 22,
+      "native": {
+        "Genesis": 1,
+        "Admission": 23,
+        "Execution": 23,
+        "Finalization": 22
+      },
+      "events": {
+        "ordered": 22,
+        "executed": 23,
+        "verified": 19
+      },
+      "frontiers": {
+        "votes": 41,
+        "matched_fenced_votes": 41,
+        "votes_before_execution": 15,
+        "max_native_outstanding": 2,
+        "process_starts": 1
+      },
+      "local_headers": 23,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 3,
+      "unique_fenced_vote_rounds": 10,
+      "input_events": 989,
+      "wal_frames": 1012,
+      "signing_fences": 23,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 7,
+        "Vote": 18,
+        "Proposal": 6,
+        "AdvanceRound": 12
+      },
+      "final_height": 22,
+      "native": {
+        "Genesis": 1,
+        "Admission": 23,
+        "Execution": 23,
+        "Finalization": 22
+      },
+      "events": {
+        "ordered": 22,
+        "executed": 23,
+        "verified": 19
+      },
+      "frontiers": {
+        "votes": 18,
+        "matched_fenced_votes": 18,
+        "votes_before_execution": 5,
+        "max_native_outstanding": 3,
+        "process_starts": 2
+      },
+      "local_headers": 23,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    }
+  ],
+  "qualification": {
+    "missing_and_wrong_body_held": true,
+    "new_height_verified_by_three_during_outage": 8,
+    "four_validators_verified_after_restart": 18,
+    "surviving_processes": 3
+  }
+}

@@ -1,6 +1,8 @@
 """Decode read-only snapshots of the C adapter's synced input/fence journal."""
+
 from hashlib import sha256
 import struct
+import json
 
 from dataclasses import dataclass
 
@@ -14,6 +16,15 @@ def require(valid, message):
         raise ValueError(message)
 
 
+def complete_jsonl(path):
+    raw = path.read_bytes()
+    end = raw.rfind(b"\n") + 1
+    lines = [json.loads(line) for line in raw[:end].splitlines()]
+    # The writer can be killed partway through the final line during shutdown.
+    # The incomplete suffix is counted separately, never used as a witness.
+    return lines, len(raw) - end
+
+
 @dataclass(frozen=True)
 class Wal:
     events: tuple
@@ -23,22 +34,25 @@ class Wal:
 
 
 def read_wal(raw, binding):
-    require(len(binding) == 32 and raw[:40] == HEADER+binding, "WAL node binding")
+    require(len(binding) == 32 and raw[:40] == HEADER + binding, "WAL node binding")
     position, count = 40, 0
     previous = sha256(raw[:40]).digest()
     inputs, fences = [], {}
     while position < len(raw):
-        prefix = raw[position:position+FRAME.size]
+        prefix = raw[position : position + FRAME.size]
         require(len(prefix) == FRAME.size, "partial archived WAL frame")
         marker, sequence, kind, size, ancestor = FRAME.unpack(prefix)
-        require((marker, sequence, ancestor) == (b"FRM1", count+1, previous), "WAL frame sequence or parent")
+        require(
+            (marker, sequence, ancestor) == (b"FRM1", count + 1, previous), "WAL frame sequence or parent"
+        )
+        require(1 <= size <= (64 << 20), "WAL frame payload size out of range")
         start = position + FRAME.size
-        require(raw[start:start+32] == sha256(prefix).digest(), "WAL frame-header checksum")
+        require(raw[start : start + 32] == sha256(prefix).digest(), "WAL frame-header checksum")
         start += 32
-        payload = raw[start:start+size]
+        payload = raw[start : start + size]
         require(len(payload) == size, "truncated WAL payload")
-        digest = sha256(prefix+payload).digest()
-        require(raw[start+size:start+size+32] == digest, "WAL frame checksum")
+        digest = sha256(prefix + payload).digest()
+        require(raw[start + size : start + size + 32] == digest, "WAL frame checksum")
         position = start + size + 32
         if kind == 1:
             inputs.append((sequence, payload))
@@ -46,7 +60,7 @@ def read_wal(raw, binding):
             require(len(payload) == FENCE.size, "WAL fence length")
             domain, round_, signed_digest = FENCE.unpack(payload)
             require(1 <= domain <= 4 and (domain, round_) not in fences, "duplicate or unknown WAL fence")
-            fences[domain,round_] = sequence,signed_digest
+            fences[domain, round_] = sequence, signed_digest
         else:
             raise ValueError("unknown WAL frame type")
         previous, count = digest, sequence

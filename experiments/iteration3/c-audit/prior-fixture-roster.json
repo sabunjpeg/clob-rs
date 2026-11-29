@@ -1,0 +1,26 @@
+[
+  {
+    "index": 0,
+    "node_id": "031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+    "bls_pubkey": "9776804a51b95b559af4c2fe036959a080e18891f9846d2534d908e37ffd54efe52b9061f4210ccbecff21348a07fb03",
+    "stake": 1
+  },
+  {
+    "index": 1,
+    "node_id": "024d4b6cd1361032ca9bd2aeb9d900aa4d45d9ead80ac9423374c451a7254d0766",
+    "bls_pubkey": "8f6259ff07fdb05c6bd85d2a9aa82b3c6e64c25a849712ec5098c7caaa2a34122968c69386b23c10de6a958051cf1198",
+    "stake": 1
+  },
+  {
+    "index": 2,
+    "node_id": "02531fe6068134503d2723133227c867ac8fa6c83c537e9a44c3c5bdbdcb1fe337",
+    "bls_pubkey": "a6ceb0760781082c1954d2a4ec868c82e81d0b2bfb6d95b28bfcae30842fc58387da58dcfed367f74d878739285cae92",
+    "stake": 1
+  },
+  {
+    "index": 3,
+    "node_id": "03462779ad4aad39514614751a71085f2f10e1c7a593e4e030efb5b8721ce55b0b",
+    "bls_pubkey": "96a25639f0bfb759c176c0ebc6a3a36dfb1da6b1308dfe504847a5a141a328bcf88021d373cdc09d662a6ce8ab915ae3",
+    "stake": 1
+  }
+]

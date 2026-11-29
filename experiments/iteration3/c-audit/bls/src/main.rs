@@ -40,6 +40,7 @@ fn main() -> Result<(), String> {
             "tc_group" => (b"\x10monad/timeout/1\n", false),
             "timeout" => (b"\x10monad/timeout/1\n", false),
             "noendorse" => (b"\x17monad/no-endorsement/1\n", false),
+            "nec" => (b"\x17monad/no-endorsement/1\n", true),
             "round" => (b"\x18monad/round-signature/1\n", false),
             _ => return Err("unexpected domain".into()),
         };

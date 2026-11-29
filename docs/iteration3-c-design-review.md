@@ -29,3 +29,15 @@ python3 -B experiments/iteration3/c-audit/audit.py PUBLIC_CERTIFICATES PREPARED_
 ```
 
 The independent decoder checks BLAKE3 block/body names and secp256k1 envelope/tip authors, hashes every framed consensus input and signing-fence record, authenticates individual BLS votes, embedded QCs and actual round signatures, and checks each finalized H against a consecutive-round witness already supported by that validator's logged inputs/outputs. A local quorum of three signed votes can supply the same certified subject at the third input, even before the collector sends its aggregate. It verifies each native journal record against per-height Python CLOB roots, maps the durable upstream lineage to the agreed application identifiers, and compares each actual signed vote transmission with local queue/execution history. Survivor/restart behavior and arrival-time statistics are separately checked against the controller's recorded clock and interruption timeline.
+
+The quorum verifier is independent of the deployed process and uses the same pinned blst primitives. Public roster registration and the host clock are trusted. The offline verifier authenticates every archived signing fence, including a fence whose process stopped before dispatch. It allows a later identical retransmission and checks the ordering of the durable input and outbound record. The restarted host separately replays the input bytes to its actual state machine and checks the original signed outputs against their original input positions. An archive alone cannot establish which instructions a previously running process executed, or detect loss of a complete valid suffix under external storage rollback.
+
+Two controls exercise the offline evidence readers. The prior file-ledger corpus supplies 117 headers, 107 distinct QCs and 27 round signatures across its five archived fixtures. A one-byte change to the signed vote payload must fail. The WAL fixture checks a complete input/fence pair and malformed archival boundaries. The Python observer checks each controller observation against the corresponding local record before it reconstructs the third observed completion, third local completion and release clock. The timed-restart calculation accepts an already durable delayed prefix once the restarted validator reports that native replay and consensus safety recovery completed.
+
+```sh
+python3 -B experiments/iteration3/c-audit/test_wal.py
+python3 -B experiments/iteration3/c-audit/test_proofs.py \
+  experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+```
+
+The resolver requires Python packages `blake3`, `rlp`, `eth-account` and `pycryptodome`. Installing `coincurve` enables the faster eth-keys backend for secp256k1 recovery. The complete filled-height result and qualifying restart require matched input bytes and agreement on the entire intersection of the four real finalized block-ID histories. Upstream round-robin assignment is independently reconstructed for the four equally weighted identities. A targeted elected-leader claim additionally requires that the chosen signer was the leader for the actual witnessed CreateProposal round.
