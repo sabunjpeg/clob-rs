@@ -31,7 +31,7 @@ At 128 commands on first exposure, the original / independent medians in millise
 | Amsterdam serial | 13.67 / 11.08 | 13.54 / 12.83 | 9.69 / 8.74 | 0.140 / 0.142 | 27.08 / 24.04 | 71.86 / 65.85 | 170.2 / 171.5 |
 | Amsterdam default | 13.67 / 11.08 | 19.60 / 17.97 | 12.23 / 12.62 | 0.160 / 0.140 | 32.05 / 28.58 | 81.81 / 79.30 | 187.2 / 188.0 |
 
-Reth's internal postexecution timer includes the rebuilt BAL commitment and remaining postexecution consensus rules. It overlaps the external receiver duration. Process CPU sums work across threads. Peak RSS covers the lifetime of the hydrated process. The raw records retain before/after RSS, internals, every execution time and every validator return. The row summaries for 32 commands and warmed-process siblings are in the same results file. [Component summaries](../results/iteration2/bal/summary.json)
+Reth's internal postexecution timer includes the rebuilt BAL commitment and remaining postexecution consensus rules. It overlaps the external receiver duration. Process CPU sums work across threads. Peak RSS covers the lifetime of the hydrated process. The raw records retain before/after RSS, internal timings and audited block hashes. The runner requires each Engine API response to contain VALID and that exact block hash before it records a sample. The row summaries for 32 commands and warmed-process siblings are in the same results file. [Component summaries](../results/iteration2/bal/summary.json)
 
 ## Measurement boundaries
 
