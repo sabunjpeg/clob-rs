@@ -62,6 +62,13 @@ def check(binary, path, label, trace, expected, methods, report):
             observed = json.loads(subprocess.check_output(argv))
             if observed["state"] != expected["state"] or observed["receipts"] != expected["receipts"]:
                 raise ValueError((label, method, workers, "state or ordered receipt discrepancy"))
+            if label == "wide-mixed" and method == "adaptive":
+                counters = ("adaptive_direct_blocks", "adaptive_partition_attempts",
+                            "owned_partition_blocks", "fallback_commands")
+                expected_path = (4, 0, 0, 0) if workers == 1 else (0, 4, 2, 1024)
+                actual = tuple(observed["stats"][name] for name in counters)
+                if actual != expected_path:
+                    raise ValueError(("adaptive ownership/fallback on known blocks", workers, actual))
             report["observations"].append(dict(case=label, method=method, workers=workers,
                 trace_sha256=digest(trace), state_sha256=digest(expected["state"]),
                 receipts_sha256=digest(expected["receipts"]), commands=len(expected["receipts"]),
