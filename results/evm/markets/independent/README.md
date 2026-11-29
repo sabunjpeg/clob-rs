@@ -13,3 +13,5 @@ experiments/scheduling/target/release/clob-schedule replay experiments/evm/marke
 ```
 
 The raw verification file records the original name `v2-max-cross.json` of the independent input. Its bytes are retained in `experiments/evm/markets/max-cross.json`. The canonical digests are suitable for replay comparisons on other builds. This test covers four synthetic books sharing two assets and a prevalidated call envelope. No timing data were collected here.
+
+The final admission-codec review ran those 38 inputs again at `4af83da915cde306bc67fc62cbd48efc2e589dbf` with adapter SHA-256 `ef1cf46f7a1042308f3343bf2fe06dcf60e9250685700d2fde2ded9336d6cdb3`. All mappings and checks passed. The adapter and Rust oracle also both rejected JSON booleans at 12 integer field positions. The exact observations and field paths are in [final-codec.json](final-codec.json).
