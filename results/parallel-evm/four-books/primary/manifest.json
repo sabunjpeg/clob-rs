@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "phase": "primary",
+  "source_sha": "da895db4a7edbc78587ece021727215aa1dc2738",
+  "tracked_dirty": false,
+  "command": [
+    "experiments/parallel-evm/four_books.py",
+    "primary",
+    "/tmp/clob-pevm-four-original",
+    "/workspace/clob-pevm-v2-abi/target/evm-tools/v2/compiled.json",
+    "/tmp/clob-pevm-build/release/market_probe",
+    "/tmp/clob-pevm-build/release/market_measure",
+    "/workspace/clob-scheduling/experiments/scheduling/target/release/clob-schedule",
+    "--adapter",
+    "/workspace/clob-pevm-v2-abi/experiments/evm/markets/adapter.py",
+    "--generator",
+    "/workspace/clob-pevm-v2-abi/experiments/scheduling/generate.py"
+  ],
+  "start_utc": "2026-11-29T13:18:41.367361+00:00",
+  "order_seed": 366142,
+  "pevm_revision": "e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0",
+  "runtime_sha256": "542bce3d18e2cd3d38702c0b47bf9ac3c73af3716c0358e229ffa99e9b1a1945",
+  "sha256": {
+    "probe": "670bba1f787650f5f16af9fcc2ceadd48f31021aa5155ea8645a90ed9701b13a",
+    "measure": "d9515b9757323e78bcbf81c864f7f065908cbb6d766907eb7685b353959a3523",
+    "schedule": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+    "adapter": "ef1cf46f7a1042308f3343bf2fe06dcf60e9250685700d2fde2ded9336d6cdb3",
+    "generator": "d8bfcdc60456940140dcce28fdd1fb7dbcfc433c4f54e6e5800b88fa29cb48aa",
+    "compiled": "3aca451fae79860accf761baef3330fe86d9181f4cc4a7ecf44889f73893b2de"
+  },
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "end_utc": "2026-11-29T13:18:50.898148+00:00"
+}
