@@ -26,7 +26,7 @@ class MonadNodes(common.Nodes):
         self.launches = []
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("CLOB_")}
         self.env.update(TOKIO_WORKER_THREADS="1", RAYON_NUM_THREADS="1", RUST_LOG="warn",
-                        CLOB_EXEC_DELAY_US=str(worker_delay_us))
+                        CLOB_EXEC_DELAY_US=str(worker_delay_us), CLOB_MONAD_DELTA_MS="50")
         subprocess.run([binary, "keygen", root], check=True, capture_output=True)
         self.address = common.bind_endpoints()
         common.write(root / "peers.json", self.address)
@@ -56,12 +56,14 @@ def archive_public(nodes, out):
         base = nodes.root / f"node{i}"
         dest = out / base.name
         dest.mkdir()
-        for name in ("wal.bin", "app/native.wal", "app/events.jsonl", "network.bin"):
+        for name in ("wal.bin", "app/native.wal", "app/events.jsonl", "network.bin", "protocol.jsonl"):
             source = base / name
             if source.is_file():
                 dst = dest / name
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, dst)
+        if (base / "wire").is_dir():
+            shutil.copytree(base / "wire", dest / "wire", ignore=shutil.ignore_patterns(".writing"))
         for part in ("headers", "bodies", "finalized"):
             source = base / "ledger" / part
             if source.is_dir():
@@ -105,7 +107,7 @@ if __name__ == "__main__":
     parser.add_argument("--timeout",type=float,default=60)
     parser.add_argument("--prelude",type=int,default=8)
     parser.add_argument("--worker-delay-us",type=int,default=0)
-    parser.add_argument("--network-delay",default="client-default",help="metadata only for the pinned C timer configuration")
+    parser.add_argument("--network-delay",default="monad-delta-50ms",help="metadata for the pinned C pacemaker delta")
     parser.add_argument("--restart",action="store_true")
     parser.add_argument("--outage",type=float,default=1.0)
     run(parser.parse_args())

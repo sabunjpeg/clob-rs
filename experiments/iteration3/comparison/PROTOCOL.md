@@ -43,8 +43,13 @@ require different controls.
 
 Calibrate independently with seed 907, eight prelude heights and 48 total
 heights at 64 blocks/s. Use 24 divided by elapsed time between the third
-verified events at heights 16 and 40 in each arm. Run both arms at 0.6, 1.0
+verified events at heights 16 and 40 in each arm. Report calibration queue growth before calling it saturated. Where the rounded
+rates would repeat or the minimum is below 0.05 blocks/s, record the failed
+calibration and revisit the design before running a panel. Run both arms at 0.6, 1.0
 and 1.5 times the smaller observed service rate, rounded to 0.01 blocks/s.
+Release the measured workload only after quorum-verified H3 from an eight-block
+prelude, with the same 20 ms scheduling lead. Save observed ordering, execution
+and verification frontiers at that boundary and preserve each round history.
 Use three paired primary workload seeds (911, 919, 929), plus one independent
 seed (937), each at all three rates. Use separate middle-rate process-interruption
 pairs (941 primary, 947 repeat). At each load measure 12 seconds of offered
