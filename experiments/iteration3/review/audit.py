@@ -63,6 +63,31 @@ def chronology(directory, report):
     return per_node
 
 
+def partial(directory, inputs, r, binary):
+    """Retain the signed progress of a timeout without assigning a measured rate."""
+    manifest=(inputs/"manifest.json").read_bytes()
+    if hashlib.sha256(manifest).hexdigest()!=r["input"]["manifest_sha256"]:
+        raise ValueError("partial trial input digest")
+    chain=offline.expected_chain(inputs,156,body_directory="bodies")
+    logs=[[] for _ in range(4)]
+    with gzip.open(directory/"events.jsonl.gz","rt") as stream:
+        for line in stream:
+            row=json.loads(line);logs[row["node"]].append(row["event"])
+    heights=[max((e["height"] for e in log if e["kind"]=="verified"),default=0) for log in logs]
+    # No verified event implies no measurement claim at genesis or any data height.
+    # The durable database may be below D before its first delayed confirmation.
+    targets=[h if h>0 else -offline.DELAY for h in heights]
+    nodes,count,roster=offline.verify_qcs(directory,chain,targets,binary)
+    arrivals=json.loads((directory/"arrivals.json").read_bytes())
+    for i,log in enumerate(logs):
+        offline.check_events(log,chain,heights[i])
+        offline.check_dispatch(log,chain,r["mode"],offline.delivery_floors(arrivals,i))
+    if roster!=r["public_keys_sha256"]:raise ValueError("partial roster mismatch")
+    return dict(status="failed",error=r["error"],source=r["driver_sha"],public_roster_sha256=roster,
+                distinct_signatures=count,commitment_cursors=[v["commit_height"] for v in nodes],
+                local_verified_heights=heights,released=len(arrivals))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("panel",choices=["primary","repeat","holdout"])
@@ -83,16 +108,19 @@ def main():
         seen.add(key)
         directory=args.raw/case["key"]
         r=json.loads((directory/"run.json").read_bytes())
-        if (r["status"]!="complete" or r["input"]!=plan["inputs"][case["input"]] or r["mode"]!=key[3]
+        if (r["status"] not in ("complete","failed") or r["input"]!=plan["inputs"][case["input"]] or r["mode"]!=key[3]
                 or r["worker_delay_us"]!=1000*key[2] or (r["input"]["seed"],r["input"]["batch_size"])!=key[:2]
                 or r["input"]["heights"]!=144 or r["offered_blocks_s"]!=49.5 or r["prelude"]!=16
                 or r["driver_dirty"] or r["affinity"]!=[0,1,2,3] or r["cpu_max"]!="400000 100000"):
             raise ValueError(("wrong experiment parameters",key))
+        if r["status"]=="failed":
+            report.append(dict(key=case["key"],**partial(directory,args.inputs/case["input"],r,args.bls.resolve())))
+            continue
         audited=offline.verify(directory,args.inputs/case["input"],args.bls.resolve())
         if (audited["confirmed_commands"]!=144*key[1] or 2*audited["confirmed_fills"]!=audited["confirmed_commands"]
                 or min(n["commit_height"] for n in audited["nodes"])<147):
             raise ValueError(("incomplete economic or signed coverage",key))
-        report.append(dict(key=case["key"],source=r["driver_sha"],binary_sha256=r["binary_sha256"],
+        report.append(dict(key=case["key"],status="complete",source=r["driver_sha"],binary_sha256=r["binary_sha256"],
                            library_sha256=r["library_sha256"],public_roster_sha256=audited["public_roster_sha256"],
                            confirmed_commands=audited["confirmed_commands"],confirmed_fills=audited["confirmed_fills"],
                            distinct_signatures=audited["distinct_aggregate_signatures_verified"],
