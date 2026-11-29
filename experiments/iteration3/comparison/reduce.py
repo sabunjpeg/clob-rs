@@ -119,7 +119,8 @@ def summarize_trial(root, panel, plan, dispatches):
     row["quorum_verified_cohort"] = sum(h > warm for h in verified)
     row["all_four_verified_cohort"] = sum(len(events["verified", h]) == 4 for h in range(warm + 1, n + 1))
     start, end = run.get("start_ns"), run.get("horizon_ns")
-    if start is not None and end is not None and run["end_ns"] >= end:
+    # After the full finite cohort drains, no further cohort completions are possible.
+    if start is not None and end is not None and (run["status"] == "complete" or run["end_ns"] >= end):
         steady = start + (end - start) // 4
         row["window_s"] = (end - start) / 1e9
         for stage in STAGES:
@@ -229,8 +230,10 @@ def fmt(value):
         return '—'
     if isinstance(value, bool):
         return 'pass' if value else 'fail'
+    if isinstance(value, int):
+        return f'{value:,}'
     if isinstance(value, float):
-        return f'{value:,.3g}'
+        return f'{value:,.0f}' if abs(value) >= 1000 else f'{value:.3g}'
     return str(value)
 
 
@@ -326,7 +329,7 @@ def plot(trials, output):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    from matplotlib.ticker import MaxNLocator
+    from matplotlib.ticker import MaxNLocator, PercentFormatter
 
     primary = [r for r in trials if r['case'] == 'intact' and r['panel'] == 'primary']
     repeat = [r for r in trials if r['case'] == 'intact' and r['panel'] == 'repeat']
@@ -337,7 +340,7 @@ def plot(trials, output):
     panels = [('tail_verified_fills_s', 'Verified throughput', 'Verified fills/s'),
               ('verified_p95_ms', 'Verification latency', 'Scheduled to third verifier, p95 (ms)'),
               ('pending_growth', 'Backlog change', 'Q4 minus Q1 mean pending blocks'),
-              ('vote_overlap_fraction', 'Voting before current execution', 'Fraction of dispatched votes')]
+              ('vote_overlap_fraction', 'Voting before current execution', 'Share of dispatched votes')]
     for ax, (metric, title, ylabel) in zip(axes.flat, panels):
         for arm, offset in (('B', -.10), ('C', .10)):
             centers, vals = [], []
@@ -363,7 +366,10 @@ def plot(trials, output):
             bounds=[next((r['pending_bound'] for r in primary+repeat if r['rate']==rate and 'pending_bound' in r), None) for rate in rates]
             ax.plot(range(len(rates)),bounds,ls=':',lw=1.2,color='0.35')
         elif metric=='vote_overlap_fraction':
-            ax.set_ylim(-.035,1.04)
+            high = max([r[metric] for r in primary+repeat if r.get(metric) is not None] or [0.0])
+            limit = min(1.01,max(.01,high*1.2))
+            ax.set_ylim(-.04*limit,limit)
+            ax.yaxis.set_major_formatter(PercentFormatter(xmax=1,decimals=1))
             ax.yaxis.set_major_locator(MaxNLocator(5))
         else:
             ax.set_ylim(bottom=0)
@@ -409,7 +415,9 @@ def plot_pairs(pairs, output):
     handles=[Line2D([],[],marker='o',color='#34556a',ls='none',label='Primary seed'),
              Line2D([],[],marker='D',mfc='none',color='#34556a',ls='none',label='Independent seed'),
              Line2D([],[],marker='x',color='0.4',ls='none',label='Undefined / unavailable')]
-    fig.legend(handles=handles,loc='outside lower center',ncol=3,frameon=False)
+    if all(isinstance(p[f'C_over_B_{metric}'],(int,float)) for p in data for metric in ('tail_verified_fills_s','verified_p95_ms')):
+        handles.pop()
+    fig.legend(handles=handles,loc='outside lower center',ncol=len(handles),frameon=False)
     fig.suptitle('Matched effects within individual workload seeds',fontweight='bold')
     fig.savefig(output/'paired-effects.png',dpi=180)
     plt.close(fig)
@@ -480,6 +488,8 @@ def main():
         checks = crosscheck(trials, a.independent_metrics)
         write_csv(a.output/'reduction-check.csv', checks)
         summary += f"\nThe independent reduction matched {sum(r['fields_compared'] for r in checks)} fields across {len(checks)} repeat trial records.\n"
+    if not a.no_figure:
+        summary += '\n![Intact load trials, throughput, latency, backlog and dispatched votes](intact-load.png)\n\n![Within-seed C/B ratios at each offer](paired-effects.png)\n'
     (a.output/'summary.md').write_text(summary)
     if not a.no_figure:
         plot(trials, a.output)
