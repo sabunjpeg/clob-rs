@@ -42,7 +42,7 @@ The project targets a native on-chain CLOB and uses Solar as Solidity tooling. T
 | 5 | Feasible pipeline/protocol comparisons and optional BAL EVM baseline | Explicit semantics, documented costs and comparable finality guarantees |
 | 6 | Final controlled evaluation | Frozen configurations, documented hardware, raw observations, statistical uncertainty, publication figures and limitations |
 
-Keep all stages in the plan, but implement milestone 1 only for the first cloud task.
+The active roadmap covers all feasible milestones. The [issue index](issue-index.md) records their dependencies. The [experimental protocol](experimental-protocol.md) defines the acceptance gates.
 
 ## Measurement discipline
 

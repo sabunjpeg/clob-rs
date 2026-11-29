@@ -4,7 +4,9 @@
 
 Build a reproducible research artifact for a decentralized limit order book. The intended native CLOB is part of the blockchain's replicated state transition: executing validators apply matching and accounting rules themselves. The first milestone tests that component independently. It must not be represented as a completed blockchain, a decentralized deployment, or a measurement of network finality.
 
-Read `docs/research-plan.md` for research context and `tasks/001-native-baseline.md` for the first task. The active task is the authoritative implementation specification for this milestone; the research plan is a staged design, not permission to implement later milestones. Implement only the active milestone unless the user extends its scope.
+Read `docs/research-plan.md`, `docs/experimental-protocol.md`, and the assigned issue in `docs/issue-index.md`. The v1 specification and baseline fixtures remain the reference for single-market execution. The research roadmap covers each feasible panel.
+
+Use isolated task branches. Review each change independently and run the stated gates before integrating into `research/integration`. The owner decides on merges to `main`, changes to settlement or finality, and paid infrastructure. Serialize performance runs on shared compute and record the exact source and inputs. Keep blocked comparisons open with the evidence needed to resume.
 
 ## Working style
 
