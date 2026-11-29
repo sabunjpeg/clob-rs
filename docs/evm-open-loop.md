@@ -23,3 +23,23 @@ A practical rerun can instead supply the archived matrix to `collect` to reprodu
 The calibration submits above both runtimes' service capacity and estimates saturated service rate between the first actual start and last completion. The frozen sweep uses 0.50, 0.85 and 1.25 times each estimate, rounded to 100 EVM or 1,000 native commands/s. The EVM 0.85 rate is also submitted to native as a shared absolute anchor. Three input seeds, 7, 41 and 109, run in a fixed randomized order. Each rate/seed/method combination has one run. The executable calibration and selection rules preserve all cells.
 
 A finite run meets the declared operating criteria when at least 99% of commands have been submitted and 99% have completed by the arrival horizon, batch scheduled-to-completion p95 is at most 20 ms, and mean scheduled unfinished work at ideal arrivals in the last quarter exceeds the first-quarter mean by at most one 64-command batch. Percentiles are nearest-rank across batches. Each batch in these traces has 64 commands, so their weights are equal. The stimulus is finite and bursty at batch granularity. The native windows near saturation can be brief and sensitive to OS scheduling. A passing sweep cell supports a finding about this input, arrival pattern and host. Establishing long-horizon sustainable throughput requires prolonged offers and further repetitions.
+
+## Cloud findings
+
+The frozen cloud sweep ran at source `52b6d81f65ce29fc65cc35a9f4aeb664f893f6ab`. All 21 cells drained 131,072 commands, matched every native oracle receipt and reached the same per-seed final snapshot. The table reports medians of the three seed-level observations. The last column counts seeds that passed all four frozen criteria. [Matrix](../experiments/evm/load-matrix.json) · [Raw sweep](../results/evm/load/sweep/manifest.json) · [Per-run metrics](../results/evm/load/per-run.csv)
+
+| Method | Offered commands/s | Batch p95 (ms) | Completed by horizon | Seeds passing |
+|---|---:|---:|---:|---:|
+| Native | 38,800 | 0.196 | 100.00% | 3/3 |
+| Native | 1,455,000 | 0.047 | 100.00% | 3/3 |
+| Native | 2,473,000 | 0.091 | 99.95% | 3/3 |
+| Native | 3,637,000 | 6.592 | 84.08% | 0/3 |
+| Solidity/REVM | 22,800 | 2.850 | 100.00% | 2/3 |
+| Solidity/REVM | 38,800 | 51.573 | 99.85% | 1/3 |
+| Solidity/REVM | 57,000 | 454.678 | 82.18% | 0/3 |
+
+At 38,800 commands/s, native met the criteria on each seed. The EVM met them on seed 109, with p95 of 18.5 ms; seeds 41 and 7 reached 51.6 and 131.3 ms. At 22,800, all three EVM runs finished by their horizon. Seed 7's mean backlog grew by 86.25 commands between the first and last quarters, exceeding the predeclared tolerance of 64 commands. At 57,000, every EVM run accumulated a queue and required additional drain time, with a median drain of 470 ms. With native execution at 3,637,000, all three runs also missed the completion gate. These short, single-host traces establish finite-load behavior at the tested operating points. There are three seed-level observations at each point; high-rate native horizons lasted only 36–90 ms.
+
+![Scheduled-to-completion batch latency for native and EVM replay](../results/evm/load/batch-latency.png)
+
+Both axes are logarithmic. The horizontal axis covers the range tested for each method. The colored lines connect medians across seeds, with individual seed outcomes and their full range plotted at each rate. The dashed line marks the 20 ms p95 gate. Other acceptance criteria concern completion and backlog.
