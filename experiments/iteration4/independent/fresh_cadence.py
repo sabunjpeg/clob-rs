@@ -12,8 +12,10 @@ from cadence import monad_protocol, read, require
 def one_trial(panel, case, trial):
     run = read(case/"run.json")
     first, end = run["prelude"] + 1, run["input"]["heights"]
+    triggers = {}
+    cohort_triggers = Counter()
     blocks, rounds, proposals, _, votes, qcs, timeouts = monad_protocol(
-        case/"certificates", run["input"]["manifest_sha256"], end + 1)
+        case/"certificates", run["input"]["manifest_sha256"], end + 1, allow_short_tail=True, vote_triggers=triggers)
     rows = []
     for h in range(first, end + 1):
         rd = rounds[h]
@@ -23,6 +25,7 @@ def one_trial(panel, case, trial):
         early = sorted(t for t, _, signed_rd in proposals[h] if signed_rd == rd)
         late = sorted(t for t, _, signed_rd in proposals[h + 1] if signed_rd == nr)
         subject = blocks[h], rd
+        cohort_triggers.update(triggers[(*subject, node)] for node in votes[subject])
         observed_votes = sorted(v[0] for v in votes[subject].values())
         tv = observed_votes[2] if len(observed_votes) >= 3 else None
         to = min(qcs[subject], default=None)
@@ -61,6 +64,7 @@ def one_trial(panel, case, trial):
                    emitted_timeout_rounds=sum(r["timeout_rounds"] for r in rows),
                    unique_observed_standalone_votes=sum(r["unique_standalone_voters"] for r in rows),
                    same_round_send_vote_inputs=sum(r["same_round_send_vote_inputs"] for r in rows),
+                   observed_vote_wal_triggers=dict(sorted(cohort_triggers.items())),
                    interval_coverage=dict(sorted(Counter(r["interval_status"] for r in rows).items())),
                    proposal_to_third_vote_ms=ms("proposal_ns", "third_vote_ns"),
                    third_vote_to_qc_egress_ms=ms("third_vote_ns", "first_qc_egress_ns"),

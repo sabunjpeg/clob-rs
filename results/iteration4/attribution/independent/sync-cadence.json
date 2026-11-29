@@ -1,0 +1,150 @@
+{
+  "traced": {
+    "trial": "C",
+    "protocol": {
+      "panel": "syscall",
+      "key": "C",
+      "condition": "C-stock",
+      "status": "complete",
+      "seed": 911,
+      "expected_pace_ms": 300,
+      "measured_heights": 60,
+      "prelude_heights": 8,
+      "right_censored_at_H": 68,
+      "direct_certified_parent_steps": 60,
+      "skipped_certified_rounds": 0,
+      "emitted_timeout_senders_rounds": 0,
+      "emitted_timeout_rounds": 0,
+      "unique_observed_standalone_votes": 198,
+      "same_round_send_vote_inputs": 157,
+      "observed_vote_wal_triggers": {
+        "send_vote_round_offset_+0": 157,
+        "send_vote_round_offset_-1": 41
+      },
+      "interval_coverage": {
+        "direct_successor_complete": 60
+      },
+      "proposal_to_third_vote_ms": 268.0398785,
+      "third_vote_to_qc_egress_ms": 10.254237,
+      "qc_egress_to_next_proposal_ms": 3.540868,
+      "proposal_spacing_ms": 279.670489
+    },
+    "end_to_end": {
+      "trial": "C",
+      "arm": "C",
+      "seed": 911,
+      "data_heights": 60,
+      "mean_offer_interval_ms": 203.25203252542374,
+      "admission_spacing_ms": 280.904508,
+      "skipped_certified_rounds": 0,
+      "p95_height": 64,
+      "verified_p95_ms": 4429.47753,
+      "at_p95_scheduled_to_admitted_ms": 3209.381364,
+      "at_p95_admitted_to_executed_ms": 2.961497,
+      "at_p95_executed_to_ordered_ms": 365.564326,
+      "at_p95_ordered_to_verified_ms": 851.570343,
+      "median_proposal_spacing_ms": 279.670489,
+      "proposal_to_third_vote_ms": 268.0398785,
+      "third_vote_to_qc_egress_ms": 10.254237,
+      "qc_egress_to_next_proposal_ms": 3.540868,
+      "proposal_build_ms": 5.521758,
+      "pooled_proposal_to_vote_fraction": 0.9407211348250237,
+      "unique_votes": 198,
+      "vote_timer_triggers": 157,
+      "timeout_senders_rounds": 0
+    },
+    "actual_body_delivery_p95_ms": 2.265347,
+    "latest_body_delivery_ms": 3.269979,
+    "mean_proposal_interval_ms": 255.56648993333334,
+    "cohort_standalone_voters_per_height": {
+      "3": 42,
+      "4": 18
+    },
+    "cohort_adjacent_common_standalone_voters": {
+      "2": 31,
+      "3": 21,
+      "4": 7
+    },
+    "median_observed_same_voter_intervote_ms": 306.3362865,
+    "distinct_votes_per_physical_replica": {
+      "0": 49,
+      "1": 50,
+      "2": 49,
+      "3": 50
+    }
+  },
+  "untraced": {
+    "trial": "911-C-stock",
+    "protocol": {
+      "panel": "primary",
+      "key": "911-C-stock",
+      "condition": "C-stock",
+      "status": "complete",
+      "seed": 911,
+      "expected_pace_ms": 300,
+      "measured_heights": 60,
+      "prelude_heights": 8,
+      "right_censored_at_H": 68,
+      "direct_certified_parent_steps": 60,
+      "skipped_certified_rounds": 0,
+      "emitted_timeout_senders_rounds": 0,
+      "emitted_timeout_rounds": 0,
+      "unique_observed_standalone_votes": 238,
+      "same_round_send_vote_inputs": 235,
+      "observed_vote_wal_triggers": {
+        "incoming_consensus_message": 1,
+        "send_vote_round_offset_+0": 235,
+        "send_vote_round_offset_-1": 2
+      },
+      "interval_coverage": {
+        "direct_successor_complete": 60
+      },
+      "proposal_to_third_vote_ms": 295.176742,
+      "third_vote_to_qc_egress_ms": 4.5158835,
+      "qc_egress_to_next_proposal_ms": 2.705865,
+      "proposal_spacing_ms": 302.381203
+    },
+    "end_to_end": {
+      "trial": "911-C-stock",
+      "arm": "C",
+      "seed": 911,
+      "data_heights": 60,
+      "mean_offer_interval_ms": 203.25203252542374,
+      "admission_spacing_ms": 302.5942275,
+      "skipped_certified_rounds": 0,
+      "p95_height": 65,
+      "verified_p95_ms": 7368.823303,
+      "at_p95_scheduled_to_admitted_ms": 5861.062137,
+      "at_p95_admitted_to_executed_ms": 0.611883,
+      "at_p95_executed_to_ordered_ms": 597.625588,
+      "at_p95_ordered_to_verified_ms": 909.523695,
+      "median_proposal_spacing_ms": 302.381203,
+      "proposal_to_third_vote_ms": 295.176742,
+      "third_vote_to_qc_egress_ms": 4.5158835,
+      "qc_egress_to_next_proposal_ms": 2.705865,
+      "proposal_build_ms": 3.104405,
+      "pooled_proposal_to_vote_fraction": 0.9732695450928239,
+      "unique_votes": 238,
+      "vote_timer_triggers": 235,
+      "timeout_senders_rounds": 0
+    },
+    "actual_body_delivery_p95_ms": 1.688496,
+    "latest_body_delivery_ms": 10.563218,
+    "mean_proposal_interval_ms": 302.75408935,
+    "cohort_standalone_voters_per_height": {
+      "3": 2,
+      "4": 58
+    },
+    "cohort_adjacent_common_standalone_voters": {
+      "3": 4,
+      "4": 55
+    },
+    "median_observed_same_voter_intervote_ms": 302.35864649999996,
+    "distinct_votes_per_physical_replica": {
+      "0": 60,
+      "1": 60,
+      "2": 59,
+      "3": 59
+    }
+  }
+}
