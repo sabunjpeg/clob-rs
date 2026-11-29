@@ -32,7 +32,7 @@ fn words<const N: usize>(data: &[u8]) -> Result<[u64; N]> {
         return Err(format!("unexpected ABI size {} for {N} words", data.len()));
     }
     let mut out = [0_u64; N];
-    for (i, word) in data.chunks_exact(32).enumerate() {
+    for (i, word) in data.as_chunks::<32>().0.iter().enumerate() {
         if word[..24] != [0; 24] {
             return Err("ABI value exceeds u64".into());
         }
