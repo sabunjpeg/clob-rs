@@ -85,6 +85,10 @@ def main():
         raise ValueError("failed bounded row")
     scenarios = args.scenario or ["uniform", "shared"]
     rates = {s: rates_from_pilot(rows,s) for s in scenarios}
+    calibrated = {(r["scenario"],r["seed"]): fields(r) for r in rows if r["method"] == "seq"}
+    for row in rows:
+        if fields(row) != calibrated[(row["scenario"], row["seed"])]:
+            raise ValueError("inconsistent reference in bounded pilot")
     if git("status","--porcelain"):
         raise SystemExit("commit the implementation before measurement")
     subprocess.run([str(Path.home()/".cargo/bin/cargo"),"build","--release","--locked","-j1",
@@ -116,18 +120,34 @@ def main():
         with tempfile.TemporaryDirectory() as tmp, (dest/"observations.jsonl").open("x") as stream:
             refs = {}
             for ix,(scenario,seed,method,workers,rate) in enumerate(cases):
+                active = dict(run_order=ix,scenario=scenario,seed=seed,method=method,workers=workers,offered_commands_per_s=rate)
+                manifest["active_case"] = active
+                failing_raw = None
                 path = Path(tmp)/f"{scenario}-{seed}.json"
                 if not path.exists():
                     write_trace(path,scenario,seed)
                     refs[path] = fields(run(BIN,"replay",path,"seq",1))
-                raw = json.loads(call(str(BIN),"load",str(path),method,str(workers),str(rate)))
+                    archived = calibrated[(scenario, seed)]
+                    if refs[path] != archived:
+                        raise ValueError("regenerated input or oracle differs from bounded calibration")
+                invocation = [str(BIN),"load",str(path),method,str(workers),str(rate)]
+                proc = subprocess.run(invocation,cwd=ROOT,capture_output=True,text=True)
+                failing_raw = proc.stdout
+                if proc.returncode:
+                    (dest/"failed-stderr.txt").write_text(proc.stderr)
+                    raise RuntimeError(f"load process exited {proc.returncode}")
+                raw = json.loads(failing_raw)
                 if fields(raw) != refs[path]:
                     raise ValueError(f"semantic mismatch at {scenario}, {seed}, {method}, {rate}")
                 raw.update(scenario=scenario,offered_commands_per_s=rate,source_sha=manifest["source_sha"],
                            summary=summarize(raw["window"],raw["counts"]["commands"]),run_order=ix,status="complete")
                 stream.write(json.dumps(raw,separators=(",",":"))+"\n")
                 stream.flush()
+                del manifest["active_case"]
+                failing_raw = None
     except BaseException as error:
+        if "failing_raw" in locals() and failing_raw is not None:
+            (dest/"failed-stdout.txt").write_text(failing_raw)
         manifest.update(status="failed",error=repr(error))
         raise
     else:
