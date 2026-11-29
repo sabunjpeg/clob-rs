@@ -1,0 +1,86 @@
+{
+  "panel": "repeat",
+  "estimates_blocks_s": {
+    "gated": 49.50238082319349,
+    "overlap": 56.442612753096874
+  },
+  "rates": [
+    29.7,
+    49.5,
+    74.25
+  ],
+  "trials": [
+    {
+      "mode": "overlap",
+      "seed": 739,
+      "rate": 49.5,
+      "restart": false,
+      "heights": 1008,
+      "input": "739-1008-32",
+      "key": "739-49.5-overlap"
+    },
+    {
+      "mode": "gated",
+      "seed": 739,
+      "rate": 49.5,
+      "restart": false,
+      "heights": 1008,
+      "input": "739-1008-32",
+      "key": "739-49.5-gated"
+    },
+    {
+      "mode": "gated",
+      "seed": 739,
+      "rate": 29.7,
+      "restart": false,
+      "heights": 899,
+      "input": "739-899-32",
+      "key": "739-29.7-gated"
+    },
+    {
+      "mode": "overlap",
+      "seed": 739,
+      "rate": 29.7,
+      "restart": false,
+      "heights": 899,
+      "input": "739-899-32",
+      "key": "739-29.7-overlap"
+    },
+    {
+      "mode": "gated",
+      "seed": 757,
+      "rate": 49.5,
+      "restart": true,
+      "heights": 1008,
+      "input": "757-1008-32",
+      "key": "757-49.5-gated"
+    },
+    {
+      "mode": "overlap",
+      "seed": 757,
+      "rate": 49.5,
+      "restart": true,
+      "heights": 1008,
+      "input": "757-1008-32",
+      "key": "757-49.5-overlap"
+    },
+    {
+      "mode": "gated",
+      "seed": 739,
+      "rate": 74.25,
+      "restart": false,
+      "heights": 1008,
+      "input": "739-1008-32",
+      "key": "739-74.25-gated"
+    },
+    {
+      "mode": "overlap",
+      "seed": 739,
+      "rate": 74.25,
+      "restart": false,
+      "heights": 1008,
+      "input": "739-1008-32",
+      "key": "739-74.25-overlap"
+    }
+  ]
+}
