@@ -30,14 +30,15 @@ fn record_digest(prefix: &[u8], body: &[u8]) -> Hash {
     h.finalize().into()
 }
 
+const KINDS: [&str; 4] = ["Proposal", "Vote", "Timeout", "NoEndorsement"];
+type SavedFence = (&'static str, u64, Hash);
+
 fn kind_id(kind: &str) -> Result<u8> {
-    match kind {
-        "Proposal" => Ok(1),
-        "Vote" => Ok(2),
-        "Timeout" => Ok(3),
-        "NoEndorsement" => Ok(4),
-        _ => bail!("unknown consensus fence kind {kind}"),
-    }
+    let position = KINDS
+        .iter()
+        .position(|name| *name == kind)
+        .with_context(|| format!("unknown consensus fence kind {kind}"))?;
+    Ok(position as u8 + 1)
 }
 
 pub struct Wal {
@@ -46,6 +47,7 @@ pub struct Wal {
     events: u64,
     previous: Hash,
     fenced: BTreeMap<(u8, u64), Hash>,
+    fences_by_event: BTreeMap<u64, Vec<SavedFence>>,
     poisoned: bool,
 }
 
@@ -99,6 +101,7 @@ impl Wal {
             events: 0,
             previous: digest(&header),
             fenced: BTreeMap::new(),
+            fences_by_event: BTreeMap::new(),
             poisoned: false,
         };
         let mut events = Vec::new();
@@ -166,9 +169,10 @@ impl Wal {
                 let round = u64::from_be_bytes(body[1..9].try_into()?);
                 let payload_hash: Hash = body[9..].try_into()?;
                 ensure!(
-                    wal.fenced.insert((kind, round), payload_hash).is_none(),
+                    !wal.fenced.contains_key(&(kind, round)),
                     "duplicate WAL fence"
                 );
+                wal.index_fence(kind, round, payload_hash);
             }
             wal.frame_no = seq;
             wal.previous = actual;
@@ -224,6 +228,24 @@ impl Wal {
         Ok(self.events)
     }
 
+    fn index_fence(&mut self, tag: u8, round: u64, id: Hash) {
+        self.fenced.insert((tag, round), id);
+        self.fences_by_event.entry(self.events).or_default().push((
+            KINDS[usize::from(tag) - 1],
+            round,
+            id,
+        ));
+    }
+
+    /// Identities first fenced after this event, in the original durable order.
+    /// Event zero identifies initialization. Equal retransmissions reuse their
+    /// earlier fence and therefore do not introduce another record.
+    pub fn fenced_at(&self, event_index: u64) -> &[(&'static str, u64, [u8; 32])] {
+        self.fences_by_event
+            .get(&event_index)
+            .map_or(&[], Vec::as_slice)
+    }
+
     /// Fence signed outbound bytes before handing them to the transport.
     pub fn fence(&mut self, kind: &str, round: u64, payload: &[u8]) -> Result<()> {
         ensure!(
@@ -245,7 +267,7 @@ impl Wal {
         body.extend_from_slice(&round.to_be_bytes());
         body.extend_from_slice(&id);
         self.append(FENCE, &body)?;
-        self.fenced.insert((tag, round), id);
+        self.index_fence(tag, round, id);
         Ok(())
     }
 }
@@ -287,11 +309,18 @@ mod tests {
         assert!(Wal::open(&tmp.0, &[6; 32]).is_err());
         let (mut wal, recovered) = Wal::open(&tmp.0, &binding)?;
         assert_eq!(recovered, [b"first".to_vec(), b"second".to_vec()]);
+        assert!(wal.fenced_at(0).is_empty());
+        assert_eq!(wal.fenced_at(1), &[("Vote", 9, digest(b"signed vote"))]);
+        assert!(wal.fenced_at(2).is_empty());
         let old = wal.file.metadata()?.len();
         wal.fence("Vote", 9, b"signed vote")?;
         assert_eq!(old, wal.file.metadata()?.len());
         assert!(wal.fence("Vote", 9, b"different vote").is_err());
         wal.fence("Timeout", 9, b"signed timeout")?;
+        assert_eq!(
+            wal.fenced_at(2),
+            &[("Timeout", 9, digest(b"signed timeout"))]
+        );
         assert_eq!(wal.append_event(b"third")?, 3);
         Ok(())
     }
