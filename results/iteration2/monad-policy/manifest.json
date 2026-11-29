@@ -1,0 +1,86 @@
+{
+  "kind": "in-process correctness and capability investigation",
+  "upstream": "4d03eac861510cb0c09f80221e55b5ac430d09d0",
+  "execution_submodule": "833104bca023e02e7fa6fce0a47626c5b91c3372",
+  "source_commit": "51321900cf453a6af3c86044f44474e532da64fc",
+  "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "python": "3.12.14",
+  "policy_binary_sha256": "8e9af26ba69bfba457d70722410c5f20596626e316b7afb3a0994d5e5157e845",
+  "native_cli_sha256": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+  "upstream_modified_lock_sha256": "9ea5e2ba7a28dfc67e3df4c6bddecb1cf4bbb61e59735bd6308a8b9f2f13cff4",
+  "build_environment": {
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "externally located shared upstream build cache",
+    "jobs": 1
+  },
+  "checkout": "separate git worktree with initialized pinned execution submodule shared from original checkout",
+  "measurements": "correctness only",
+  "docker_ring": {
+    "image": "ubuntu@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db",
+    "network": "none",
+    "container": "rootless Docker ordinary unprivileged run"
+  },
+  "cases": [
+    {
+      "fixture": "shared-collateral",
+      "trace_sha256": "da981c57b14b60fdcd77809ad02fc2f6bbcdea9ba920ea5a39a5f2c5d822249d",
+      "headers": 10,
+      "commands": 13,
+      "unavailable_controls": 8,
+      "mismatch_controls": 24,
+      "final_state": "0x29c67ee50f20c09eab37baa1fec0de31c4fa3b1492f26e984287b2bab3596666",
+      "all_receipts": "0x22618f6e47cc9e751127906412d0a5d106337d0cf538422459de38b54b17f336"
+    },
+    {
+      "fixture": "uniform-41",
+      "trace_sha256": "daae8bac334f08cff1f94ee1c824dfe9ba35fbc41bd8d7e192d959dd90a7bff6",
+      "headers": 27,
+      "commands": 1536,
+      "unavailable_controls": 25,
+      "mismatch_controls": 75,
+      "final_state": "0x56282a844e4072cbfbc1374893d90e50dea2320d897390dc37d06cfac2d1425c",
+      "all_receipts": "0x286500d716f20d326ab221a35b482d658c0392c7a123e5898c67b9cffa9bbe23"
+    },
+    {
+      "fixture": "hot-41",
+      "trace_sha256": "f1e5748260dfdc1c31b0ebcfbce1c9263ab6cf7ad1b6527c882b8f460a98a330",
+      "headers": 27,
+      "commands": 1536,
+      "unavailable_controls": 25,
+      "mismatch_controls": 75,
+      "final_state": "0xeaa73859f97fb5ba3350496594a250ef568d313eaabe78eba6d9ffa467c34656",
+      "all_receipts": "0x7f8527c954ed8c3abcd21f8ec60c8021bf495b756dda31e95bd1e59753f7d078"
+    },
+    {
+      "fixture": "shared-41",
+      "trace_sha256": "b3349ab456495c1c2a38d72fb24ac510f9591fe89f3d6963ef7e21c045cb95d3",
+      "headers": 27,
+      "commands": 1536,
+      "unavailable_controls": 25,
+      "mismatch_controls": 75,
+      "final_state": "0x6159da6c9553614dc514454230c70269108ef008ad0e3c93471fbf9deee67056",
+      "all_receipts": "0x66354c976468e047e4a0b4449cd9f4070ebe2f4e58fd229dd90af1134dd0b25f"
+    }
+  ],
+  "stock_image": {
+    "source": "docker/single-node/nets/compose.prebuilt.yaml",
+    "digest": "sha256:6911fe96d2c1caff177c6b6086103d044232118f2a27c48d62387b794db1e529",
+    "node_version": {
+      "commit": "26553fb0d8743fac9a0c752772be353972919dc9",
+      "tag": "",
+      "branch": "",
+      "modified": true
+    },
+    "execution_help_banner": "monad 26553fb",
+    "file_size_argument": "4GB",
+    "container_flags": [
+      "--rm",
+      "--network",
+      "none"
+    ],
+    "storage": "new dedicated regular sparse file in /tmp",
+    "exit_status": 139
+  }
+}
