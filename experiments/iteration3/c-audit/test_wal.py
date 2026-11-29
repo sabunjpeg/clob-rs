@@ -37,6 +37,28 @@ def main():
         except ValueError:
             continue
         raise ValueError(f"incorrect offline fixture accepted: {name}")
+    # At EOF, recovery may discard only the incomplete frame, even if a
+    # full-looking partial fence would otherwise be tempting to use as evidence.
+    for length in (1, FRAME.size - 1, FRAME.size, FRAME.size + 8, len(fence) - 1):
+        suffix = fence[:length]
+        bounded = read_wal(header + event + suffix, binding, allow_short_tail=True)
+        require(
+            bounded.events == ((1, b"event"),)
+            and bounded.fences == {}
+            and bounded.incomplete_tail["offset"] == len(header + event)
+            and bounded.incomplete_tail["sha256"] == sha256(suffix).hexdigest(),
+            "recovered prefix evidence",
+        )
+    bad = list(cases.values())[1:] + [
+        (header + event + b"WR", binding),
+        (header + event + fence[: FRAME.size] + bytes([fence[FRAME.size] ^ 1]), binding),
+    ]
+    for raw, key in bad:
+        try:
+            read_wal(raw, key, allow_short_tail=True)
+        except ValueError:
+            continue
+        raise ValueError("damaged header or complete WAL checksum accepted as truncated EOF")
     print(json.dumps(dict(valid_samples=1, rejected=list(cases))))
 
 

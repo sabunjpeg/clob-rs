@@ -272,7 +272,7 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
         + sha256(roster_bytes).digest()
         + sha256(manifest_bytes).digest()
     ).digest()
-    wal = read_wal((base / "wal.bin").read_bytes(), binding)
+    wal = read_wal((base / "wal.bin").read_bytes(), binding, allow_short_tail=True)
     branches, native_final, native_counts = native_journal(
         (base / "app/native.wal").read_bytes(), manifest_bytes, chain, bodies
     )
@@ -451,6 +451,7 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
         node=index,
         unique_fenced_vote_rounds=len(vote_rounds),
         input_events=len(wal.events),
+        **({"incomplete_wal_tail": wal.incomplete_tail} if wal.incomplete_tail else {}),
         wal_frames=wal.records,
         signing_fences=len(wal.fences),
         fenced_without_dispatch=len(wal.fences) - len(published_fences),
