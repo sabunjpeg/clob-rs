@@ -23,7 +23,7 @@ def checked(condition, message):
         raise ValueError(message)
 
 
-def expected_chain(app, tip):
+def expected_chain(app, tip, body_directory="inbox"):
     raw_manifest = (app / "manifest.json").read_bytes()
     manifest_hash = sha256(raw_manifest).digest()
     manifest = json.loads(raw_manifest)
@@ -36,7 +36,6 @@ def expected_chain(app, tip):
         command = entry["command"]
         outcome = model.execute(entry["market"], command)
         checked("Placed" in outcome and "Place" in command, "invalid genesis placement")
-        checked(outcome["Placed"]["rested"] == command["Place"]["quantity"], "genesis partially filled")
     genesis = sha256(b"clob-rs/genesis/1\0" + manifest_hash).hexdigest()
     chain = [{
         "height": 0, "block_id": genesis, "state_root": digest(model.snapshot(2)),
@@ -45,7 +44,7 @@ def expected_chain(app, tip):
     position = 0
     for height in range(1, tip + 1):
         if height <= len(bodies):
-            body = (app / "inbox" / f"{height}.json").read_bytes()
+            body = (app / body_directory / f"{height}.json").read_bytes()
             checked(sha256(body).hexdigest() == bodies[height - 1], f"body digest at {height}")
         else:
             body = b"[]"
@@ -95,6 +94,7 @@ def check_events(events, chain, require_through):
                 checked(event[field] == expected[field], f"{kind} {field} at {height}")
         if kind == "verified":
             checked(event["anchor_height"] == height + DELAY, f"verified anchor height at {height}")
+            checked(event["anchor_id"] == chain[height + DELAY]["block_id"], f"verified anchor ID at {height}")
             for dependency in (("ordered", height), ("executed", height), ("ordered", height + DELAY)):
                 checked(dependency in first and first[dependency] <= timestamp, f"premature verification at {height}: {dependency}")
         key = (kind, height)

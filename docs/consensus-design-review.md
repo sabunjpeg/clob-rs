@@ -27,3 +27,13 @@ A and B can differ in execution placement while holding the signed IDs and confi
 ## Independent executable reference
 
 `python3 -B experiments/consensus/test_delayed.py` checks the reference header encoding, per-height receipt hashes against the archived native record, full-width settlement, empty drain blocks and the requirement for locally ordered execution and its ordered anchor. For a retained validator input directory, use `python3 -B experiments/consensus/verify_delayed.py APP --through H --events NODE0.jsonl NODE1.jsonl NODE2.jsonl NODE3.jsonl`. The Python CLOB model independently scans live orders, derives reservations from total wealth and recomputes the full state and per-height receipts. It derives IDs from the raw manifest and batch bytes. The optional local-event checks verify the semantics of trusted telemetry; signed consensus evidence is checked separately.
+
+For a completed A/B trial, `verify_trial.py` reads the retained public roster, four SQLite backups, raw observation stream, quorum table and externally released manifest/bodies. It checks ancestry, per-height native-compatible state/receipt roots, three-validator vote quorums, the signed parent/child pair recorded for each direct commit, the durable cursor, local ordering/confirmation causality and independently calculated scheduled-offer percentiles. The separate verifier uses the pinned `blst` library to check every distinct aggregate against the validator vote domain and its actual bitmap-selected public keys. Validator selection trusts the four experiment-generated public keys. The checks establish that evidence survived the run. They do not establish the time of public availability of a transferable proof.
+
+```sh
+cargo build --release --locked -j1 --manifest-path experiments/consensus/vote-check/Cargo.toml
+python3 -B experiments/consensus/verify_trial.py TRIAL PREPARED_INPUTS \
+  experiments/consensus/vote-check/target/release/clob-vote-check
+CLOB_REVIEW_EVALUATOR=/absolute/path/libclob_pipeline_eval.so \
+  python3 -B experiments/consensus/test_delayed.py
+```

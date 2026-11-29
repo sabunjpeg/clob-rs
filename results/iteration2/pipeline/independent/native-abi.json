@@ -1,0 +1,60 @@
+{
+  "source_sha": "983f98599c75b209c4eacd75135cb140bd648dc7",
+  "library_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "reference_sha256": "891d8cd5fd30c981d9005bfb4e44ee5a9f1388f90dfb25e3d553ced0bdb9104b",
+  "cases": [
+    {
+      "seed": 241,
+      "genesis_orders": 0,
+      "genesis_state": "0b62e6cd11fd0ef42a36044869dd8417d83c8ef0d3138101c9b3f98323c92784",
+      "heights": 54,
+      "per_height_sha256": "ac1c5dc14f249a97b3d8862d36b1a0d622b35ab5ae0c630ddeed3ab35a09960c",
+      "commands": 374,
+      "fills": 9,
+      "heartbeat_checks": 12
+    },
+    {
+      "seed": 9907,
+      "genesis_orders": 2,
+      "genesis_state": "8786fcecf2e9126d8f4573449452c28fdcfc19711d632a6b37432f3faf86319f",
+      "heights": 53,
+      "per_height_sha256": "6a930cf7dd06a66d79c9843ed4e2977d63bf7c8eb3f134442c7aa2e1b4983e7f",
+      "commands": 370,
+      "fills": 11,
+      "heartbeat_checks": 12
+    },
+    {
+      "seed": 95811,
+      "genesis_orders": 0,
+      "genesis_state": "0b62e6cd11fd0ef42a36044869dd8417d83c8ef0d3138101c9b3f98323c92784",
+      "heights": 54,
+      "per_height_sha256": "907e3c65479331e7f7c252794c47da1fc1bd42c6f571c1221452402967136a50",
+      "commands": 374,
+      "fills": 11,
+      "heartbeat_checks": 12
+    }
+  ],
+  "admission": {
+    "bad_bodies": 9,
+    "bad_market_counts": 2,
+    "bad_manifests": 7,
+    "max_valid_commands": 4096
+  },
+  "status": "complete",
+  "review_fixture_checks": [
+    {
+      "crossed_genesis": false,
+      "heights": 7,
+      "drain": 12,
+      "genesis_state": "5660a82001bc90ef194c8487ec5f0c4859dacc7938aec15d46e0fa66fed04849",
+      "result_heights_sha256": "3161e77376ba425649e9910578accd420d83ecde0aba6ee5bddcc3e9144a5c23"
+    },
+    {
+      "crossed_genesis": true,
+      "heights": 7,
+      "drain": 12,
+      "genesis_state": "617a32eb61c6caa9c3ec093f546416f0570552849397c1c06578a753fab06a6f",
+      "result_heights_sha256": "33a70a70fa83843cbd544af3ec7592e3b9b7c8e0e89263ae048f25ba43656356"
+    }
+  ]
+}

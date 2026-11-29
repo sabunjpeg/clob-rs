@@ -1,6 +1,8 @@
 """Check the independent D=3 oracle against an archived v2 state and ordered receipts."""
+import ctypes
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -61,6 +63,39 @@ class DelayedCommitmentTest(unittest.TestCase):
             self.assertEqual(empty["receipts_root"], sha256(b"[]").hexdigest())
         self.assertEqual(len({r["block_id"] for r in chain}), len(chain))
 
+    @unittest.skipUnless(os.environ.get("CLOB_REVIEW_EVALUATOR"), "native evaluator path is optional")
+    def test_native_abi_including_crossed_genesis(self):
+        # Expose each raw C ABI call independently of the application wrapper.
+        lib = ctypes.CDLL(os.environ["CLOB_REVIEW_EVALUATOR"])
+        ptr, span = ctypes.c_void_p, [ctypes.c_char_p, ctypes.c_size_t]
+        lib.clob_eval_new.argtypes = span + [ptr, ptr]
+        lib.clob_eval_new.restype = ptr
+        lib.clob_eval_block.argtypes = [ptr] + span + [ptr, ptr, ctypes.POINTER(ctypes.c_uint64)]
+        lib.clob_eval_block.restype = ctypes.c_int32
+        lib.clob_eval_free.argtypes = [ptr]
+        lib.clob_eval_free.restype = None
+        maker = json.loads(self.bodies[0])[0]
+        taker = json.loads(self.bodies[2])[0]
+        for initial in ([], [maker, taker]):
+            manifest = compact(dict(self.manifest, initial=initial))
+            (self.app / "manifest.json").write_bytes(manifest)
+            chain = expected_chain(self.app, len(self.bodies)+12)
+            state, receipts = (ctypes.c_uint8 * 32)(), (ctypes.c_uint8 * 32)()
+            fills = ctypes.c_uint64()
+            handle = lib.clob_eval_new(manifest, len(manifest), state, receipts)
+            self.assertTrue(handle)
+            try:
+                self.assertEqual(bytes(state).hex(), chain[0]["state_root"])
+                self.assertEqual(bytes(receipts).hex(), chain[0]["receipts_root"])
+                for h, body in enumerate(self.bodies + [b"[]"] * 12, 1):
+                    self.assertEqual(lib.clob_eval_block(handle, body, len(body), state,
+                                                         receipts, ctypes.byref(fills)), 0)
+                    self.assertEqual((bytes(state).hex(), bytes(receipts).hex(), fills.value),
+                                     tuple(chain[h][k] for k in ("state_root", "receipts_root", "fills")))
+                self.assertNotEqual(lib.clob_eval_block(handle, b"[]", 2, state, receipts, ctypes.byref(fills)), 0)
+            finally:
+                lib.clob_eval_free(handle)
+
     def test_first_anchor_encodes_genesis_exactly_once(self):
         m = sha256(compact(self.manifest)).digest()
         genesis_id = sha256(b"clob-rs/genesis/1\0" + m).digest()
@@ -83,10 +118,11 @@ class DelayedCommitmentTest(unittest.TestCase):
         execution = dict(chain[1], kind="executed", mono_ns=1)
         order = dict(chain[1], kind="ordered", mono_ns=2)
         anchor = dict(chain[4], kind="ordered", mono_ns=3)
-        verified = dict(chain[1], kind="verified", mono_ns=4, anchor_height=4)
+        verified = dict(chain[1], kind="verified", mono_ns=4, anchor_height=4, anchor_id=anchor["block_id"])
         check_events([execution, order, anchor, verified], chain, 1)
         for rows in ([execution, order, verified], [execution, anchor, verified],
-                     [order, anchor, verified], [execution, order, anchor, dict(verified, anchor_height=3)]):
+                     [order, anchor, verified], [execution, order, anchor, dict(verified, anchor_height=3)],
+                     [execution, order, anchor, dict(verified, anchor_id=execution["block_id"])]):
             with self.assertRaises(ValueError):
                 check_events(rows, chain, 1)
 
