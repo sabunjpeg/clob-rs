@@ -11,7 +11,8 @@ def required(directory, name):
 
 
 def observations(panel, directory):
-    if required(directory, "manifest.json")["status"] != "complete":
+    manifest = required(directory, "manifest.json")
+    if manifest["status"] != "complete":
         raise ValueError(f"incomplete run: {directory}")
     filename = "raw.jsonl" if panel == "rq1" else "observations.jsonl"
     data = {}
@@ -43,8 +44,16 @@ def observations(panel, directory):
         if key in data or actual["elapsed_ns"] <= 0:
             raise ValueError(f"invalid or duplicated observation: {key}")
         data[key] = (semantic, actual["elapsed_ns"])
-    if not data:
-        raise ValueError("no measured observations")
+    if panel == "rq1":
+        matrix = manifest["matrix"]
+        planned = {(profile, seed, method, 1)
+                   for profile in matrix["profiles"] for seed in matrix["seeds"]
+                   for method in ("native", "evm")}
+    else:
+        planned = {(scenario, seed, method, workers)
+                   for seed, scenario in manifest["cases"] for method, workers in manifest["methods"]}
+    if not planned or data.keys() != planned:
+        raise ValueError(f"observations differ from the frozen matrix: {directory}")
     return data
 
 
