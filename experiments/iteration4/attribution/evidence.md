@@ -12,6 +12,11 @@ python3 -B "$driver/reduce.py" --raw "$scratch/restored" --audits "$scratch/rest
 for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
   cmp "$study/analysis/$name" "$scratch/analysis/$name"
 done
+for key in 911-C100-d50 911-C300-d50; do
+  python3 -B experiments/iteration4/profile/summarize.py "$scratch/restored/profiles/$key" \
+    --report "$scratch/restored/profile/$key/run.json" --window offered > "$scratch/$key.json"
+  cmp "$study/profiles/$key.json" "$scratch/$key.json"
+done
 ```
 
 Both independent history verifiers use the actual signed block and application evidence. Build the locked B and C verifier executables and use a Python environment containing the pinned cryptographic decoders. The output contains one signed replay report per declared trial, keyed by panel and trial. The CI workflow checks all 30 decoded report objects and separately reproduces the unseen seed’s eight metrics records. [CI commands](../../../.github/workflows/attribution-evidence.yml)

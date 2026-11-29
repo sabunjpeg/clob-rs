@@ -33,6 +33,14 @@ jobs:
           for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
             cmp "$study/analysis/$name" "$RUNNER_TEMP/table-check/$name"
           done
+      - name: Recompute both four-validator offered-window host profiles
+        run: |
+          scratch="$RUNNER_TEMP/attribution"
+          for key in 911-C100-d50 911-C300-d50; do
+            python3 -B experiments/iteration4/profile/summarize.py "$scratch/profiles/$key" \
+              --report "$scratch/profile/$key/run.json" --window offered > "$RUNNER_TEMP/$key.json"
+            cmp "results/iteration4/attribution/profiles/$key.json" "$RUNNER_TEMP/$key.json"
+          done
       - name: Recheck independent signed histories and the unseen-seed numerical result
         run: |
           python3 -m venv "$RUNNER_TEMP/attribution-decoder"
