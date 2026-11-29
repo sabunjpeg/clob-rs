@@ -3,10 +3,12 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import tarfile
+import tempfile
 
 
 PUBLIC = re.compile(
@@ -18,10 +20,9 @@ PUBLIC = re.compile(
 INPUT = re.compile(r"(?:manifest\.json|config\.json|oracle\.json|bodies/\d+\.json)")
 
 
-def pack(directory, output, inputs=False):
+def write_bundle(directory, output, inputs):
     seen = {}
     files = 0
-    output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as out, subprocess.Popen(
             ["zstd", "-q", "-T1", "-3", "-c"], stdin=subprocess.PIPE, stdout=out) as zstd:
         try:
@@ -49,8 +50,19 @@ def pack(directory, output, inputs=False):
             zstd.stdin.close()
             if zstd.wait():
                 raise RuntimeError("zstd compressor failed")
-    return dict(archive=output.name, files=files, unique_files=len(seen),
-                bytes=output.stat().st_size, sha256=hashlib.sha256(output.read_bytes()).hexdigest())
+    return files, len(seen)
+
+
+def pack(directory, output, inputs=False):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        completed = Path(tmp) / "archive.tar.zst"
+        files, unique = write_bundle(directory, completed, inputs)
+        with completed.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        os.link(completed, output)
+    return dict(archive=output.name, files=files, unique_files=unique,
+                bytes=output.stat().st_size, sha256=digest)
 
 
 if __name__ == "__main__":
