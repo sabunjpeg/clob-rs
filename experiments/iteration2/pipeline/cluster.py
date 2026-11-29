@@ -45,8 +45,8 @@ def bind_endpoints():
 class Nodes:
     def __init__(self, root, binary, mode, manifest, network_delay):
         self.root=root
-        self.env={**os.environ,"TOKIO_WORKER_THREADS":"1","RUST_LOG":"warn","CLOB_APP_MODE":mode}
-        self.env.pop("CLOB_FIRST_PROPOSAL_SHA256",None)
+        self.env={k:v for k,v in os.environ.items() if not k.startswith("CLOB_")}
+        self.env.update(TOKIO_WORKER_THREADS="1", RUST_LOG="warn", CLOB_APP_MODE=mode)
         self.binary=binary
         self.delay=network_delay
         self.processes={}
@@ -193,15 +193,18 @@ def run(args,root,out,report):
         for h in range(1,args.prelude+1):
             releases.append(body_release(nodes,bodies,h,CLOCK()))
         deadline=CLOCK()+int(args.timeout*1e9)
-        while ("verified",1) not in obs.quorum:
+        prelude_target = args.prelude - 5
+        while ("verified",prelude_target) not in obs.quorum:
             obs.poll()
             healthy()
-            if CLOCK()>deadline: raise TimeoutError("No quorum-verified first prelude height")
+            if CLOCK()>deadline: raise TimeoutError("Prelude did not reach its quorum-verified readiness height")
             time.sleep(.001)
         start=CLOCK()+20_000_000
         period=1e9/args.rate
         horizon=start+round((n-args.prelude)*period)
-        report.update(start_ns=start,horizon_ns=horizon)
+        report.update(start_ns=start,horizon_ns=horizon,prelude_verified_target=prelude_target,
+                      prelude_observed={k:max((h for (kind,h) in obs.quorum if kind==k),default=0)
+                                          for k in ("ordered","executed","verified")})
         def publish():
             try:
                 for h in range(args.prelude+1,n+1):
@@ -269,7 +272,9 @@ def main():
     ap.add_argument("--network-delay",default="50ms")
     ap.add_argument("--restart",action="store_true")
     ap.add_argument("--outage",type=float,default=1)
-    ap.add_argument("--library",type=Path,help="verified native application shared library")
+    ap.add_argument("--protocol-revision",required=True)
+    ap.add_argument("--native-revision",required=True)
+    ap.add_argument("--library",type=Path,required=True,help="verified native application shared library")
     args=ap.parse_args()
     args.out.mkdir(parents=True,exist_ok=False)
     git=lambda *s:subprocess.check_output(["git","-C",Path(__file__).parent,*s],text=True).strip()
@@ -279,6 +284,9 @@ def main():
     report=dict(status="incomplete",panel="RQ3A",issue=64,argv=os.sys.argv,platform=platform.platform(),
                 affinity=sorted(os.sched_getaffinity(0)),cpu_max=limit("cpu.max"),memory_max=limit("memory.max"),
                 driver_sha=git("rev-parse","HEAD"),driver_dirty=git("status","--porcelain"),
+                upstream_revision="9c0694bae302c062609e425436fad4cf710b7fd7",
+                protocol_revision=args.protocol_revision,native_revision=args.native_revision,
+                cpu=next((line.split(":",1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name")),None),
                 binary_sha256=hashlib.sha256(args.binary.read_bytes()).hexdigest(),
                 library_sha256=hashlib.sha256(args.library.read_bytes()).hexdigest() if args.library else None)
     write(args.out/"run.json",report)
