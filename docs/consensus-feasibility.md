@@ -47,3 +47,34 @@ git -C "$probe/native" checkout --detach 10f0676aef7ade54572cefff4443b9f21e08af7
 (cd "$probe/native" && cargo build --locked -j1 -p clob-rs-bench)
 python3 experiments/consensus/cluster.py "$probe/rust-quic/target/debug/example" "$probe/observer.json" --observer "$probe/native/target/debug/clob-rs-bench"
 ```
+
+![Persisted commit heights by replica across the stock recovery experiment](../results/consensus/2026-11-29/checkpoints.svg)
+
+Each point shows a replica's database tip when the harness observed that phase. Dashed lines show the full prefix that was checked across the active replicas. Node 3 was offline during the middle phase. Phase spacing is categorical. Rebuild this figure with `python3 experiments/consensus/plot-checkpoints.py results/consensus/2026-11-29/quic-stock.json checkpoints.svg` (Matplotlib 3.10.8).
+
+## MonadBFT feasibility
+
+The official Category Labs consensus revision `4d03eac` references execution submodule `833104b`. Its `test_voted_commit_requires_qc` passed, exercising the distinction between a proposal and observing a QC. `test_ledger_propose_and_commit` also passed. It constructs two state-machine contexts with an in-memory Ethereum backend and an execution delay of four, then checks coherent ledger progress. These are upstream consensus-state checks with test inputs. Neither is a four-validator deployment. They establish separate observation points for proposed, voted and finalized outcomes and a concrete execution-coherence gate. [QC test and distinction](https://github.com/category-labs/monad-bft/blob/4d03eac861510cb0c09f80221e55b5ac430d09d0/monad-consensus-state/src/lib.rs#L3544-L3637) · [Ledger fixture](https://github.com/category-labs/monad-bft/blob/4d03eac861510cb0c09f80221e55b5ac430d09d0/monad-consensus-state/src/lib.rs#L5684) · [Finalized callback](https://github.com/category-labs/monad-bft/blob/4d03eac861510cb0c09f80221e55b5ac430d09d0/monad-consensus-state/src/lib.rs#L1442-L1493)
+
+The full `monad-node` target failed to build on the default toolchain environment because bindgen could not locate `stddef.h`. The upstream-documented `gcc-15` configuration failed because that compiler is absent. This machine also had no reserved huge pages, and the documented host huge-page and UDP-buffer settings were read-only for the task user. The bundled Compose config is privileged and launches an Ethereum execution client. Even a successful stock launch on a suitable host would still need a reviewed native CLOB application policy, result format and state reader to run a matched C07 comparison. No MonadBFT validator network or RQ3B finality comparison was measured. [Node prerequisites](https://github.com/category-labs/monad-bft/blob/4d03eac861510cb0c09f80221e55b5ac430d09d0/README.md) · [Documented native build](https://github.com/category-labs/monad-bft/tree/4d03eac861510cb0c09f80221e55b5ac430d09d0/monad-node) · [Recorded host capabilities](../results/consensus/2026-11-29/monad-host.json)
+
+```bash
+# Run from clob-rs. Use a fresh temporary directory.
+probe=$(mktemp -d)
+python3 experiments/consensus/monad-host.py > "$probe/host.json"
+git clone https://github.com/category-labs/monad-bft.git "$probe/monad-bft"
+cd "$probe/monad-bft"
+git checkout --detach 4d03eac861510cb0c09f80221e55b5ac430d09d0
+git submodule update --init --depth 1 monad-execution
+git -C monad-execution rev-parse HEAD
+rustc --version  # pinned 1.97.1
+cargo test --locked -j1 -p monad-consensus-state --lib test_ledger_propose_and_commit
+cargo test --locked -j1 -p monad-consensus-state --lib test_voted_commit_requires_qc
+# The following are the two failed native build attempts, distinct from the tests.
+cargo build --locked -j1 -p monad-node
+CC=/usr/bin/gcc-15 CXX=/usr/bin/g++-15 TRIEDB_TARGET=triedb_driver \
+  ASMFLAGS=-march=haswell CFLAGS=-march=haswell CXXFLAGS=-march=haswell \
+  cargo build --locked -j1 -p monad-node
+```
+
+The recorded logs contain the test runner output and the raw error sections from both builds. A supported full native setup additionally needs the recursive execution submodules, upstream's native build dependencies and a host compatible with its kernel requirements. The observed build failures are environment-specific. A genuine comparison needs the same native application protocol and equivalent full execution finality at both clients. The remaining C08 and C09 throughput, fill-latency and leader recovery panels are unmeasured.
