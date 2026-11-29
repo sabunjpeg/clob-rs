@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import json
+import math
 import statistics
 import sys
 from collections import defaultdict
@@ -349,12 +350,48 @@ def plot_pairs(pairs, output):
     plt.close(fig)
 
 
+def crosscheck(trials, independently_reduced):
+    indexed = {r['trial']: r for r in trials if r['panel'] == 'repeat'}
+    independent = read(independently_reduced)['rows']
+    if len(indexed) != len(independent) or {r['key'] for r in independent} != set(indexed):
+        raise ValueError('Independent trial keys differ')
+    rows = []
+    for audit in independent:
+        actual = indexed[audit['key']]
+        fields = {'status': (actual['status'], audit['status'])}
+        if audit['status'] == 'complete':
+            mapping = {'arm':'arm', 'seed':'seed', 'rate':'rate', 'manifest':'manifest_sha256',
+                       'tail_verified_blocks_s':'steady_verified_blocks_s', 'tail_verified_fills_s':'verified_fills_s',
+                       'release_within_1s':'release_within_one_second', 'pending_q1':'first_pending',
+                       'pending_q4':'last_pending', 'admitted_unexecuted_peak':'peak_admitted_pending',
+                       'votes_before_execution':'early_votes', 'votes':'votes', 'drain_ms':'drain_ms', 'window_s':'measured_seconds'}
+            fields.update({k:(actual[k],audit[v]) for k,v in mapping.items()})
+            if actual['case'] != 'node3_outage':
+                fields['finite_window_pass'] = actual['finite_window_pass'], audit['passed']
+            for stage, dist in audit['stages'].items():
+                name = 'verified_observed' if stage == 'observed_verified' else stage
+                for q, value in dist.items():
+                    field = f'{name}_{q}_ms'
+                    fields[field] = actual[field], value
+            if audit['recovery']:
+                mapping = {'relaunch_to_ready_ms':'ready_ms', 'node3_catch_up_ms':'catchup_ms', 'quorum_height_at_restart':'target',
+                           'quorum_heights_during_outage':'quorum_progress', 'height_known_before_stop':'already_known'}
+                fields.update({k:(actual[k],audit['recovery'][v]) for k,v in mapping.items()})
+        for field, (a,b) in fields.items():
+            same = math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-9) if isinstance(a,float) and isinstance(b,(int,float)) else a==b
+            if not same:
+                raise ValueError(f"{audit['key']} {field} differs between reductions: {a} versus {b}")
+        rows.append(dict(trial=audit['key'],status=audit['status'],fields_compared=len(fields)))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--calibration', type=Path, required=True)
     ap.add_argument('--primary', type=Path, required=True)
     ap.add_argument('--repeat', type=Path, required=True)
     ap.add_argument('--diagnostic', type=Path, action='append', default=[], help='One leader or bandwidth diagnostic directory. Repeat per case and arm.')
+    ap.add_argument('--independent-metrics',type=Path,help='Independent repeat reducer JSON to cross-check.')
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--no-figure', action='store_true')
     a = ap.parse_args()
@@ -372,7 +409,12 @@ def main():
     write_csv(a.output/'pairs.csv', pairs)
     if diags:
         write_csv(a.output/'diagnostics.csv', diags)
-    (a.output/'summary.md').write_text(report(trials, pairs, diags))
+    summary = report(trials, pairs, diags)
+    if a.independent_metrics:
+        checks = crosscheck(trials, a.independent_metrics)
+        write_csv(a.output/'reduction-check.csv', checks)
+        summary += f"\nThe independent reduction matched {sum(r['fields_compared'] for r in checks)} fields across {len(checks)} repeat trial records.\n"
+    (a.output/'summary.md').write_text(summary)
     if not a.no_figure:
         plot(trials, a.output)
         plot_pairs(pairs, a.output)
