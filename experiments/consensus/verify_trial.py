@@ -9,6 +9,7 @@ from pathlib import Path
 import sqlite3
 import struct
 import subprocess
+import tempfile
 
 from verify_delayed import check_events, checked, expected_chain, DELAY
 
@@ -27,17 +28,21 @@ def qc(row, chain, certs):
 
 
 def history(path, chain, confirmed_through, certificates):
-    database = sqlite3.connect(":memory:")
-    try:
-        database.deserialize(gzip.decompress(path.read_bytes()))
-        heights = database.execute("SELECT commit_height FROM safety").fetchall()
-        checked(len(heights) == 1, "ambiguous durable commit cursor")
-        committed, = heights[0]
-        fields = "height,view,block_id,block_prev,signature,signers"
-        rows = list(database.execute(f"SELECT {fields} FROM history ORDER BY height"))
-        witnesses = list(database.execute(f"SELECT committed,{fields} FROM commit_witness ORDER BY committed,height"))
-    finally:
-        database.close()
+    # A completed SQLite backup can retain the WAL-format header; open the
+    # immutable on-disk backup without depending on a separate -wal file.
+    with tempfile.TemporaryDirectory() as scratch:
+        archive = Path(scratch)/"history.sqlite"
+        archive.write_bytes(gzip.decompress(path.read_bytes()))
+        database = sqlite3.connect(archive.as_uri()+"?immutable=1", uri=True)
+        try:
+            heights = database.execute("SELECT commit_height FROM safety").fetchall()
+            checked(len(heights) == 1, "ambiguous durable commit cursor")
+            committed, = heights[0]
+            fields = "height,view,block_id,block_prev,signature,signers"
+            rows = list(database.execute(f"SELECT {fields} FROM history ORDER BY height"))
+            witnesses = list(database.execute(f"SELECT committed,{fields} FROM commit_witness ORDER BY committed,height"))
+        finally:
+            database.close()
     checked(rows and confirmed_through + DELAY <= committed < len(rows) <= len(chain), "invalid durable extent")
     prior_view = -1
     for index, row in enumerate(rows):
@@ -144,12 +149,13 @@ def timing(report, arrivals, observed, local, chain):
     return metrics
 
 
-def verify_qcs(trial, chain, n, verifier):
+def verify_qcs(trial, chain, targets, verifier):
     public = (trial / "certificates/public_keys").read_bytes()
-    keys = sorted(bytes.fromhex(s) for s in public.decode("ascii").splitlines())
+    keys = sorted(bytes.fromhex(s.removeprefix("0x")) for s in public.decode("ascii").splitlines())
     checked(len(keys) == len(set(keys)) == 4 and all(len(k) == 48 for k in keys), "invalid four-member roster")
     certs = set()
-    nodes = [history(trial / f"certificates/node{i}.sqlite.gz", chain, n, certs) for i in range(4)]
+    nodes = [history(trial / f"certificates/node{i}.sqlite.gz", chain, target, certs)
+             for i, target in enumerate(targets)]
     payload = b"".join(keys + sorted(certs))
     result = subprocess.run([verifier], input=payload, check=True, stdout=subprocess.PIPE)
     checked(int(result.stdout) == len(certs), "BLS count mismatch")
@@ -165,10 +171,24 @@ def qualify(trial, inputs, verifier):
     n = len(json.loads(manifest)["payload_sha256"])
     checked(n == 18, "unexpected qualification workload")
     chain = expected_chain(inputs, n+12, body_directory="bodies")
-    nodes, count, roster_hash = verify_qcs(trial, chain, n, verifier)
+    nodes, count, roster_hash = verify_qcs(trial, chain, [n]*4, verifier)
     phases = {entry["name"]: entry["mono_ns"] for entry in report["phases"]}
     stopped, restarted = phases["validator_3_killed"], phases["validator_3_restarted"]
-    release = {r["height"]: r["started_ns"] for r in report["arrivals"]}
+    arrivals = report["arrivals"]
+    checked([r["height"] for r in arrivals] == list(range(1, n+1)), "unexpected qualification release history")
+    down_target, survivors, recovered = 8, phases["three_verified_8_while_down"], phases["four_verified_8_after_recovery"]
+    checked(phases["four_verified_2"] <= stopped <= survivors < restarted <= recovered <=
+            phases["four_verified_18"], "invalid qualification phase order")
+    for row in arrivals:
+        h, start, delivered = row["height"], row["started_ns"], row["delivered_ns"]
+        checked(len(delivered) == 4 and [start, *delivered] == sorted([start, *delivered]), "missing delivery")
+        if h < down_target:
+            checked(delivered[-1] <= stopped, "pre-outage release after stop")
+        elif h <= 16:
+            checked(stopped <= start <= delivered[-1] < restarted, "outage body released outside outage")
+        else:
+            checked(recovered <= start, "recovery tail released before checkpoint")
+    release = {r["height"]: r["started_ns"] for r in arrivals}
     missing = bad_digest = lagging_votes = 0
     for i, node in enumerate(nodes):
         with gzip.open(trial / f"node{i}.jsonl.gz", "rt") as raw:
@@ -185,13 +205,39 @@ def qualify(trial, inputs, verifier):
                 checked(t >= release[h], f"unreleased qualification height {h}")
             if k == "ordered":
                 checked(h <= node["commit_height"], "ordering beyond durable commit")
-        recovery_evidence = [e["mono_ns"] for e in events if e["kind"] == "verified" and e["height"] == 9]
-        checked(any(stopped <= t <= restarted for t in recovery_evidence) if i < 3 else
-                min(recovery_evidence) >= restarted, "interruption recovery evidence")
+        original = min(e["mono_ns"] for e in events if e["kind"] == "verified" and e["height"] == 2)
+        target = min(e["mono_ns"] for e in events if e["kind"] == "verified" and e["height"] == down_target)
+        checked(original <= stopped, "node lacked pre-outage result")
+        if i < 3:
+            checked(release[down_target] <= target <= survivors, "survivor lacked new confirmation before restart")
+        else:
+            checked(restarted <= target <= recovered, "returning validator lacked new confirmation after restart")
+            checked(not any(stopped < e["mono_ns"] < restarted for e in events), "offline validator emitted telemetry")
     checked(missing and bad_digest and (report["mode"] == "gated" or lagging_votes > 0), "qualification coverage")
-    return dict(mode=report["mode"], public_roster_sha256=roster_hash, reconstructed_application_heights=n,
+    return dict(mode=report["mode"], public_roster_sha256=roster_hash, reconstructed_application_heights=n, post_stop_newly_released_verified_height=down_target,
                 distinct_aggregate_signatures_verified=count, missing_body_events=missing, wrong_body_events=bad_digest,
                 nodes=nodes)
+
+
+def partial_qualification(trial, inputs, verifier):
+    """Report how far the original failed gate got without changing its status."""
+    report = json.loads((trial / "qualification.json").read_bytes())
+    checked(report["status"] == "failed", "partial audit requires an originally failed qualification")
+    raw = (inputs / "manifest.json").read_bytes()
+    checked(sha256(raw).hexdigest() == report["manifest_sha256"], "failed qualification manifest mismatch")
+    chain = expected_chain(inputs, len(json.loads(raw)["payload_sha256"])+12, body_directory="bodies")
+    logs = []
+    for i in range(4):
+        with gzip.open(trial / f"node{i}.jsonl.gz", "rt") as f:
+            logs.append([json.loads(line) for line in f])
+    achieved = [max(e["height"] for e in log if e["kind"] == "verified") for log in logs]
+    nodes, count, roster_hash = verify_qcs(trial, chain, achieved, verifier)
+    for log, node, height in zip(logs, nodes, achieved):
+        node["application_events"] = check_events(log, chain, height)
+        node["execution_and_votes"] = check_dispatch(log, chain, report["mode"])
+    return dict(original_status="failed", original_error=report["error"], reached_phases=report["phases"],
+                mode=report["mode"], observed_verified_tip_by_node=achieved, nodes=nodes,
+                public_roster_sha256=roster_hash, distinct_aggregate_signatures_verified=count)
 
 
 def verify(trial, inputs, verifier):
@@ -203,7 +249,7 @@ def verify(trial, inputs, verifier):
     checked(n == len(json.loads(manifest)["payload_sha256"]), "manifest length differs")
     chain = expected_chain(inputs, n + 12, body_directory="bodies")
 
-    nodes, count, roster_hash = verify_qcs(trial, chain, n, verifier)
+    nodes, count, roster_hash = verify_qcs(trial, chain, [n]*4, verifier)
     checked(roster_hash == report["public_keys_sha256"], "public roster differs")
     logs = [[] for _ in nodes]
     local_first = {}
@@ -247,8 +293,11 @@ def main():
     parser.add_argument("trial", type=Path)
     parser.add_argument("inputs", type=Path, help="prepared manifest.json and bodies/<height>.json")
     parser.add_argument("bls_verifier", type=Path, help="path to the built clob-vote-check binary")
+    parser.add_argument("--partial", action="store_true", help="audit the partial evidence of a failed qualification")
     args = parser.parse_args()
     audit = qualify if (args.trial / "qualification.json").is_file() else verify
+    if args.partial:
+        audit = partial_qualification
     print(json.dumps(audit(args.trial, args.inputs, args.bls_verifier.resolve()), indent=2))
 
 
