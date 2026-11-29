@@ -1,0 +1,102 @@
+{
+  "panel": "repeat",
+  "order_seed": 1721,
+  "trials": [
+    {
+      "key": "1451-C400-d50",
+      "arm": "C",
+      "condition": "C400-d50",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 400,
+      "delta_ms": 50,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-C200-d50",
+      "arm": "C",
+      "condition": "C200-d50",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 200,
+      "delta_ms": 50,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-B-stock",
+      "arm": "B",
+      "condition": "B-stock",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": null,
+      "delta_ms": 50,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-C-stock",
+      "arm": "C",
+      "condition": "C-stock",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 300,
+      "delta_ms": 50,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-C300-d100",
+      "arm": "C",
+      "condition": "C300-d100",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 300,
+      "delta_ms": 100,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-C300-d50",
+      "arm": "C",
+      "condition": "C300-d50",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 300,
+      "delta_ms": 50,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-C100-d100",
+      "arm": "C",
+      "condition": "C100-d100",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 100,
+      "delta_ms": 100,
+      "input": "1451-68-32",
+      "restart": false
+    },
+    {
+      "key": "1451-C100-d50",
+      "arm": "C",
+      "condition": "C100-d50",
+      "seed": 1451,
+      "rate": 4.92,
+      "heights": 68,
+      "pace_ms": 100,
+      "delta_ms": 50,
+      "input": "1451-68-32",
+      "restart": false
+    }
+  ]
+}
