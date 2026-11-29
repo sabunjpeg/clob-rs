@@ -1,0 +1,2062 @@
+{
+  "independent": {
+    "128/first": {
+      "ams_default_builder_cpu_ms": {
+        "max": 32.182879,
+        "median": 25.108942,
+        "min": 19.692626
+      },
+      "ams_default_builder_ms": {
+        "max": 15.700193,
+        "median": 11.0821915,
+        "min": 8.017223
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 187.1640625,
+        "median": 186.55078125,
+        "min": 184.703125
+      },
+      "ams_default_execution_ms": {
+        "max": 14.700261,
+        "median": 12.621139,
+        "min": 10.099416
+      },
+      "ams_default_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.17637399999999998,
+        "median": 0.139684,
+        "min": 0.13525200000000004
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 62.691578,
+        "median": 55.341751,
+        "min": 45.451152
+      },
+      "ams_default_receiver_ms": {
+        "max": 21.077924,
+        "median": 17.9670985,
+        "min": 14.385831
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 190.02734375,
+        "median": 188.03515625,
+        "min": 186.83984375
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 93.343117,
+        "median": 79.295143,
+        "min": 69.759932
+      },
+      "ams_default_sum_ms": {
+        "max": 36.778117,
+        "median": 28.584121,
+        "min": 25.608649
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 32.182879,
+        "median": 25.108942,
+        "min": 19.692626
+      },
+      "ams_serial_builder_ms": {
+        "max": 15.700193,
+        "median": 11.0821915,
+        "min": 8.017223
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 187.1640625,
+        "median": 186.55078125,
+        "min": 184.703125
+      },
+      "ams_serial_execution_ms": {
+        "max": 10.458162,
+        "median": 8.741451,
+        "min": 7.829887999999999
+      },
+      "ams_serial_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.158878,
+        "median": 0.141939,
+        "min": 0.134701
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 51.289762,
+        "median": 40.189280499999995,
+        "min": 36.554379
+      },
+      "ams_serial_receiver_ms": {
+        "max": 15.088265,
+        "median": 12.8259925,
+        "min": 12.278774
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 172.30859375,
+        "median": 171.48046875,
+        "min": 168.734375
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 75.598542,
+        "median": 65.848467,
+        "min": 61.404922
+      },
+      "ams_serial_sum_ms": {
+        "max": 30.17657,
+        "median": 24.0412545,
+        "min": 20.748896
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 41224,
+        "median": 39196.0,
+        "min": 38379
+      },
+      "bal_storage_reads": {
+        "max": 138,
+        "median": 130.0,
+        "min": 128
+      },
+      "bal_storage_writesets": {
+        "max": 550,
+        "median": 517.5,
+        "min": 490
+      },
+      "builder_fork_ratio": {
+        "max": 1.5508523852742155,
+        "median": 1.260863193682822,
+        "min": 0.6260908061782362
+      },
+      "core_bal_bytes": {
+        "max": 40988,
+        "median": 38960.0,
+        "min": 38137
+      },
+      "core_canonical_ms": {
+        "max": 0.102433,
+        "median": 0.0676765,
+        "min": 0.05334
+      },
+      "core_cpu_ratio": {
+        "max": 1.3464830094350262,
+        "median": 1.224702244252558,
+        "min": 0.6489222730241672
+      },
+      "core_execution_ratio": {
+        "max": 1.1850662769653515,
+        "median": 1.1224763011145713,
+        "min": 0.5901280121803885
+      },
+      "core_off_ms": {
+        "max": 4.386147,
+        "median": 2.3096259999999997,
+        "min": 2.126838
+      },
+      "core_on_ms": {
+        "max": 3.082133,
+        "median": 2.8377784999999998,
+        "min": 2.71656
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.230906,
+        "median": 0.16401100000000002,
+        "min": 0.15319
+      },
+      "core_total_ratio": {
+        "max": 1.3466437029994762,
+        "median": 1.2260839388630873,
+        "min": 0.6487760214146949
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 26.375801,
+        "median": 20.927099499999997,
+        "min": 19.941145
+      },
+      "osaka_builder_ms": {
+        "max": 12.805208,
+        "median": 9.217505,
+        "min": 8.073507
+      },
+      "osaka_builder_peak_mib": {
+        "max": 169.35546875,
+        "median": 166.533203125,
+        "min": 164.04296875
+      },
+      "osaka_execution_ms": {
+        "max": 15.654069,
+        "median": 8.3961875,
+        "min": 7.729889
+      },
+      "osaka_gas_used": {
+        "max": 16528867,
+        "median": 15841748.5,
+        "min": 15088844
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.08400500000000001,
+        "median": 0.004371499999999998,
+        "min": 0.002704
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 50.413643,
+        "median": 46.3724885,
+        "min": 38.13553
+      },
+      "osaka_receiver_ms": {
+        "max": 20.810411,
+        "median": 13.465698,
+        "min": 10.162589
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 170.44921875,
+        "median": 168.154296875,
+        "min": 167.38671875
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 72.460105,
+        "median": 67.430779,
+        "min": 62.051898
+      },
+      "osaka_sum_ms": {
+        "max": 31.152982,
+        "median": 22.7316775,
+        "min": 21.821936
+      },
+      "payload_growth_bytes": {
+        "max": 82491,
+        "median": 78435.0,
+        "min": 76801
+      },
+      "receiver_switch_ratio": {
+        "max": 1.6173099713402515,
+        "median": 1.4264705863963094,
+        "min": 0.9534450117359418
+      },
+      "total_default_fork_ratio": {
+        "max": 1.3880913682452374,
+        "median": 1.201942476143476,
+        "min": 1.0262411400381313
+      },
+      "total_serial_fork_ratio": {
+        "max": 1.1379874819539384,
+        "median": 1.008316758160484,
+        "min": 0.9033907779662107
+      },
+      "total_switch_ratio": {
+        "max": 1.3267935856805713,
+        "median": 1.2289521239711276,
+        "min": 0.9733027333006399
+      }
+    },
+    "128/repeat": {
+      "ams_default_builder_cpu_ms": {
+        "max": 21.878579,
+        "median": 18.559403500000002,
+        "min": 17.451455
+      },
+      "ams_default_builder_ms": {
+        "max": 7.836037,
+        "median": 7.475,
+        "min": 6.756622
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 189.11328125,
+        "median": 187.828125,
+        "min": 185.56640625
+      },
+      "ams_default_execution_ms": {
+        "max": 4.247676999999999,
+        "median": 3.9559130000000002,
+        "min": 2.8428519999999997
+      },
+      "ams_default_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.16466600000000006,
+        "median": 0.1398545,
+        "min": 0.1341
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 23.206838,
+        "median": 19.68595,
+        "min": 15.627964
+      },
+      "ams_default_receiver_ms": {
+        "max": 7.248935,
+        "median": 6.8361845,
+        "min": 5.817526
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 195.35546875,
+        "median": 193.296875,
+        "min": 192.1640625
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 41.484686,
+        "median": 39.716781,
+        "min": 33.412297
+      },
+      "ams_default_sum_ms": {
+        "max": 14.731705,
+        "median": 14.509898,
+        "min": 12.574148
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 21.878579,
+        "median": 18.559403500000002,
+        "min": 17.451455
+      },
+      "ams_serial_builder_ms": {
+        "max": 7.836037,
+        "median": 7.475,
+        "min": 6.756622
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 189.11328125,
+        "median": 187.828125,
+        "min": 185.56640625
+      },
+      "ams_serial_execution_ms": {
+        "max": 2.8034159999999995,
+        "median": 2.4985124999999995,
+        "min": 2.021641000000001
+      },
+      "ams_serial_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.15537299999999998,
+        "median": 0.1366055,
+        "min": 0.13331900000000002
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 18.076872,
+        "median": 15.845044000000001,
+        "min": 12.139824
+      },
+      "ams_serial_receiver_ms": {
+        "max": 5.847716,
+        "median": 5.3546320000000005,
+        "min": 4.791557
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 182.83203125,
+        "median": 177.173828125,
+        "min": 176.17578125
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 38.324599,
+        "median": 34.640457999999995,
+        "min": 29.924157
+      },
+      "ams_serial_sum_ms": {
+        "max": 13.60077,
+        "median": 12.7337545,
+        "min": 11.634927
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 41224,
+        "median": 39196.0,
+        "min": 38379
+      },
+      "bal_storage_reads": {
+        "max": 138,
+        "median": 130.0,
+        "min": 128
+      },
+      "bal_storage_writesets": {
+        "max": 550,
+        "median": 517.5,
+        "min": 490
+      },
+      "builder_fork_ratio": {
+        "max": 1.3080141864452246,
+        "median": 0.8935028609561432,
+        "min": 0.2887040443729725
+      },
+      "core_bal_bytes": {
+        "max": 40988,
+        "median": 38960.0,
+        "min": 38137
+      },
+      "core_canonical_ms": {
+        "max": 0.046089,
+        "median": 0.0296695,
+        "min": 0.028243
+      },
+      "core_cpu_ratio": {
+        "max": 1.2688362040956798,
+        "median": 1.1735350365100294,
+        "min": 0.4143804363303039
+      },
+      "core_execution_ratio": {
+        "max": 1.1632787523096149,
+        "median": 1.0872172251772385,
+        "min": 0.38212212278346924
+      },
+      "core_off_ms": {
+        "max": 6.417644,
+        "median": 2.357446,
+        "min": 2.087199
+      },
+      "core_on_ms": {
+        "max": 2.862271,
+        "median": 2.6956905,
+        "min": 2.603741
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.174913,
+        "median": 0.162914,
+        "min": 0.153781
+      },
+      "core_total_ratio": {
+        "max": 1.26236118357665,
+        "median": 1.1736345359368061,
+        "min": 0.4142964302787752
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 54.732467,
+        "median": 19.6704775,
+        "min": 17.211917
+      },
+      "osaka_builder_ms": {
+        "max": 25.91848,
+        "median": 8.025134999999999,
+        "min": 5.990789
+      },
+      "osaka_builder_peak_mib": {
+        "max": 170.21484375,
+        "median": 169.966796875,
+        "min": 167.5703125
+      },
+      "osaka_execution_ms": {
+        "max": 4.617971999999998,
+        "median": 2.608417,
+        "min": 2.182883
+      },
+      "osaka_gas_used": {
+        "max": 16528867,
+        "median": 15841748.5,
+        "min": 15088844
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.0038260000000000004,
+        "median": 0.003039999999999998,
+        "min": 0.0025440000000000007
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 20.980991,
+        "median": 15.768563,
+        "min": 10.347275
+      },
+      "osaka_receiver_ms": {
+        "max": 7.019629,
+        "median": 4.8732635,
+        "min": 4.268913
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 180.66015625,
+        "median": 176.31640625,
+        "min": 174.2890625
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 69.731888,
+        "median": 37.5987715,
+        "min": 28.248902
+      },
+      "osaka_sum_ms": {
+        "max": 30.187393,
+        "median": 13.839806,
+        "min": 11.034045
+      },
+      "payload_growth_bytes": {
+        "max": 82491,
+        "median": 78435.0,
+        "min": 76801
+      },
+      "receiver_switch_ratio": {
+        "max": 1.5128558420571852,
+        "median": 1.2459685172452777,
+        "min": 1.1631931167655885
+      },
+      "total_default_fork_ratio": {
+        "max": 1.320171070536689,
+        "median": 0.971412236419742,
+        "min": 0.48800852064303796
+      },
+      "total_serial_fork_ratio": {
+        "max": 1.2266388255621579,
+        "median": 0.8811837279721,
+        "min": 0.40660440601810166
+      },
+      "total_switch_ratio": {
+        "max": 1.2002047036876238,
+        "median": 1.1024205862805334,
+        "min": 1.0701656597383824
+      }
+    },
+    "32/first": {
+      "ams_default_builder_cpu_ms": {
+        "max": 14.665145,
+        "median": 11.8114785,
+        "min": 8.860909
+      },
+      "ams_default_builder_ms": {
+        "max": 5.432546,
+        "median": 4.851983499999999,
+        "min": 3.743978
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 184.578125,
+        "median": 182.73046875,
+        "min": 181.42578125
+      },
+      "ams_default_execution_ms": {
+        "max": 8.261666000000002,
+        "median": 5.175858999999999,
+        "min": 3.924103
+      },
+      "ams_default_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.062283999999999985,
+        "median": 0.0534555,
+        "min": 0.047150000000000004
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 30.673093,
+        "median": 26.8364025,
+        "min": 21.7705
+      },
+      "ams_default_receiver_ms": {
+        "max": 11.822403,
+        "median": 8.9247435,
+        "min": 7.657209
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 185.40625,
+        "median": 184.849609375,
+        "min": 184.1171875
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 41.236795,
+        "median": 37.033883,
+        "min": 36.058967
+      },
+      "ams_default_sum_ms": {
+        "max": 15.939025,
+        "median": 14.160164,
+        "min": 11.918406
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 14.665145,
+        "median": 11.8114785,
+        "min": 8.860909
+      },
+      "ams_serial_builder_ms": {
+        "max": 5.432546,
+        "median": 4.851983499999999,
+        "min": 3.743978
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 184.578125,
+        "median": 182.73046875,
+        "min": 181.42578125
+      },
+      "ams_serial_execution_ms": {
+        "max": 6.780151,
+        "median": 3.9844985,
+        "min": 2.809328
+      },
+      "ams_serial_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.06485700000000001,
+        "median": 0.053610500000000005,
+        "min": 0.05101599999999997
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 26.357482,
+        "median": 22.4520475,
+        "min": 14.291486
+      },
+      "ams_serial_receiver_ms": {
+        "max": 14.595905,
+        "median": 7.091721,
+        "min": 4.871244
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 171.2578125,
+        "median": 168.111328125,
+        "min": 166.640625
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 40.738222,
+        "median": 31.4043655,
+        "min": 24.784058
+      },
+      "ams_serial_sum_ms": {
+        "max": 19.809309,
+        "median": 11.896231,
+        "min": 10.30379
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 14968,
+        "median": 14373.5,
+        "min": 13103
+      },
+      "bal_storage_reads": {
+        "max": 117,
+        "median": 103.0,
+        "min": 93
+      },
+      "bal_storage_writesets": {
+        "max": 204,
+        "median": 192.5,
+        "min": 165
+      },
+      "builder_fork_ratio": {
+        "max": 1.4243705060334972,
+        "median": 1.0170959172483993,
+        "min": 0.645302612336142
+      },
+      "core_bal_bytes": {
+        "max": 14732,
+        "median": 14136.5,
+        "min": 12866
+      },
+      "core_canonical_ms": {
+        "max": 0.12635,
+        "median": 0.0503055,
+        "min": 0.034212
+      },
+      "core_cpu_ratio": {
+        "max": 1.4444535888542707,
+        "median": 1.318374105128488,
+        "min": 1.0419874610310202
+      },
+      "core_execution_ratio": {
+        "max": 1.1225247807971046,
+        "median": 1.0617289607441789,
+        "min": 0.9065411282629746
+      },
+      "core_off_ms": {
+        "max": 0.695184,
+        "median": 0.5789175,
+        "min": 0.509325
+      },
+      "core_on_ms": {
+        "max": 0.784035,
+        "median": 0.7432835,
+        "min": 0.724568
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.06004,
+        "median": 0.056004,
+        "min": 0.050576
+      },
+      "core_total_ratio": {
+        "max": 1.4449614686104157,
+        "median": 1.318330342371906,
+        "min": 1.0422679463278786
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 14.92138,
+        "median": 10.8200775,
+        "min": 9.082753
+      },
+      "osaka_builder_ms": {
+        "max": 5.819969,
+        "median": 4.681384,
+        "min": 3.69106
+      },
+      "osaka_builder_peak_mib": {
+        "max": 168.09765625,
+        "median": 166.466796875,
+        "min": 162.51953125
+      },
+      "osaka_execution_ms": {
+        "max": 3.6403000000000008,
+        "median": 2.919860000000001,
+        "min": 2.430181
+      },
+      "osaka_gas_used": {
+        "max": 4079666,
+        "median": 3839607.5,
+        "min": 3623709
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.0032749999999999997,
+        "median": 0.0030090000000000004,
+        "min": 0.002804
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 22.489296,
+        "median": 15.2336,
+        "min": 12.785552
+      },
+      "osaka_receiver_ms": {
+        "max": 7.970666,
+        "median": 5.6374505,
+        "min": 4.863994
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 168.2890625,
+        "median": 167.904296875,
+        "min": 166.0703125
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 31.58032,
+        "median": 28.279151499999998,
+        "min": 24.048209
+      },
+      "osaka_sum_ms": {
+        "max": 12.057601,
+        "median": 10.6803765,
+        "min": 9.275358
+      },
+      "payload_growth_bytes": {
+        "max": 29978,
+        "median": 28789.0,
+        "min": 26248
+      },
+      "receiver_switch_ratio": {
+        "max": 1.5778488950070746,
+        "median": 1.1983932165298852,
+        "min": 0.6186345416745314
+      },
+      "total_default_fork_ratio": {
+        "max": 1.6160832821762783,
+        "median": 1.3287519347793832,
+        "min": 1.0202509228427923
+      },
+      "total_serial_fork_ratio": {
+        "max": 1.7663341901378404,
+        "median": 1.2240679455244554,
+        "min": 0.854547268565281
+      },
+      "total_switch_ratio": {
+        "max": 1.345014274975015,
+        "median": 1.1220625183774047,
+        "min": 0.7190021115829937
+      }
+    },
+    "32/repeat": {
+      "ams_default_builder_cpu_ms": {
+        "max": 9.785176,
+        "median": 8.168282999999999,
+        "min": 3.413194
+      },
+      "ams_default_builder_ms": {
+        "max": 3.518969,
+        "median": 3.2790445000000004,
+        "min": 2.993452
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 185.6796875,
+        "median": 185.029296875,
+        "min": 184.4921875
+      },
+      "ams_default_execution_ms": {
+        "max": 3.0582330000000004,
+        "median": 2.3722629999999993,
+        "min": 1.0246169999999986
+      },
+      "ams_default_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.062824,
+        "median": 0.05315450000000001,
+        "min": 0.04662000000000001
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 17.922914,
+        "median": 13.205731,
+        "min": 11.756153
+      },
+      "ams_default_receiver_ms": {
+        "max": 5.601278,
+        "median": 4.3873605,
+        "min": 3.70622
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 191.66015625,
+        "median": 190.091796875,
+        "min": 189.37109375
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 26.562614,
+        "median": 21.578353999999997,
+        "min": 15.169347
+      },
+      "ams_default_sum_ms": {
+        "max": 8.942973,
+        "median": 7.8456195,
+        "min": 6.700942
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 9.785176,
+        "median": 8.168282999999999,
+        "min": 3.413194
+      },
+      "ams_serial_builder_ms": {
+        "max": 3.518969,
+        "median": 3.2790445000000004,
+        "min": 2.993452
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 185.6796875,
+        "median": 185.029296875,
+        "min": 184.4921875
+      },
+      "ams_serial_execution_ms": {
+        "max": 2.3013750000000015,
+        "median": 1.1586775,
+        "min": 0.95282
+      },
+      "ams_serial_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.056225000000000025,
+        "median": 0.052919499999999994,
+        "min": 0.051057000000000026
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 12.352463,
+        "median": 9.667456,
+        "min": 8.478301
+      },
+      "ams_serial_receiver_ms": {
+        "max": 4.583631,
+        "median": 3.4756210000000003,
+        "min": 2.694941
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 181.88671875,
+        "median": 175.7265625,
+        "min": 174.0859375
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 18.512436,
+        "median": 17.9190575,
+        "min": 15.765657
+      },
+      "ams_serial_sum_ms": {
+        "max": 8.1026,
+        "median": 6.491613,
+        "min": 6.036636
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 14968,
+        "median": 14373.5,
+        "min": 13103
+      },
+      "bal_storage_reads": {
+        "max": 117,
+        "median": 103.0,
+        "min": 93
+      },
+      "bal_storage_writesets": {
+        "max": 204,
+        "median": 192.5,
+        "min": 165
+      },
+      "builder_fork_ratio": {
+        "max": 1.1450615655263208,
+        "median": 1.096790051156566,
+        "min": 0.9592866266858687
+      },
+      "core_bal_bytes": {
+        "max": 14732,
+        "median": 14136.5,
+        "min": 12866
+      },
+      "core_canonical_ms": {
+        "max": 0.017406,
+        "median": 0.012278500000000001,
+        "min": 0.011707
+      },
+      "core_cpu_ratio": {
+        "max": 1.3678545582323438,
+        "median": 1.252434407281248,
+        "min": 1.1979648102136635
+      },
+      "core_execution_ratio": {
+        "max": 1.2343974998270755,
+        "median": 1.1269147508174973,
+        "min": 1.072835809409205
+      },
+      "core_off_ms": {
+        "max": 0.583865,
+        "median": 0.5654375,
+        "min": 0.477137
+      },
+      "core_on_ms": {
+        "max": 0.725917,
+        "median": 0.699093,
+        "min": 0.652961
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.057136,
+        "median": 0.054447,
+        "min": 0.048944
+      },
+      "core_total_ratio": {
+        "max": 1.3684979366513181,
+        "median": 1.2524278793727497,
+        "min": 1.1983668229652185
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 8.676854,
+        "median": 7.621303,
+        "min": 3.373053
+      },
+      "osaka_builder_ms": {
+        "max": 3.425438,
+        "median": 2.9999909999999996,
+        "min": 2.779314
+      },
+      "osaka_builder_peak_mib": {
+        "max": 171.5625,
+        "median": 170.201171875,
+        "min": 168.6171875
+      },
+      "osaka_execution_ms": {
+        "max": 2.0838609999999993,
+        "median": 1.0556384999999993,
+        "min": 0.9411720000000006
+      },
+      "osaka_gas_used": {
+        "max": 4079666,
+        "median": 3839607.5,
+        "min": 3623709
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.0038859999999999997,
+        "median": 0.0027895000000000003,
+        "min": 0.002283
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 12.097112,
+        "median": 8.361735,
+        "min": 4.070202
+      },
+      "osaka_receiver_ms": {
+        "max": 4.334806,
+        "median": 2.816729,
+        "min": 2.615699
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 178.6796875,
+        "median": 173.38671875,
+        "min": 171.51171875
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 19.935107,
+        "median": 15.6012045,
+        "min": 12.747056
+      },
+      "osaka_sum_ms": {
+        "max": 7.25316,
+        "median": 6.089697,
+        "min": 5.497576
+      },
+      "payload_growth_bytes": {
+        "max": 29978,
+        "median": 28789.0,
+        "min": 26248
+      },
+      "receiver_switch_ratio": {
+        "max": 2.078441791490055,
+        "median": 1.3716062090068886,
+        "min": 0.9410216485576609
+      },
+      "total_default_fork_ratio": {
+        "max": 1.3670482356912488,
+        "median": 1.3077073578684622,
+        "min": 1.0602189313293056
+      },
+      "total_serial_fork_ratio": {
+        "max": 1.4142326689038118,
+        "median": 1.0931113948253581,
+        "min": 0.832276690435617
+      },
+      "total_switch_ratio": {
+        "max": 1.481449767718312,
+        "median": 1.1820019664801071,
+        "min": 0.9666360180682744
+      }
+    }
+  },
+  "original": {
+    "128/first": {
+      "ams_default_builder_cpu_ms": {
+        "max": 31.523285,
+        "median": 26.956184,
+        "min": 25.441037
+      },
+      "ams_default_builder_ms": {
+        "max": 15.242617,
+        "median": 13.674214,
+        "min": 9.4047
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 187.15234375,
+        "median": 184.931640625,
+        "min": 181.47265625
+      },
+      "ams_default_execution_ms": {
+        "max": 12.738050000000001,
+        "median": 12.225252999999999,
+        "min": 10.775250999999999
+      },
+      "ams_default_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.175764,
+        "median": 0.15984,
+        "min": 0.13338000000000003
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 60.340456,
+        "median": 53.3290155,
+        "min": 51.229293
+      },
+      "ams_default_receiver_ms": {
+        "max": 23.173421,
+        "median": 19.6011445,
+        "min": 15.578789
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 189.66796875,
+        "median": 187.208984375,
+        "min": 186.12890625
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 88.620443,
+        "median": 81.8111765,
+        "min": 77.299992
+      },
+      "ams_default_sum_ms": {
+        "max": 35.109692,
+        "median": 32.051254,
+        "min": 29.098015
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 31.523285,
+        "median": 26.956184,
+        "min": 25.441037
+      },
+      "ams_serial_builder_ms": {
+        "max": 15.242617,
+        "median": 13.674214,
+        "min": 9.4047
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 187.15234375,
+        "median": 184.931640625,
+        "min": 181.47265625
+      },
+      "ams_serial_execution_ms": {
+        "max": 10.780802999999999,
+        "median": 9.692747,
+        "min": 7.887325000000002
+      },
+      "ams_serial_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.209024,
+        "median": 0.14025500000000002,
+        "min": 0.13656499999999996
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 49.431054,
+        "median": 43.3672725,
+        "min": 40.422638
+      },
+      "ams_serial_receiver_ms": {
+        "max": 15.552027,
+        "median": 13.543422,
+        "min": 12.670227
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 171.15625,
+        "median": 170.203125,
+        "min": 168.46875
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 76.547118,
+        "median": 71.8641985,
+        "min": 67.151749
+      },
+      "ams_serial_sum_ms": {
+        "max": 29.381229,
+        "median": 27.0802525,
+        "min": 22.670307
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 41224,
+        "median": 39196.0,
+        "min": 38379
+      },
+      "bal_storage_reads": {
+        "max": 138,
+        "median": 130.0,
+        "min": 128
+      },
+      "bal_storage_writesets": {
+        "max": 550,
+        "median": 517.5,
+        "min": 490
+      },
+      "builder_fork_ratio": {
+        "max": 1.8030873562536647,
+        "median": 1.2772431266613729,
+        "min": 0.9207490759507503
+      },
+      "core_bal_bytes": {
+        "max": 40988,
+        "median": 38960.0,
+        "min": 38137
+      },
+      "core_canonical_ms": {
+        "max": 0.396746,
+        "median": 0.0539405,
+        "min": 0.047411
+      },
+      "core_cpu_ratio": {
+        "max": 1.8410581313192194,
+        "median": 1.2283338177049075,
+        "min": 1.2063050488880622
+      },
+      "core_execution_ratio": {
+        "max": 1.5482025100667713,
+        "median": 1.1238180528497312,
+        "min": 1.1097664629961663
+      },
+      "core_off_ms": {
+        "max": 2.407246,
+        "median": 2.2750145,
+        "min": 2.093217
+      },
+      "core_on_ms": {
+        "max": 4.183197,
+        "median": 2.899795,
+        "min": 2.576591
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.259119,
+        "median": 0.1735495,
+        "min": 0.15327
+      },
+      "core_total_ratio": {
+        "max": 1.8416708710961542,
+        "median": 1.2301792632776993,
+        "min": 1.206432578971987
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 30.947367,
+        "median": 21.3921085,
+        "min": 19.51873
+      },
+      "osaka_builder_ms": {
+        "max": 16.554583,
+        "median": 8.9287225,
+        "min": 7.688196
+      },
+      "osaka_builder_peak_mib": {
+        "max": 169.77734375,
+        "median": 167.791015625,
+        "min": 165.1796875
+      },
+      "osaka_execution_ms": {
+        "max": 14.231409999999997,
+        "median": 9.6231135,
+        "min": 7.092916000000001
+      },
+      "osaka_gas_used": {
+        "max": 16528867,
+        "median": 15841748.5,
+        "min": 15088844
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.077566,
+        "median": 0.0038209999999999997,
+        "min": 0.0027339999999999995
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 71.152806,
+        "median": 44.819836499999994,
+        "min": 32.5242
+      },
+      "osaka_receiver_ms": {
+        "max": 37.350581,
+        "median": 14.088694,
+        "min": 10.289877
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 171.26171875,
+        "median": 168.771484375,
+        "min": 167.9140625
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 91.955604,
+        "median": 71.81767099999999,
+        "min": 53.237991
+      },
+      "osaka_sum_ms": {
+        "max": 45.465133,
+        "median": 26.463911,
+        "min": 18.907656
+      },
+      "payload_growth_bytes": {
+        "max": 82491,
+        "median": 78435.0,
+        "min": 76801
+      },
+      "receiver_switch_ratio": {
+        "max": 1.746879807309232,
+        "median": 1.3783196761497378,
+        "min": 1.1271631475532906
+      },
+      "total_default_fork_ratio": {
+        "max": 1.723012149152703,
+        "median": 1.1580346014564677,
+        "min": 0.6990914994134076
+      },
+      "total_serial_fork_ratio": {
+        "max": 1.285166930320342,
+        "median": 1.0363775654111245,
+        "min": 0.6462365127140396
+      },
+      "total_switch_ratio": {
+        "max": 1.4370392513872883,
+        "median": 1.200965730136287,
+        "min": 1.0642839150163623
+      }
+    },
+    "128/repeat": {
+      "ams_default_builder_cpu_ms": {
+        "max": 102.441102,
+        "median": 20.417493,
+        "min": 17.137998
+      },
+      "ams_default_builder_ms": {
+        "max": 51.567806,
+        "median": 8.916246000000001,
+        "min": 6.56506
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 188.79296875,
+        "median": 187.716796875,
+        "min": 185.234375
+      },
+      "ams_default_execution_ms": {
+        "max": 4.015339999999999,
+        "median": 3.091760999999998,
+        "min": 1.6046099999999994
+      },
+      "ams_default_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.22378399999999998,
+        "median": 0.15751099999999998,
+        "min": 0.13545300000000002
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 25.606342,
+        "median": 18.3186345,
+        "min": 16.298723
+      },
+      "ams_default_receiver_ms": {
+        "max": 10.529798,
+        "median": 6.473520499999999,
+        "min": 5.933525
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 199.7421875,
+        "median": 196.48046875,
+        "min": 193.390625
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 121.422512,
+        "median": 38.451472499999994,
+        "min": 35.950523
+      },
+      "ams_default_sum_ms": {
+        "max": 57.501331,
+        "median": 15.2993495,
+        "min": 13.064029
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 102.441102,
+        "median": 20.417493,
+        "min": 17.137998
+      },
+      "ams_serial_builder_ms": {
+        "max": 51.567806,
+        "median": 8.916246000000001,
+        "min": 6.56506
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 188.79296875,
+        "median": 187.716796875,
+        "min": 185.234375
+      },
+      "ams_serial_execution_ms": {
+        "max": 2.879646999999999,
+        "median": 2.427974499999999,
+        "min": 1.8868019999999999
+      },
+      "ams_serial_gas_used": {
+        "max": 33096960,
+        "median": 29376000.0,
+        "min": 26438400
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.14149300000000004,
+        "median": 0.13569350000000005,
+        "min": 0.133029
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 17.641702,
+        "median": 15.5762125,
+        "min": 13.811714
+      },
+      "ams_serial_receiver_ms": {
+        "max": 6.21925,
+        "median": 5.364957,
+        "min": 4.783766
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 176.90234375,
+        "median": 176.470703125,
+        "min": 174.91015625
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 119.107377,
+        "median": 36.144201,
+        "min": 31.140032
+      },
+      "ams_serial_sum_ms": {
+        "max": 57.039989,
+        "median": 13.982887999999999,
+        "min": 11.966354
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 41224,
+        "median": 39196.0,
+        "min": 38379
+      },
+      "bal_storage_reads": {
+        "max": 138,
+        "median": 130.0,
+        "min": 128
+      },
+      "bal_storage_writesets": {
+        "max": 550,
+        "median": 517.5,
+        "min": 490
+      },
+      "builder_fork_ratio": {
+        "max": 8.244836165880946,
+        "median": 1.2893389642618605,
+        "min": 0.7691501103688103
+      },
+      "core_bal_bytes": {
+        "max": 40988,
+        "median": 38960.0,
+        "min": 38137
+      },
+      "core_canonical_ms": {
+        "max": 0.192509,
+        "median": 0.031943,
+        "min": 0.028632
+      },
+      "core_cpu_ratio": {
+        "max": 1.28921636594376,
+        "median": 1.2327588867504202,
+        "min": 1.1363539266632754
+      },
+      "core_execution_ratio": {
+        "max": 1.1922809004497124,
+        "median": 1.0977032088382022,
+        "min": 1.0306974848983528
+      },
+      "core_off_ms": {
+        "max": 2.410062,
+        "median": 2.2555445,
+        "min": 2.084774
+      },
+      "core_on_ms": {
+        "max": 2.980819,
+        "median": 2.7748470000000003,
+        "min": 2.428599
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.190276,
+        "median": 0.174536,
+        "min": 0.15354
+      },
+      "core_total_ratio": {
+        "max": 1.2890217146925884,
+        "median": 1.2271396257823035,
+        "min": 1.1339193763479944
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 20.864701,
+        "median": 16.818237500000002,
+        "min": 14.252972
+      },
+      "osaka_builder_ms": {
+        "max": 8.535473,
+        "median": 6.782368,
+        "min": 6.254558
+      },
+      "osaka_builder_peak_mib": {
+        "max": 172.0390625,
+        "median": 171.10546875,
+        "min": 168.4296875
+      },
+      "osaka_execution_ms": {
+        "max": 3.9699880000000007,
+        "median": 2.3379960000000004,
+        "min": 1.9906420000000007
+      },
+      "osaka_gas_used": {
+        "max": 16528867,
+        "median": 15841748.5,
+        "min": 15088844
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.004126999999999996,
+        "median": 0.0034050000000000005,
+        "min": 0.0026240000000000005
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 21.423476,
+        "median": 15.54825,
+        "min": 11.186085
+      },
+      "osaka_receiver_ms": {
+        "max": 9.093377,
+        "median": 4.9150455,
+        "min": 4.012997
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 181.71484375,
+        "median": 175.435546875,
+        "min": 173.1328125
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 36.540329,
+        "median": 35.277165,
+        "min": 25.439057
+      },
+      "osaka_sum_ms": {
+        "max": 15.73989,
+        "median": 11.835282,
+        "min": 10.806336
+      },
+      "payload_growth_bytes": {
+        "max": 82491,
+        "median": 78435.0,
+        "min": 76801
+      },
+      "receiver_switch_ratio": {
+        "max": 1.9760834887832122,
+        "median": 1.207534484914255,
+        "min": 1.0843067565540114
+      },
+      "total_default_fork_ratio": {
+        "max": 4.964601141089317,
+        "median": 1.3135107874861727,
+        "min": 1.0173033065476762
+      },
+      "total_serial_fork_ratio": {
+        "max": 4.924769384505588,
+        "median": 1.1777760426839166,
+        "min": 0.9318267351917248
+      },
+      "total_switch_ratio": {
+        "max": 1.3506606298380206,
+        "median": 1.0847056983007146,
+        "min": 1.0080880450380172
+      }
+    },
+    "32/first": {
+      "ams_default_builder_cpu_ms": {
+        "max": 25.764861,
+        "median": 9.856986,
+        "min": 8.916191
+      },
+      "ams_default_builder_ms": {
+        "max": 10.098092,
+        "median": 4.625494,
+        "min": 3.818129
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 186.17578125,
+        "median": 185.640625,
+        "min": 184.24609375
+      },
+      "ams_default_execution_ms": {
+        "max": 21.858801,
+        "median": 5.28861,
+        "min": 4.515327999999999
+      },
+      "ams_default_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.202303,
+        "median": 0.05297400000000001,
+        "min": 0.047141
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 50.06763,
+        "median": 23.563525499999997,
+        "min": 19.233739
+      },
+      "ams_default_receiver_ms": {
+        "max": 35.11184,
+        "median": 8.254559,
+        "min": 7.247953
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 187.796875,
+        "median": 185.666015625,
+        "min": 183.74609375
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 61.449023,
+        "median": 33.197655499999996,
+        "min": 28.975599
+      },
+      "ams_default_sum_ms": {
+        "max": 40.88403,
+        "median": 12.702277,
+        "min": 11.81017
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 25.764861,
+        "median": 9.856986,
+        "min": 8.916191
+      },
+      "ams_serial_builder_ms": {
+        "max": 10.098092,
+        "median": 4.625494,
+        "min": 3.818129
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 186.17578125,
+        "median": 185.640625,
+        "min": 184.24609375
+      },
+      "ams_serial_execution_ms": {
+        "max": 13.371279999999997,
+        "median": 3.695716000000001,
+        "min": 2.5740269999999996
+      },
+      "ams_serial_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.065259,
+        "median": 0.05283399999999999,
+        "min": 0.048651999999999994
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 28.803153,
+        "median": 18.951900000000002,
+        "min": 15.962949
+      },
+      "ams_serial_receiver_ms": {
+        "max": 20.01321,
+        "median": 6.345459,
+        "min": 6.011266
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 169.9453125,
+        "median": 168.333984375,
+        "min": 167.16796875
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 41.72781,
+        "median": 29.358890000000002,
+        "min": 27.603835
+      },
+      "ams_serial_sum_ms": {
+        "max": 25.7854,
+        "median": 10.900338999999999,
+        "min": 10.525053
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 14968,
+        "median": 14373.5,
+        "min": 13103
+      },
+      "bal_storage_reads": {
+        "max": 117,
+        "median": 103.0,
+        "min": 93
+      },
+      "bal_storage_writesets": {
+        "max": 204,
+        "median": 192.5,
+        "min": 165
+      },
+      "builder_fork_ratio": {
+        "max": 2.4257139672577237,
+        "median": 1.0241732331719526,
+        "min": 0.5413671336575921
+      },
+      "core_bal_bytes": {
+        "max": 14732,
+        "median": 14136.5,
+        "min": 12866
+      },
+      "core_canonical_ms": {
+        "max": 0.12049,
+        "median": 0.05016,
+        "min": 0.026399
+      },
+      "core_cpu_ratio": {
+        "max": 1.5723599227734875,
+        "median": 1.3368181967540753,
+        "min": 1.208941304992223
+      },
+      "core_execution_ratio": {
+        "max": 1.2553341005789216,
+        "median": 1.0912371974269424,
+        "min": 1.039968697611282
+      },
+      "core_off_ms": {
+        "max": 0.601931,
+        "median": 0.5748365,
+        "min": 0.482714
+      },
+      "core_on_ms": {
+        "max": 0.903444,
+        "median": 0.7473095000000001,
+        "min": 0.646088
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.140871,
+        "median": 0.0578625,
+        "min": 0.050135
+      },
+      "core_total_ratio": {
+        "max": 1.5752615427535221,
+        "median": 1.3375573176288769,
+        "min": 1.2088052350220573
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 15.004479,
+        "median": 9.3975335,
+        "min": 4.79957
+      },
+      "osaka_builder_ms": {
+        "max": 8.660982,
+        "median": 4.0623615,
+        "min": 3.707364
+      },
+      "osaka_builder_peak_mib": {
+        "max": 168.56640625,
+        "median": 166.96875,
+        "min": 164.29296875
+      },
+      "osaka_execution_ms": {
+        "max": 6.496702,
+        "median": 2.8973570000000004,
+        "min": 2.4196070000000005
+      },
+      "osaka_gas_used": {
+        "max": 4079666,
+        "median": 3839607.5,
+        "min": 3623709
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.004427,
+        "median": 0.0032049999999999995,
+        "min": 0.0022329999999999997
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 23.508663,
+        "median": 16.4185235,
+        "min": 12.201072
+      },
+      "osaka_receiver_ms": {
+        "max": 8.519072,
+        "median": 5.718709,
+        "min": 4.802035
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 169.05859375,
+        "median": 166.587890625,
+        "min": 166.3046875
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 33.673332,
+        "median": 26.181578000000002,
+        "min": 17.000642
+      },
+      "osaka_sum_ms": {
+        "max": 15.366844,
+        "median": 9.591882,
+        "min": 8.82016
+      },
+      "payload_growth_bytes": {
+        "max": 29978,
+        "median": 28789.0,
+        "min": 26248
+      },
+      "receiver_switch_ratio": {
+        "max": 1.754433196873465,
+        "median": 1.2989189555980667,
+        "min": 1.1782168593066975
+      },
+      "total_default_fork_ratio": {
+        "max": 4.635293464064144,
+        "median": 1.2899646236775124,
+        "min": 0.8499524690951505
+      },
+      "total_serial_fork_ratio": {
+        "max": 2.9234617059100967,
+        "median": 1.1288104053938037,
+        "min": 0.7086422560156139
+      },
+      "total_switch_ratio": {
+        "max": 1.5855495745654518,
+        "median": 1.1438669617383734,
+        "min": 1.1023277728651317
+      }
+    },
+    "32/repeat": {
+      "ams_default_builder_cpu_ms": {
+        "max": 8.208558,
+        "median": 7.6917025,
+        "min": 7.61759
+      },
+      "ams_default_builder_ms": {
+        "max": 3.548674,
+        "median": 3.281882,
+        "min": 2.986203
+      },
+      "ams_default_builder_peak_mib": {
+        "max": 188.15625,
+        "median": 186.291015625,
+        "min": 184.89453125
+      },
+      "ams_default_execution_ms": {
+        "max": 4.228129000000001,
+        "median": 2.4483930000000003,
+        "min": 0.6920600000000012
+      },
+      "ams_default_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_default_postvalidation_ms": {
+        "max": 0.08812199999999996,
+        "median": 0.05295400000000002,
+        "min": 0.047492
+      },
+      "ams_default_receiver_cpu_ms": {
+        "max": 16.668019,
+        "median": 13.803742,
+        "min": 11.73812
+      },
+      "ams_default_receiver_ms": {
+        "max": 7.800036,
+        "median": 4.7962430000000005,
+        "min": 4.442313
+      },
+      "ams_default_receiver_peak_mib": {
+        "max": 191.66796875,
+        "median": 190.943359375,
+        "min": 189.453125
+      },
+      "ams_default_sum_cpu_ms": {
+        "max": 24.285609,
+        "median": 21.757005,
+        "min": 19.400133
+      },
+      "ams_default_sum_ms": {
+        "max": 11.28617,
+        "median": 8.118066500000001,
+        "min": 7.741749
+      },
+      "ams_serial_builder_cpu_ms": {
+        "max": 8.208558,
+        "median": 7.6917025,
+        "min": 7.61759
+      },
+      "ams_serial_builder_ms": {
+        "max": 3.548674,
+        "median": 3.281882,
+        "min": 2.986203
+      },
+      "ams_serial_builder_peak_mib": {
+        "max": 188.15625,
+        "median": 186.291015625,
+        "min": 184.89453125
+      },
+      "ams_serial_execution_ms": {
+        "max": 2.110496,
+        "median": 1.0818560000000002,
+        "min": 0.8331870000000009
+      },
+      "ams_serial_gas_used": {
+        "max": 8225280,
+        "median": 7099200.0,
+        "min": 5287680
+      },
+      "ams_serial_postvalidation_ms": {
+        "max": 0.149263,
+        "median": 0.057817500000000015,
+        "min": 0.04887300000000001
+      },
+      "ams_serial_receiver_cpu_ms": {
+        "max": 11.311911,
+        "median": 9.062184,
+        "min": 8.481523
+      },
+      "ams_serial_receiver_ms": {
+        "max": 4.611568,
+        "median": 3.0940855000000003,
+        "min": 2.817993
+      },
+      "ams_serial_receiver_peak_mib": {
+        "max": 181.80859375,
+        "median": 174.74609375,
+        "min": 173.6015625
+      },
+      "ams_serial_sum_cpu_ms": {
+        "max": 18.929501,
+        "median": 17.015447,
+        "min": 16.621258
+      },
+      "ams_serial_sum_ms": {
+        "max": 7.597771,
+        "median": 6.5334275,
+        "min": 5.819852
+      },
+      "bal_accounts": {
+        "max": 9,
+        "median": 9.0,
+        "min": 9
+      },
+      "bal_bytes": {
+        "max": 14968,
+        "median": 14373.5,
+        "min": 13103
+      },
+      "bal_storage_reads": {
+        "max": 117,
+        "median": 103.0,
+        "min": 93
+      },
+      "bal_storage_writesets": {
+        "max": 204,
+        "median": 192.5,
+        "min": 165
+      },
+      "builder_fork_ratio": {
+        "max": 1.291176730632298,
+        "median": 1.1973201775507127,
+        "min": 0.9419603422972298
+      },
+      "core_bal_bytes": {
+        "max": 14732,
+        "median": 14136.5,
+        "min": 12866
+      },
+      "core_canonical_ms": {
+        "max": 0.025909,
+        "median": 0.0127285,
+        "min": 0.011136
+      },
+      "core_cpu_ratio": {
+        "max": 1.3940648102074125,
+        "median": 1.2755753070138782,
+        "min": 1.1477743553284854
+      },
+      "core_execution_ratio": {
+        "max": 1.2543070008004433,
+        "median": 1.1063679255128926,
+        "min": 1.0247937594314702
+      },
+      "core_off_ms": {
+        "max": 0.602022,
+        "median": 0.5754825,
+        "min": 0.487411
+      },
+      "core_on_ms": {
+        "max": 0.819287,
+        "median": 0.7002889999999999,
+        "min": 0.674401
+      },
+      "core_rlp_hash_ms": {
+        "max": 0.150656,
+        "median": 0.0545825,
+        "min": 0.048553
+      },
+      "core_total_ratio": {
+        "max": 1.3948183370532483,
+        "median": 1.27513614351765,
+        "min": 1.1798545625308605
+      },
+      "osaka_builder_cpu_ms": {
+        "max": 7.54468,
+        "median": 7.1860925,
+        "min": 3.311161
+      },
+      "osaka_builder_ms": {
+        "max": 3.186821,
+        "median": 2.753108,
+        "min": 2.685994
+      },
+      "osaka_builder_peak_mib": {
+        "max": 170.30859375,
+        "median": 169.4375,
+        "min": 167.64453125
+      },
+      "osaka_execution_ms": {
+        "max": 1.513246999999999,
+        "median": 1.182645500000001,
+        "min": 0.7947500000000003
+      },
+      "osaka_gas_used": {
+        "max": 4079666,
+        "median": 3839607.5,
+        "min": 3623709
+      },
+      "osaka_postvalidation_ms": {
+        "max": 0.005518,
+        "median": 0.0032050000000000004,
+        "min": 0.002314
+      },
+      "osaka_receiver_cpu_ms": {
+        "max": 12.171002,
+        "median": 9.001393,
+        "min": 4.112615
+      },
+      "osaka_receiver_ms": {
+        "max": 3.863581,
+        "median": 3.1587395,
+        "min": 2.645395
+      },
+      "osaka_receiver_peak_mib": {
+        "max": 179.04296875,
+        "median": 173.306640625,
+        "min": 172.5625
+      },
+      "osaka_sum_cpu_ms": {
+        "max": 19.434561,
+        "median": 15.618672,
+        "min": 11.221241
+      },
+      "osaka_sum_ms": {
+        "max": 6.611984,
+        "median": 5.880643,
+        "min": 5.403941
+      },
+      "payload_growth_bytes": {
+        "max": 29978,
+        "median": 28789.0,
+        "min": 26248
+      },
+      "receiver_switch_ratio": {
+        "max": 2.476285233725325,
+        "median": 1.4986872834862623,
+        "min": 1.3836768751973298
+      },
+      "total_default_fork_ratio": {
+        "max": 2.0804977929838175,
+        "median": 1.3602275058147941,
+        "min": 1.171527685616058
+      },
+      "total_serial_fork_ratio": {
+        "max": 1.3459576915793265,
+        "median": 1.1178786762862787,
+        "min": 0.8806947556925425
+      },
+      "total_switch_ratio": {
+        "max": 1.7007417690220716,
+        "median": 1.2463767295720318,
+        "min": 1.2150461293397525
+      }
+    }
+  }
+}

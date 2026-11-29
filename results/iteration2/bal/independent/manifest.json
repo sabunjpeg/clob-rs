@@ -1,0 +1,97 @@
+{
+  "commit": "bbf0bf36bda31136ecdc148dd7cf7efcbe5767b8",
+  "source_status": "",
+  "binary_sha256": {
+    "compiled": "3aca451fae79860accf761baef3330fe86d9181f4cc4a7ecf44889f73893b2de",
+    "native": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+    "core": "1539bf4b5cbba44e6c62be0df0816c2fe8edf92c70da2291e5c7af07deb4e0e3",
+    "reth": "4e3aa95116f3556d6d714c5ec823ea4aa7ab7975b7d01451b6275c6808257a64"
+  },
+  "reth": [
+    "Reth Version: 2.11.0",
+    "Commit SHA: b9abbcc1b982755baa9021e6874e2e58936ca65f",
+    "Build Timestamp: 2026-11-11T10:12:46.628827662Z",
+    "Build Features: asm_keccak,jemalloc,keccak_cache_global,min_trace_logs,otlp,otlp_logs",
+    "Build Profile: maxperf"
+  ],
+  "evm2_commit": "66687c18b34d3bdbb899f5eb7605070615c03475",
+  "runtime_sha256": "542bce3d18e2cd3d38702c0b47bf9ac3c73af3716c0358e229ffa99e9b1a1945",
+  "order": 8862,
+  "matrix": [
+    [
+      41,
+      128
+    ],
+    [
+      47,
+      128
+    ],
+    [
+      53,
+      32
+    ],
+    [
+      41,
+      32
+    ],
+    [
+      59,
+      32
+    ],
+    [
+      43,
+      32
+    ],
+    [
+      43,
+      128
+    ],
+    [
+      61,
+      128
+    ],
+    [
+      59,
+      128
+    ],
+    [
+      61,
+      32
+    ],
+    [
+      47,
+      32
+    ],
+    [
+      53,
+      128
+    ]
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "command": [
+    "experiments/iteration2/bal/run.py",
+    "--reth",
+    "/tmp/clob-bal-bin/reth",
+    "--compiled",
+    "/workspace/clob-pevm-v2-abi/target/evm-tools/v2/compiled.json",
+    "--core",
+    "/tmp/dsr2-bal-build/release/examples/clob_bal",
+    "--native",
+    "/workspace/clob-scheduling/experiments/scheduling/target/release/clob-schedule",
+    "--order",
+    "8862",
+    "--out",
+    "/tmp/dsr2-bal-independent"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": "400000 100000",
+  "memory_limit": "17179869184",
+  "status": "complete"
+}
