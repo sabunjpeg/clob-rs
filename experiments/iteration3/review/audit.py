@@ -92,7 +92,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("panel",choices=["primary","repeat","holdout"])
     for a in ("raw","inputs","bls","out"):p.add_argument(a,type=Path)
+    p.add_argument("--witnesses",type=Path,help="fresh directory for all full signed replay records")
     args=p.parse_args()
+    if args.witnesses:args.witnesses.mkdir(parents=True,exist_ok=False)
     plan=json.loads((args.raw/"plan.json").read_bytes())
     expected={(s,b,d,m) for s in SEEDS for b,d in CASES for m in MODES}
     if args.panel=="holdout":expected={(827,b,d,m) for b,d in [(1024,0),(32,30)] for m in MODES}
@@ -117,6 +119,8 @@ def main():
             report.append(dict(key=case["key"],**partial(directory,args.inputs/case["input"],r,args.bls.resolve())))
             continue
         audited=offline.verify(directory,args.inputs/case["input"],args.bls.resolve())
+        if args.witnesses:
+            (args.witnesses/(case["key"]+".json")).write_text(json.dumps(audited,indent=2)+"\n")
         if (audited["confirmed_commands"]!=144*key[1] or 2*audited["confirmed_fills"]!=audited["confirmed_commands"]
                 or min(n["commit_height"] for n in audited["nodes"])<147):
             raise ValueError(("incomplete economic or signed coverage",key))
