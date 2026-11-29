@@ -26,3 +26,5 @@ for arm in B C; do
   python3 -B experiments/iteration3/comparison/archive.py "$SYNC/$arm" "$SUMMARY/$arm.tar.zst" > "$SUMMARY/$arm.archive.json"
 done
 ```
+
+For the collected B trial, the fixed offer ended after shutdown. The next C startup supplies an existing same-host clock anchor for B's offer endpoint. Collections with the later driver capture a third clock anchor after the fixed offer and the public archive pass. [Observed timing and exact clock reconstruction](../../../results/iteration4/sync/README.md)

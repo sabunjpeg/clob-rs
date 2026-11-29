@@ -99,6 +99,9 @@ def main():
                 worker_delay_us=0, rate=4.92, prelude=8, restart=False, outage=1, timeout=60)
             common.run(args_run, root, out, facts, node_factory=Traced,
                        archive=common.archive_certificates if arm=="B" else archive_public)
+            # A fast drain can stop all actors before the last scheduled interval expires.
+            time.sleep(max(0, facts["horizon_ns"]-time.monotonic_ns())/1e9)
+            facts["clock_anchors"].append(anchor("after_archive_and_offer_horizon"))
             processes = facts["validator_processes"]
             if sorted(v["node"] for v in processes)!=[0,1,2,3] or any(
                 v["exe"] != str(binary) or v["tracer_pid"] <= 0

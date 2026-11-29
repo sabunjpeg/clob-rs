@@ -1,0 +1,377 @@
+{
+  "traced": {
+    "cadence_summary": {
+      "trial": "C",
+      "arm": "C",
+      "seed": 911,
+      "data_heights": 60,
+      "mean_offer_interval_ms": 203.25203252542374,
+      "admission_spacing_ms": 280.904508,
+      "skipped_certified_rounds": 0,
+      "p95_height": 64,
+      "verified_p95_ms": 4429.47753,
+      "at_p95_scheduled_to_admitted_ms": 3209.381364,
+      "at_p95_admitted_to_executed_ms": 2.961497,
+      "at_p95_executed_to_ordered_ms": 365.564326,
+      "at_p95_ordered_to_verified_ms": 851.570343,
+      "median_proposal_spacing_ms": 279.670489,
+      "proposal_to_third_vote_ms": 268.0398785,
+      "third_vote_to_qc_egress_ms": 10.254237,
+      "qc_egress_to_next_proposal_ms": 3.540868,
+      "proposal_build_ms": 5.521758,
+      "pooled_proposal_to_vote_fraction": 0.9407211348250237,
+      "unique_votes": 198,
+      "vote_timer_triggers": 157,
+      "timeout_senders_rounds": 0
+    },
+    "groups": [
+      {
+        "first": 9,
+        "last": 68,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 198,
+        "same_round_vote_timer_triggers": 157,
+        "proposal_spacing_ms": {
+          "mean": 255.56648993333334,
+          "median": 279.670489,
+          "min": 74.0195,
+          "max": 319.552434,
+          "below_200ms": 10
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 240.41679843333333,
+          "median": 268.0398785
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 59,
+          "mean": 254.7436432542373,
+          "median": 278.638687
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 6,
+          "median": 13.5,
+          "last": 19
+        }
+      },
+      {
+        "first": 9,
+        "last": 23,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 53,
+        "same_round_vote_timer_triggers": 47,
+        "proposal_spacing_ms": {
+          "mean": 284.51567926666667,
+          "median": 301.414509,
+          "min": 74.0195,
+          "max": 313.805867,
+          "below_200ms": 1
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 271.1102889333333,
+          "median": 288.295295
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 282.80448185714283,
+          "median": 301.5190905
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 6,
+          "median": 9,
+          "last": 10
+        }
+      },
+      {
+        "first": 24,
+        "last": 38,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 48,
+        "same_round_vote_timer_triggers": 36,
+        "proposal_spacing_ms": {
+          "mean": 244.7907684,
+          "median": 276.377799,
+          "min": 80.533066,
+          "max": 305.589099,
+          "below_200ms": 3
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 229.0436936,
+          "median": 260.379957
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 255.99056292857142,
+          "median": 273.5345865
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 11,
+          "median": 12,
+          "last": 13
+        }
+      },
+      {
+        "first": 39,
+        "last": 53,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 49,
+        "same_round_vote_timer_triggers": 38,
+        "proposal_spacing_ms": {
+          "mean": 247.84977046666668,
+          "median": 278.396605,
+          "min": 90.86932,
+          "max": 319.552434,
+          "below_200ms": 3
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 232.676314,
+          "median": 264.172183
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 258.59124407142855,
+          "median": 277.1735715
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 14,
+          "median": 15,
+          "last": 16
+        }
+      },
+      {
+        "first": 54,
+        "last": 68,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 48,
+        "same_round_vote_timer_triggers": 36,
+        "proposal_spacing_ms": {
+          "mean": 245.1097416,
+          "median": 268.339276,
+          "min": 111.790746,
+          "max": 308.542064,
+          "below_200ms": 3
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 228.8368972,
+          "median": 253.063387
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 245.342034,
+          "median": 274.2859285
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 16,
+          "median": 18,
+          "last": 19
+        }
+      }
+    ],
+    "voters": {
+      "first_vote_wal_inputs": {
+        "vote_round_minus_timer_round_0": 157,
+        "vote_round_minus_timer_round_1": 41
+      },
+      "consecutive_local_vote_intervals": 194,
+      "same_voter_elapsed_ms": {
+        "min": 302.176369,
+        "median": 306.3362865,
+        "max": 328.610361
+      },
+      "first_three_voter_set_changes": 41,
+      "certified_heights_with_three_observed_voters": 42
+    }
+  },
+  "untraced": {
+    "cadence_summary": {
+      "trial": "911-C-stock",
+      "arm": "C",
+      "seed": 911,
+      "data_heights": 60,
+      "mean_offer_interval_ms": 203.25203252542374,
+      "admission_spacing_ms": 302.5942275,
+      "skipped_certified_rounds": 0,
+      "p95_height": 65,
+      "verified_p95_ms": 7368.823303,
+      "at_p95_scheduled_to_admitted_ms": 5861.062137,
+      "at_p95_admitted_to_executed_ms": 0.611883,
+      "at_p95_executed_to_ordered_ms": 597.625588,
+      "at_p95_ordered_to_verified_ms": 909.523695,
+      "median_proposal_spacing_ms": 302.381203,
+      "proposal_to_third_vote_ms": 295.176742,
+      "third_vote_to_qc_egress_ms": 4.5158835,
+      "qc_egress_to_next_proposal_ms": 2.705865,
+      "proposal_build_ms": 3.104405,
+      "pooled_proposal_to_vote_fraction": 0.9732695450928239,
+      "unique_votes": 238,
+      "vote_timer_triggers": 235,
+      "timeout_senders_rounds": 0
+    },
+    "groups": [
+      {
+        "first": 9,
+        "last": 68,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 238,
+        "same_round_vote_timer_triggers": 235,
+        "proposal_spacing_ms": {
+          "mean": 302.75408935,
+          "median": 302.381203,
+          "min": 295.736549,
+          "max": 322.850339,
+          "below_200ms": 0
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 294.6613348166667,
+          "median": 295.176742
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 59,
+          "mean": 302.76660144067796,
+          "median": 302.32424
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 6,
+          "median": 16.0,
+          "last": 26
+        }
+      },
+      {
+        "first": 9,
+        "last": 23,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 60,
+        "same_round_vote_timer_triggers": 60,
+        "proposal_spacing_ms": {
+          "mean": 302.5398136,
+          "median": 302.274881,
+          "min": 297.702099,
+          "max": 310.725778,
+          "below_200ms": 0
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 294.491774,
+          "median": 294.831726
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 302.32005207142856,
+          "median": 301.76946
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 6,
+          "median": 9,
+          "last": 11
+        }
+      },
+      {
+        "first": 24,
+        "last": 38,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 60,
+        "same_round_vote_timer_triggers": 60,
+        "proposal_spacing_ms": {
+          "mean": 302.34775486666666,
+          "median": 302.300405,
+          "min": 298.265597,
+          "max": 305.22654,
+          "below_200ms": 0
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 295.03891933333335,
+          "median": 295.248575
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 302.1679766428571,
+          "median": 302.0899815
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 11,
+          "median": 14,
+          "last": 16
+        }
+      },
+      {
+        "first": 39,
+        "last": 53,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 59,
+        "same_round_vote_timer_triggers": 57,
+        "proposal_spacing_ms": {
+          "mean": 303.82154226666665,
+          "median": 302.303294,
+          "min": 297.700559,
+          "max": 322.850339,
+          "below_200ms": 0
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 294.2690588666667,
+          "median": 294.905992
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 303.7911572857143,
+          "median": 302.606047
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 16,
+          "median": 19,
+          "last": 21
+        }
+      },
+      {
+        "first": 54,
+        "last": 68,
+        "skipped_rounds": 0,
+        "timeout_node_rounds": 0,
+        "observed_direct_voters": 59,
+        "same_round_vote_timer_triggers": 58,
+        "proposal_spacing_ms": {
+          "mean": 302.3072466666667,
+          "median": 302.579532,
+          "min": 295.736549,
+          "max": 306.371081,
+          "below_200ms": 0
+        },
+        "proposal_to_third_direct_vote_ms": {
+          "mean": 294.84558706666667,
+          "median": 295.351688
+        },
+        "successive_outbound_qc_ms": {
+          "samples": 14,
+          "mean": 302.77873921428574,
+          "median": 302.75781500000005
+        },
+        "scheduled_minus_third_verified_at_release": {
+          "first": 21,
+          "median": 23,
+          "last": 26
+        }
+      }
+    ],
+    "voters": {
+      "first_vote_wal_inputs": {
+        "vote_round_minus_timer_round_0": 235,
+        "vote_round_minus_timer_round_1": 2,
+        "non_timer_event_1_1": 1
+      },
+      "consecutive_local_vote_intervals": 234,
+      "same_voter_elapsed_ms": {
+        "min": 301.414766,
+        "median": 302.35864649999996,
+        "max": 329.176355
+      },
+      "first_three_voter_set_changes": 30,
+      "certified_heights_with_three_observed_voters": 2
+    }
+  }
+}

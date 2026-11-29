@@ -6,7 +6,6 @@ import json
 import math
 from pathlib import Path
 import re
-from statistics import mean
 
 CALL = re.compile(r"(\d+\.\d{6}) (fsync|fdatasync)\((\d+)\)\s+= (.+?)\s+<(\d+\.\d{6})>")
 SIGNAL = re.compile(r"\d+\.\d{6} (?:--- SIG.* ---|\+\+\+ .* \+\+\+)")
@@ -80,16 +79,23 @@ def elapsed(d):
                 complete_at_horizon=sum(stamp<=run["horizon_ns"] for stamp in done.values()))
 
 
-def reduce(directory):
+def reduce(directory, following=None):
     run = json.loads((directory/"run.json").read_bytes())
-    left, right = run["clock_anchors"]
+    primary = run["clock_anchors"]
+    left, right = primary[:2]
+    samples = list(primary)
+    if following is not None and run["horizon_ns"] > primary[-1]["mono_after_ns"]:
+        # A fully drained B process can terminate before its final reserved offer interval ends.
+        samples.extend(json.loads((following/"run.json").read_bytes())["clock_anchors"])
     def midpoint(v):
         return (v["mono_before_ns"]+v["mono_after_ns"])//2
     a, b = midpoint(left), midpoint(right)
     def wall(m):
-        if not a<=m<=b:
-            raise ValueError("clock boundary outside sampled anchors")
-        return left["unix_ns"] + (m-a)*(right["unix_ns"]-left["unix_ns"])//(b-a)
+        for lo, hi in zip(samples, samples[1:]):
+            beg, end = midpoint(lo), midpoint(hi)
+            if beg<=m<=end:
+                return lo["unix_ns"] + (m-beg)*(hi["unix_ns"]-lo["unix_ns"])//(end-beg)
+        raise ValueError("clock boundary outside sampled anchors")
     start, horizon = wall(run["start_ns"]), wall(run["horizon_ns"])
     stop = wall(verified(directory)[68])
     calls, threads = trace(directory)
@@ -117,7 +123,10 @@ def reduce(directory):
     return rows, dict(threads=threads,all_successful_calls=sum(c[5]=="0" for c in calls),
                       all_failed_calls=sum(c[5]!="0" for c in calls),
                       realtime_offset_change_ns=(right["unix_ns"]-b)-(left["unix_ns"]-a),
-                      max_anchor_bracket_ns=max(x["mono_after_ns"]-x["mono_before_ns"] for x in (left,right)))
+                      max_anchor_bracket_ns=max(x["mono_after_ns"]-x["mono_before_ns"] for x in samples),
+                      horizon_after_shutdown_signal_ms=max(0,run["horizon_ns"]-b)/1e6,
+                      horizon_after_process_exit_ms=max(0,run["horizon_ns"]-run["end_ns"])/1e6,
+                      shared_next_trial_clock_anchor=len(samples)>len(primary))
 
 
 def main():
@@ -130,7 +139,7 @@ def main():
     table, meta = [], {}
     for arm in ("B","C"):
         d, control = args.traced/arm, args.controls/f"911-{arm}-stock"
-        rows, info = reduce(d)
+        rows, info = reduce(d, args.traced/"C" if arm=="B" else None)
         table.extend(rows)
         trial = json.loads((d/"run.json").read_bytes())
         base = json.loads((control/"run.json").read_bytes())
