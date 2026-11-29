@@ -1,0 +1,86 @@
+{
+  "original_status": "failed",
+  "error": "TimeoutError('Prelude did not reach its quorum-verified readiness height')",
+  "mode": "overlap",
+  "measured_window_started": false,
+  "released_nonempty": 16,
+  "input_sha256": "c8f71adfc5162c69d02a6decaa2f594608cffcfedebe32a3959a80a2627d5875",
+  "public_roster_sha256": "58f4dc3eae71a527552b11a931077a2be4f3622019da0f88754e1c59f37d1bb7",
+  "observed_verified_tip_by_node": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "nodes": [
+    {
+      "commit_height": 3,
+      "qc_tip": 4,
+      "direct_commit_witnesses": 2,
+      "non_genesis_history_qcs": 4,
+      "application_events": {
+        "ordered": 3,
+        "executed": 5,
+        "verified": 0
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 6,
+        "before_current_execution": 5,
+        "max_outstanding": 2,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 2,
+      "qc_tip": 3,
+      "direct_commit_witnesses": 1,
+      "non_genesis_history_qcs": 3,
+      "application_events": {
+        "ordered": 2,
+        "executed": 4,
+        "verified": 0
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 5,
+        "before_current_execution": 4,
+        "max_outstanding": 2,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 2,
+      "qc_tip": 3,
+      "direct_commit_witnesses": 1,
+      "non_genesis_history_qcs": 3,
+      "application_events": {
+        "ordered": 2,
+        "executed": 4,
+        "verified": 0
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 5,
+        "before_current_execution": 4,
+        "max_outstanding": 2,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 3,
+      "qc_tip": 4,
+      "direct_commit_witnesses": 3,
+      "non_genesis_history_qcs": 4,
+      "application_events": {
+        "ordered": 3,
+        "executed": 5,
+        "verified": 0
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 7,
+        "before_current_execution": 5,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    }
+  ],
+  "distinct_aggregate_signatures_verified": 5
+}

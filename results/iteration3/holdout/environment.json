@@ -1,0 +1,14 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "kernel": "6.18.57",
+  "python": "3.12.14"
+}
