@@ -15,7 +15,7 @@ pub fn decode<T:Decodable>(bytes:&[u8])->Result<T>{
     Ok(result)
 }
 
-fn store(dir:&Path,name:&str,data:&[u8])->Result<()>{
+pub(crate) fn store(dir:&Path,name:&str,data:&[u8])->Result<()>{
     let target=dir.join(name);
     if target.exists(){
         ensure!(fs::read(target)?==data,"durable content mismatch at {name}");

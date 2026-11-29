@@ -43,11 +43,11 @@ pub fn mono_ns()->u64{
 struct Host{
     app:App, wal:wal::Wal, ledger:ledger::Ledger, network:network::Network, peers:Vec<NodeId<PubKey>>,
     local:VecDeque<Event>, timers:HashMap<TimeoutVariant,(Instant,Event)>, pending:Option<Tx>,
-    round:u64, trace:File, tick:Instant,
+    round:u64, trace:File, wire_dir:std::path::PathBuf, tick:Instant,
 }
 impl Host{
-    fn trace(&mut self,kind:&str,index:u64,round:u64)->Result<()>{
-        serde_json::to_writer(&mut self.trace,&serde_json::json!({"kind":kind,"wal_event":index,"round":round,"mono_ns":mono_ns()}))?;
+    fn trace(&mut self,kind:&str,index:u64,round:u64, wire:Option<(&str,usize)>)->Result<()>{
+        serde_json::to_writer(&mut self.trace,&serde_json::json!({"kind":kind,"wal_event":index,"round":round,"mono_ns":mono_ns(),"wire_sha256":wire.map(|p|p.0),"wire_len":wire.map(|p|p.1)}))?;
         self.trace.write_all(b"\n")?;
         Ok(())
     }
@@ -64,9 +64,11 @@ impl Host{
                 ProtocolMessage::RoundRecovery(_)=>("RoundRecovery",false),
                 ProtocolMessage::AdvanceRound(_)=>("AdvanceRound",false),
             };
+            let digest=hex::encode(Sha256::digest(&bytes));
+            ledger::store(&self.wire_dir,&digest,&bytes)?;
             if fence{ self.wal.fence(kind,round,&bytes)?; }
             if let ProtocolMessage::Vote(v)=protocol{ self.app.vote_dispatch(v.vote.id.0.0)?; }
-            self.trace(kind,index,round)?;
+            self.trace(kind,index,round,Some((&digest,bytes.len())))?;
         }
         match target{
             RouterTarget::Broadcast(_)|RouterTarget::Raptorcast{..}=>{
@@ -188,9 +190,11 @@ fn run(root:&Path,index:usize)->Result<()>{
     };
     let (mut state,initial)=builder.build();
     let peers=roster.iter().map(|(key,_,_)|NodeId::new(*key)).collect();
+    let wire_dir=node.join("wire");
+    fs::create_dir_all(&wire_dir)?;
     let mut host=Host{app,wal,ledger:ledger::Ledger::open(&node.join("ledger"))?,
         network:network::Network::open(root,index)?,peers,local:VecDeque::new(),timers:HashMap::new(),
-        pending:None,round:0,trace:OpenOptions::new().create(true).append(true).open(node.join("protocol.jsonl"))?,tick:Instant::now()};
+        pending:None,round:0,wire_dir,trace:OpenOptions::new().create(true).append(true).open(node.join("protocol.jsonl"))?,tick:Instant::now()};
     host.commands(initial,!events.is_empty(),0)?;
     for (i,bytes) in events.iter().enumerate(){
         let event=ledger::decode(bytes)?;
@@ -198,7 +202,7 @@ fn run(root:&Path,index:usize)->Result<()>{
         host.commands(state.update(event),true,i as u64+1)?;
     }
     host.ledger.finish_replay()?;
-    host.trace("ConsensusReady",events.len() as u64,host.round)?;
+    host.trace("ConsensusReady",events.len() as u64,host.round,None)?;
     loop{
         if let Some(event)=host.next()?{
             let i=host.wal.append_event(&alloy_rlp::encode(&event))?;
