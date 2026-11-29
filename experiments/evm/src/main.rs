@@ -223,6 +223,9 @@ fn run() -> Result<Value> {
             let code = creation_code(&compiled)?;
             let bytes = fs::read(file).map_err(|e| e.to_string())?;
             let trace: Trace = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+            if canonical_bytes(&trace) != bytes {
+                return Err("input differs from v1 canonical trace bytes".into());
+            }
             let mut value = match op.as_str() {
                 "verify" => verify(&trace, &code, trace.commands().count() <= 200)?,
                 "native" | "evm" => timed(&trace, &code, op)?,

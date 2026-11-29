@@ -68,7 +68,12 @@ def main():
 
     save()
     try:
-        observe(EDGE, EDGE)
+        # Hand-calculated v1 expectations in clob-rs-workload/tests/traces.rs.
+        observe(EDGE, EDGE, {
+            "trace_sha256": "d7f73df56edf51fa41e79fd1a716198fd4ddf4958d6d4e61535c4e8564597180",
+            "final_state_sha256": "8d502c9ebd387b4d0ba1d243ab100666055f67534021581ef73e4eaab6fa8cda",
+            "receipts_sha256": "7bd8048ce10076267f3ba39400a57f92cfd51f8ea5dd36ee9fd0f0a7bcdeebf1",
+        })
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "trace.json"
             for profile in ["native-smoke", "cancel-heavy"]:
