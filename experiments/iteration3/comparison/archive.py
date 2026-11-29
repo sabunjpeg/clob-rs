@@ -13,7 +13,7 @@ import tempfile
 
 PUBLIC = re.compile(
     r"(?:run\.json|arrivals\.json|quorum\.json|events\.jsonl\.gz|diagnostic\.json|udp\.json|node[0-3](?:-tail)?\.log"
-    r"|trace/udp\.[0-3]\.\d+|certificates/(?:public_keys|roster\.json|peers\.json|node[0-3]\.sqlite\.gz"
+    r"|trace/(?:udp|sync)\.[0-3]\.\d+|certificates/(?:public_keys|roster\.json|peers\.json|node[0-3]\.sqlite\.gz"
     r"|node[0-3]/(?:wal\.bin|app/(?:native\.wal|events\.jsonl)|network\.bin|protocol\.jsonl"
     r"|wire/[0-9a-f]{64}|ledger/(?:headers|bodies)/[0-9a-f]{64}|ledger/finalized/\d+\.json)))"
 )

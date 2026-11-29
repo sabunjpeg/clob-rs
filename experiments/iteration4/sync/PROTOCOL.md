@@ -16,3 +16,13 @@ taskset -c 0-3 python3 -B "$d/collect.py" B "$HOTSTUFF" "$LIBRARY" "$INPUTS/911-
 taskset -c 0-3 python3 -B "$d/collect.py" C "$MONAD" "$LIBRARY" "$INPUTS/911-68-32" "$SYNC/C"
 python3 -B "$d/reduce.py" "$SYNC" "$UNTRACED/primary" "$SUMMARY"
 ```
+
+After completion, check the B public certificates with the locked vote checker and check the C public archive with the locked Monad verifier, using the [independent decoder environment](../../../docs/iteration3-c-design-review.md). The public packer validates relative paths, including numeric syscall trace suffixes. A bundle contains the native event stream, consensus evidence and exact `strace` files for one arm. Generate one inventory row per output and verify its SHA-256 before extraction.
+
+```sh
+python3 -B experiments/consensus/verify_trial.py "$SYNC/B" "$INPUTS/911-68-32" "$B_CHECK" > "$SUMMARY/B-proof.json"
+python -B experiments/iteration3/c-audit/audit.py "$SYNC/C/certificates" "$INPUTS/911-68-32" "$C_CHECK" > "$SUMMARY/C-proof.json"
+for arm in B C; do
+  python3 -B experiments/iteration3/comparison/archive.py "$SYNC/$arm" "$SUMMARY/$arm.tar.zst" > "$SUMMARY/$arm.archive.json"
+done
+```
