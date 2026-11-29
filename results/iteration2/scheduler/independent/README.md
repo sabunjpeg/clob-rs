@@ -34,7 +34,7 @@ python3 -B experiments/scheduling/review/verify_optimized.py /tmp/dsr2-ablation 
 
 ## Timing and allocator replication
 
-The independent build measured all 1,680 uninstrumented randomized cells and 90 allocation diagnostics in two consecutive exclusive runs. Both matrices have complete semantic agreement with their primary run. All 12 deterministic execution counters in each uninstrumented row matched across runs. The observations are closed-loop component timings on the recorded host. The allocation diagnostic measures cumulative requested bytes over replay.
+The independent build measured all 1,680 uninstrumented randomized cells and 90 allocation diagnostics in two consecutive exclusive runs. Both matrices have complete semantic agreement with their primary run. All 11 deterministic execution counters in each uninstrumented row matched across runs. The observations are closed-loop component timings on the recorded host. The allocation diagnostic measures cumulative requested bytes over replay.
 
 | Four-worker paired effect | Primary | Independent |
 | --- | ---: | ---: |
@@ -52,8 +52,8 @@ The complete paired effects include every seed ratio and percentile intervals. T
 # With the two release binaries built as above, reserve the host for each run.
 (cd /tmp/dsr2-ablation && python3 -B experiments/scheduling/iteration2/ablate.py measure /tmp/dsr2-ablation-repeat)
 python3 -B experiments/scheduling/iteration2/postalloc.py run /tmp/dsr2-ablation /tmp/dsr2-postalloc-repeat
-python3 -B experiments/scheduling/review/ablation_comparison.py PRIMARY_TIMING /tmp/dsr2-ablation-repeat /tmp/dsr2-effects.json
-python3 -B experiments/scheduling/review/alloc_comparison.py PRIMARY_ALLOCATION /tmp/dsr2-postalloc-repeat /tmp/dsr2-allocations.json
+python3 -B experiments/scheduling/review/ablation_comparison.py results/iteration2/scheduler/primary/ablation /tmp/dsr2-ablation-repeat /tmp/dsr2-effects.json
+python3 -B experiments/scheduling/review/alloc_comparison.py results/iteration2/scheduler/primary/postalloc /tmp/dsr2-postalloc-repeat /tmp/dsr2-allocations.json
 ```
 
 [Raw ablation rows](ablation/observations.jsonl.gz) · [Timing manifest](ablation/manifest.json) · [Paired effects](ablation/comparison.json) · [Raw allocation rows](postalloc/observations.jsonl.gz) · [Allocation manifest](postalloc/manifest.json) · [Allocation estimates](postalloc/comparison.json)
