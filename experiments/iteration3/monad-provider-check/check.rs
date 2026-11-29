@@ -174,6 +174,19 @@ fn main() -> Result<()> {
             .success(),
         "restart failed"
     );
+    let control = dir.join("corrupt-check");
+    fs::create_dir(&control)?;
+    fs::copy(dir.join("manifest.json"), control.join("manifest.json"))?;
+    let mut damaged = fs::read(dir.join("native.wal"))?;
+    *damaged.last_mut().context("empty journal")? ^= 1;
+    fs::write(control.join("native.wal"), damaged)?;
+    let error = Provider::open(&control, key(0))
+        .err()
+        .context("corrupt complete journal admitted")?;
+    ensure!(
+        error.to_string().contains("checksum mismatch"),
+        "unexpected corruption error: {error}"
+    );
     let lines = fs::read_to_string(dir.join("events.jsonl"))?;
     let events = lines
         .lines()
@@ -193,7 +206,7 @@ fn main() -> Result<()> {
         "event checks"
     );
     let summary = json!({"fixture":fixture,"bounded_outstanding":3,"verified_heights":verified,
-    "oracle_prefixes":6,"independent_process_restart":true,"torn_tail_truncated":true,
+    "oracle_prefixes":6,"independent_process_restart":true,"torn_tail_truncated":true,"complete_frame_corruption_rejected":true,
     "branch_finality_gate":true,"bad_anchor_rejected":true,"wrong_signed_body_rejected":true,
     "concurrent_open_rejected":true,"pending_replay":true,"genesis_manifest_sha256":hex::encode({
         use sha2::{Sha256,Digest}; Sha256::digest(fs::read(dir.join("manifest.json"))?)
