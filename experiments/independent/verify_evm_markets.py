@@ -69,12 +69,19 @@ def main():
     sol=evm/"target/evm-tools/v2/ExchangeV2.sol"
     sys.path.insert(0,str(evm/"experiments/evm/markets"))
     import adapter
-    contract=next(v for name,v in json.loads(compiled.read_text())["contracts"].items() if name.endswith(":ExchangeV2"))
+    compiled_json=json.loads(compiled.read_text())
+    compiler=evm/"target/evm-tools/solar-x86_64-unknown-linux-gnu/solar"
+    regenerated=json.loads(subprocess.check_output([compiler,"-j","1","--evm-version","cancun","-O","gas",
+            "--emit","abi,bin,bin-runtime,hashes","target/evm-tools/v2/ExchangeV2.sol"],cwd=evm))
+    if regenerated != compiled_json:
+        raise ValueError("recompiled ABI, bytecode or selectors differ")
+    contract=next(v for name,v in compiled_json["contracts"].items() if name.endswith(":ExchangeV2"))
     report={"status":"running","cases":[],"evm_revision":subprocess.check_output(["git","-C",evm,"rev-parse","HEAD"],text=True).strip(),
             "native_revision":subprocess.check_output(["git","-C",nroot,"rev-parse","HEAD"],text=True).strip(),
             "vm_binary_sha256":sha_file(vm),"native_binary_sha256":sha_file(native),"solidity_sha256":sha_file(sol),
             "runtime_sha256":hashlib.sha256(bytes.fromhex(contract["bin-runtime"])).hexdigest(),
-            "model_sha256":sha_file(Path(__file__).with_name("oracle.py"))}
+            "model_sha256":sha_file(Path(__file__).with_name("oracle.py")),
+            "solar_binary_sha256":sha_file(compiler),"recompiled_artifact_matches":True}
     with args.result.open("x") as out, tempfile.TemporaryDirectory() as tmp:
         try:
             for seed in (241,9907,95811):
