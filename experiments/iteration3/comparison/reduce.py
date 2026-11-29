@@ -34,17 +34,60 @@ def write_csv(path, rows):
 
 def stage_events(path):
     events = defaultdict(dict)
+    votes = defaultdict(list)
+    verified_ids = defaultdict(dict)
     with gzip.open(path / "events.jsonl.gz", "rt") as stream:
         for line in stream:
             item = json.loads(line)
             node, event = item["node"], item["event"]
+            if event["kind"] == "vote_dispatch":
+                votes[event["height"]].append((event["mono_ns"], node, event["block_id"], event.get("upstream_id")))
+            if event["kind"] == "verified":
+                verified_ids[event["height"]][node] = (event["block_id"], event.get("upstream_id"))
             if event["kind"] in STAGES:
                 key = (event["kind"], event["height"])
                 events[key].setdefault(node, event["mono_ns"])
-    return events
+    return events, votes, verified_ids
 
 
-def summarize_trial(root, panel, plan):
+def provisional_dispatch(path, row, votes, verified_ids, output):
+    arrivals = {r['height']:r['scheduled_ns'] for r in read(path/'arrivals.json')}
+    delays = []
+    for h in range(row['prelude'] + 1, row['planned_heights'] + 1):
+        ids = verified_ids[h]
+        if len(set(ids.values())) > 1:
+            raise ValueError(f'Disagreeing canonical execution IDs at {path}, height {h}')
+        app_id = upstream = None
+        if len(ids) >= 3:
+            app_id, upstream = next(iter(ids.values()))
+            if row['arm'] == 'C':
+                marker = path/'certificates/node0/ledger/finalized'/f'{h}.json'
+                if marker.exists():
+                    final = read(marker)
+                    if final['height'] != h or final['block_id'] != upstream:
+                        raise ValueError(f'Durable marker disagrees with verified upstream ID at {path}, height {h}')
+                elif row['status'] == 'complete':
+                    raise ValueError(f'Missing durable canonical marker at {path}, height {h}')
+                else:
+                    app_id = upstream = None
+        candidates = [v for v in votes[h] if app_id is not None and (v[2],v[3]) == (app_id,upstream)]
+        record = dict(panel=row['panel'], trial=row['trial'], seed=row['seed'], rate=row['rate'], arm=row['arm'],
+                      height=h, app_id=app_id, upstream_id=upstream, confirmed_nodes=len(ids),
+                      scheduled_ns=arrivals.get(h), matching_dispatches=len(candidates))
+        if candidates and h in arrivals:
+            time, node, _, _ = min(candidates)
+            latency = (time - arrivals[h]) / 1e6
+            if latency < 0:
+                raise ValueError(f'Canonical vote preceded scheduled request at {path}, height {h}')
+            record.update(first_node=node,first_vote_ns=time,latency_ms=latency)
+            delays.append(latency)
+        output.append(record)
+    row['first_vote_covered_heights'] = len(delays)
+    if delays:
+        row.update({f'first_vote_{q}_ms': v for q,v in distribution(delays).items()})
+
+
+def summarize_trial(root, panel, plan, dispatches):
     path = root / plan["key"]
     row = dict(panel=panel, case="node3_outage" if plan["restart"] else panel if panel == "calibration" else "intact",
                seed=plan["seed"], arm=plan["arm"], rate=plan["rate"], trial=plan["key"], planned_heights=plan["heights"])
@@ -66,7 +109,9 @@ def summarize_trial(root, panel, plan):
         if run["status"] == "complete":
             raise ValueError(f"Missing events in complete trial {path}")
         return row
-    events = stage_events(path)
+    events, votes, verified_ids = stage_events(path)
+    if (path/'arrivals.json').exists():
+        provisional_dispatch(path, row, votes, verified_ids, dispatches)
     thirds = {key: sorted(nodes.values())[2] for key, nodes in events.items() if len(nodes) >= 3}
     warm, n = row["prelude"], plan["heights"]
     row["offered_blocks"] = n - warm
@@ -235,6 +280,11 @@ def report(trials, pairs, diags):
         return ' / '.join(fmt(index[p['panel'], p['seed'], p['rate'], arm].get('finite_window_pass')) for arm in ARMS)
     text += table(['Panel', 'Seed', 'Blocks/s', 'B fills/s', 'C fills/s', 'C/B fills/s', 'C/B verified p95', 'B / C finite test', 'B / C status'],
                   ([p['panel'], p['seed'], p['rate'], *(p[k] for k in ('B_tail_verified_fills_s','C_tail_verified_fills_s','C_over_B_tail_verified_fills_s','C_over_B_verified_p95_ms')), pass_pair(p), f"{p['B_status']} / {p['C_status']}"] for p in pairs if p['case'] == 'intact'))
+    text += ['', '## Descriptive pre-finality signal', '',
+             'For each measured height we took the first local vote dispatch for the eventual canonical block across the four nodes. B uses the finalized application ID. C also requires the upstream block ID in the durable height marker. A single local dispatch provides an early timing signal. Quorum ordering and verified fills are measured separately. This post hoc measure conditions on the branch that eventually finalized.', '']
+    text += table(['Panel','Offered blocks/s','Arm','Covered / offered heights','First vote p50 (ms)','First vote p95 (ms)','Third ordered p95 (ms)','Third verified p95 (ms)'],
+                  ([panel, rate, arm, f"{sum(r.get('first_vote_covered_heights',0) for r in rows)}/{sum(r.get('offered_blocks',0) for r in rows)}",
+                    *(mid(rows, k) for k in ('first_vote_p50_ms','first_vote_p95_ms','ordered_p95_ms','verified_p95_ms'))] for (panel, rate, arm), rows in sorted(cells.items())))
     text += ['', '## Replication by offered load', '',
              'Each primary value is the median of the three within-seed C/B ratios with their full range. The independent ratio uses a fresh fourth seed. Undefined ratios retain the reason in the seed table.', '']
     def ratio_range(group, metric):
@@ -410,17 +460,18 @@ def main():
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--no-figure', action='store_true')
     a = ap.parse_args()
-    trials = []
+    trials, dispatches = [], []
     for panel in ('calibration','primary','repeat'):
         root = getattr(a,panel)
         plan = read(root/'plan.json')
         if plan['panel'] != panel:
             raise ValueError(f'Wrong plan in {root}')
-        trials.extend(summarize_trial(root,panel,t) for t in plan['trials'])
+        trials.extend(summarize_trial(root,panel,t,dispatches) for t in plan['trials'])
     pairs = compare(trials)
     diags = [diagnostic(path) for path in a.diagnostic]
     a.output.mkdir(parents=True,exist_ok=True)
     write_csv(a.output/'trials.csv', trials)
+    write_csv(a.output/'first-dispatch.csv',dispatches)
     write_csv(a.output/'pairs.csv', pairs)
     if diags:
         write_csv(a.output/'diagnostics.csv', diags)
