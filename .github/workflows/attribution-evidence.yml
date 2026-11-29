@@ -78,3 +78,25 @@ jobs:
           published = Path("results/iteration4/attribution/independent/metrics.json")
           assert json.loads((independent/"metrics.json").read_bytes()) == json.loads(published.read_bytes())
           PY
+      - name: Verify direct storage diagnostics and their signed timing controls
+        run: |
+          source "$RUNNER_TEMP/attribution-decoder/bin/activate"
+          b=experiments/consensus/vote-check/target/release/clob-vote-check
+          c=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+          scratch="$RUNNER_TEMP/sync"
+          data="$RUNNER_TEMP/attribution"
+          pub=results/iteration4/sync
+          mkdir "$scratch"
+          for arm in B C; do
+            expected=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha256"])' "$pub/$arm.archive.json")
+            echo "$expected  $pub/$arm.tar.zst" | sha256sum -c -
+            tar --zstd -xf "$pub/$arm.tar.zst" -C "$scratch"
+          done
+          python -B experiments/iteration4/sync/reduce.py "$scratch" "$data/primary" "$scratch/summary"
+          cmp "$pub/syscalls.csv" "$scratch/summary/syscalls.csv"
+          cmp "$pub/controls.json" "$scratch/summary/controls.json"
+          python -B experiments/iteration4/sync/cadence_compare.py "$scratch/C" "$data/primary/911-C-stock" > "$scratch/cadence.json"
+          cmp "$pub/C-cadence.json" "$scratch/cadence.json"
+          python -B experiments/consensus/verify_trial.py "$scratch/B" "$data/inputs/911-68-32" "$b" > "$scratch/B-proof.json"
+          python -B experiments/iteration3/c-audit/audit.py "$scratch/C/certificates" "$data/inputs/911-68-32" "$c" > "$scratch/C-proof.json"
+          for arm in B C; do cmp "$pub/$arm-proof.json" "$scratch/$arm-proof.json"; done
