@@ -1,0 +1,18 @@
+# Direct measurements of validator synchronization syscalls
+
+Run the original B, then the original C release on the same dedicated four-CPU host. Each gets an independent four-validator roster, seed 911, 32 commands per batch, eight prelude heights, sixty measured heights, 4.92 offered blocks/s, overlapping execution, a 50 ms network-delay parameter and a complete drain. The roster remains intact for each trial. These two additional runs are diagnostic. Counterpart untraced observations come from the current attribution study's stock seed-911 runs.
+
+The controller runs the unchanged validator under `strace -D -ff -ttt -T -qq -e trace=fsync,fdatasync`. Key generation runs outside tracing. Each direct child PID, its actual binary, the nonzero tracer PID and its per-thread log are checked before normal shutdown. Raw traces include numeric file descriptors, timestamps, syscall returns, durations and signal events. Descriptor paths and buffer contents are outside the filter. The existing public-evidence export includes signed ordering and native commitments while excluding node key files.
+
+**Windows.** Use the scheduled H9 arrival as start. The offered window ends at the exclusive end of the sixty scheduled intervals. The drained window ends at validator three's local verification of H68, including D=3 finality. H68 ties resolve by sorting local verification times. Convert monotonic boundaries to the strace realtime clock by linear interpolation using two bracketed cross-clock reads, after launching all validators and before stopping any of them. Report bracket widths and change in clock offset. Absolute strace times and elapsed durations have microsecond display precision.
+
+**Statistics.** Count attempts by syscall entry within each half-open window. Report errors separately. Nearest-rank p50, p95 and summed duration use successful calls entering that window. Clip intervals for occupancy, including calls crossing a window boundary. Sum clipped intervals across threads to measure total concurrent waiting. Independently union overlaps within each validator and across the whole cluster. Cluster occupancy is the fraction of wall time during which any validator has a traced synchronization call in flight. Mean per-validator occupancy divides summed per-node unions by four times wall duration. Overlapping waits cannot be interpreted as sequential contributions to confirmation latency.
+
+**Tracing cost.** Compare traced and untraced H9–H68 scheduled-to-third-verified p95, total time to verified H68 and completions by the offer horizon. Each uses one fresh roster per condition, so realized differences include run-to-run variation. Strace stops and resumes tracees and adds scheduler activity. These durations include waiting inside a traced syscall and can include preemption and tracing cost. They do not identify a specific storage device, durable transaction, or fraction of protocol latency caused by storage. Collectors preserve raw thread logs, checksums, completion events, releases, roster and signed proof material. Run the ordinary B and C cryptographic verifiers on the archived evidence. Reconstruct interval summaries independently.
+
+```sh
+d=experiments/iteration4/sync
+taskset -c 0-3 python3 -B "$d/collect.py" B "$HOTSTUFF" "$LIBRARY" "$INPUTS/911-68-32" "$SYNC/B"
+taskset -c 0-3 python3 -B "$d/collect.py" C "$MONAD" "$LIBRARY" "$INPUTS/911-68-32" "$SYNC/C"
+python3 -B "$d/reduce.py" "$SYNC" "$UNTRACED/primary" "$SUMMARY"
+```
