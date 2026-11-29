@@ -1,0 +1,57 @@
+warning: unused variable: `block_num`
+  --> monad-execution-state-read/src/mock.rs:80:9
+   |
+80 |         block_num: SeqNum,
+   |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_block_num`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `requested_epoch`
+  --> monad-execution-state-read/src/mock.rs:81:9
+   |
+81 |         requested_epoch: monad_types::Epoch,
+   |         ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_requested_epoch`
+
+warning: `monad-execution-state-read` (lib) generated 2 warnings (run `cargo fix --lib -p monad-execution-state-read` to apply 2 suggestions)
+   Compiling monad-wal v0.1.0 (/tmp/dsr3-live-monad/monad-wal)
+warning: field `timestamp_ns` is never read
+   --> monad-eth-block-policy/src/lib.rs:181:5
+    |
+175 | struct CommittedBlock {
+    |        -------------- field in this struct
+...
+181 |     timestamp_ns: u128,
+    |     ^^^^^^^^^^^^
+    |
+    = note: `CommittedBlock` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `monad-eth-block-policy` (lib) generated 1 warning
+   Compiling monad-eth-testutil v0.1.0 (/tmp/dsr3-live-monad/monad-eth-testutil)
+   Compiling monad-executor-glue v0.1.0 (/tmp/dsr3-live-monad/monad-executor-glue)
+   Compiling monad-state v0.1.0 (/tmp/dsr3-live-monad/monad-state)
+warning: unused variable: `block_id`
+   --> monad-state/src/consensus.rs:787:29
+    |
+787 |                         let block_id = block.get_id();
+    |                             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_block_id`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `round`
+   --> monad-state/src/consensus.rs:788:29
+    |
+788 |                         let round = block.get_block_round();
+    |                             ^^^^^ help: if this is intentional, prefix it with an underscore: `_round`
+
+warning: unused variable: `seq_num`
+   --> monad-state/src/consensus.rs:789:29
+    |
+789 |                         let seq_num = block.get_seq_num();
+    |                             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_seq_num`
+
+warning: `monad-state` (lib) generated 3 warnings (run `cargo fix --lib -p monad-state` to apply 3 suggestions)
+   Compiling clob-monad-harness v0.1.0 (/tmp/dsr3-live-monad/monad-clob-harness)
+    Finished `release` profile [optimized + debuginfo] target(s) in 37.78s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
