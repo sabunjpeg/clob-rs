@@ -12,6 +12,8 @@ python3 -B "$driver/reduce.py" --raw "$scratch/restored" --audits "$scratch/rest
 for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
   cmp "$study/analysis/$name" "$scratch/analysis/$name"
 done
+python3 -B "$driver/height_delays.py" "$scratch/restored/primary" "$scratch/height" --no-figure
+cmp "$study/analysis/height-delays.csv" "$scratch/height/height-delays.csv"
 for key in 911-C100-d50 911-C300-d50; do
   python3 -B experiments/iteration4/profile/summarize.py "$scratch/restored/profiles/$key" \
     --report "$scratch/restored/profile/$key/run.json" --window offered > "$scratch/$key.json"

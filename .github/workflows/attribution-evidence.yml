@@ -4,6 +4,10 @@ on:
     paths:
       - '**/iteration4/**'
       - 'experiments/iteration3/comparison/**'
+      - 'experiments/independent/**'
+      - 'experiments/iteration2/pipeline/**'
+      - 'experiments/iteration3/bc-review/**'
+      - 'results/iteration3/comparison/analysis/trials.csv'
       - 'experiments/iteration3/c-audit/**'
       - 'experiments/consensus/**'
       - '.github/workflows/attribution-evidence.yml'
@@ -11,6 +15,10 @@ on:
     paths:
       - '**/iteration4/**'
       - 'experiments/iteration3/comparison/**'
+      - 'experiments/independent/**'
+      - 'experiments/iteration2/pipeline/**'
+      - 'experiments/iteration3/bc-review/**'
+      - 'results/iteration3/comparison/analysis/trials.csv'
       - 'experiments/iteration3/c-audit/**'
       - 'experiments/consensus/**'
       - '.github/workflows/attribution-evidence.yml'
@@ -33,6 +41,8 @@ jobs:
           for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
             cmp "$study/analysis/$name" "$RUNNER_TEMP/table-check/$name"
           done
+          python3 -B experiments/iteration4/attribution/height_delays.py "$scratch/primary" "$RUNNER_TEMP/height" --no-figure
+          cmp "$study/analysis/height-delays.csv" "$RUNNER_TEMP/height/height-delays.csv"
       - name: Recompute both four-validator offered-window host profiles
         run: |
           scratch="$RUNNER_TEMP/attribution"
