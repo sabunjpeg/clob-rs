@@ -1,5 +1,6 @@
 """Reduce the 30 paired propagation and vote-pacing trials from issue 95."""
 import argparse
+import csv
 import gzip
 import hashlib
 import json
@@ -183,6 +184,32 @@ def measurements(raw, audits):
     return rows, dispatches, probes, probe_heights
 
 
+
+def compare_historical_stocks(rows):
+    historical = ROOT / "results/iteration3/comparison/analysis/trials.csv"
+    with historical.open(newline="") as f:
+        old = {(int(r["seed"]),r["arm"]):r for r in csv.DictReader(f)
+               if r["panel"] == "primary" and r["case"] == "intact" and float(r["rate"]) == 4.92}
+    comparisons = []
+    for new in rows:
+        if new["panel"] != "primary" or new["condition"] not in STOCK_HASHES:
+            continue
+        prior = old[new["seed"],new["arm"]]
+        comparison = dict(arm=new["arm"],seed=new["seed"],historical_trial=prior["trial"],new_trial=new["trial"],
+                          historical_status=prior["status"],new_status=new["status"])
+        if new["status"] == prior["status"] == "complete":
+            check(all(prior[k] == new[k] for k in ("manifest","oracle","binary","library")), "Historical stock identity mismatch")
+            for field in ("verified_p95_ms","tail_verified_blocks_s","pending_growth"):
+                prior_value = float(prior[field])
+                comparison[f"historical_{field}"] = prior_value
+                comparison[f"fresh_{field}"] = new[field]
+                comparison[f"change_{field}"] = new[field] - prior_value
+            comparison["p95_ratio_fresh_over_historical"] = new["verified_p95_ms"] / float(prior["verified_p95_ms"])
+            comparison["historical_pass"] = prior["finite_window_pass"] == "True"
+            comparison["fresh_pass"] = new["finite_window_pass"]
+        comparisons.append(comparison)
+    return sorted(comparisons,key=lambda r:(r["seed"],r["arm"]))
+
 def median(rows, field):
     values = [r[field] for r in rows if r.get(field) is not None]
     return statistics.median(values) if values else None
@@ -203,7 +230,7 @@ def table(headers, data):
                     *["| " + " | ".join(map(format_value,row)) + " |" for row in data]])
 
 
-def report(rows, pairs, probes):
+def report(rows, pairs, probes, historical):
     normal = [r for r in rows if r["panel"] in ("primary","repeat")]
     group = defaultdict(list)
     for r in normal:
@@ -257,6 +284,11 @@ def report(rows, pairs, probes):
                         "Min. available backlog","H12 backlog","H40 backlog"],
                        ([r[k] for k in ("condition","pace_ms","elapsed_s","plateau_blocks_s","interval_ms",
                         "min_available_minus_verified","queued_at_h12","queued_at_h40")] for r in sorted(probes,key=lambda r:r["pace_ms"]))))
+    parts += ["## Original stock workload reproduction",
+              "Seeds 911 and 929 share the original study’s exact input manifest, oracle, stock validator executables and native library. Ratios divide fresh p95 latency by the historical p95 on that seed and arm.",
+              table(["Arm","Seed","Earlier p95 (ms)","Fresh p95 (ms)","Fresh / earlier","Earlier pass","Fresh pass"],
+                    ([r.get(k) for k in ("arm","seed","historical_verified_p95_ms","fresh_verified_p95_ms",
+                     "p95_ratio_fresh_over_historical","historical_pass","fresh_pass")] for r in historical))]
     profiles = [r for r in rows if r["panel"] == "profile"]
     parts += ["## Profiled runs",
               "The two instrumented runs used seed 911. Whole-child CPU includes key generation, startup, active execution and shutdown. "
@@ -337,11 +369,12 @@ def main():
     args=ap.parse_args()
     rows,dispatches,probes,points=measurements(args.raw,args.audits)
     pairs=contrasts(rows)
+    historical=compare_historical_stocks(rows)
     args.out.mkdir(exist_ok=True,parents=True)
     for name,data in (("trials",rows),("contrasts",pairs),("capacity",probes),
-                      ("capacity-heights",points),("provisional-dispatch",dispatches)):
+                      ("capacity-heights",points),("provisional-dispatch",dispatches),("stock-replication",historical)):
         bc["write_csv"](args.out/(name+".csv"),data)
-    (args.out/"summary.md").write_text(report(rows,pairs,probes))
+    (args.out/"summary.md").write_text(report(rows,pairs,probes,historical))
     if not args.no_figures:
         plot(rows,probes,args.out)
 
