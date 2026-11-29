@@ -109,7 +109,7 @@ if __name__ == "__main__":
     parser.add_argument("--timeout",type=float,default=60)
     parser.add_argument("--prelude",type=int,default=8)
     parser.add_argument("--worker-delay-us",type=int,default=0)
-    parser.add_argument("--network-delay",default="monad-delta-50ms",help="metadata for the pinned C pacemaker delta")
+    parser.add_argument("--network-delay",default="50ms",help="metadata for the pinned C pacemaker delta")
     parser.add_argument("--restart",action="store_true")
     parser.add_argument("--outage",type=float,default=1.0)
     run(parser.parse_args())
