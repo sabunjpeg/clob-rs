@@ -76,6 +76,10 @@ For each measured height we took the first local vote dispatch for the eventual 
 | repeat | 4.92 | B | 60/60 | 14.6 | 23 | 434 | 1,043 |
 | repeat | 4.92 | C | 60/60 | 3,470 | 5,801 | 6,193 | 7,105 |
 
+At 1.97 blocks/s, the primary median p95 for first canonical dispatch was 20.7 ms in B and 366 ms in C. The corresponding p95s for third-replica ordering were 11,198 and 1,040 ms. Third-replica verification reached 11,198 and 2,563 ms.
+
+At 4.92 blocks/s, the primary median p95 for first canonical dispatch was 19.8 ms in B and 5,874 ms in C. The corresponding p95s for third-replica ordering were 432 and 6,384 ms. Third-replica verification reached 1,041 and 7,172 ms.
+
 ## Replication by offered load
 
 Each primary value is the median of the three within-seed C/B ratios with their full range. The independent ratio uses a fresh fourth seed. Undefined ratios retain the reason in the seed table.
@@ -122,6 +126,8 @@ Vote overlap counts all measured-height dispatch events, including multiple roun
 
 
 The trial CSV retains scheduled-to-third-local and scheduled-to-third-controller-observed p50/p95/p99 for each stage, each stage’s tail completion rate, exact release and backlog gates, worker backlog, dispatch counts, and drain duration. Paired ratios use the measured rates without a continuity correction. The diagnostics CSV preserves per-peer traffic.
+
+The independent reduction matched 240 fields across 8 repeat trial records.
 
 ![Intact load trials, throughput, latency, backlog and dispatched votes](intact-load.png)
 

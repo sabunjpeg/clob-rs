@@ -291,6 +291,14 @@ def report(trials, pairs, diags):
     text += table(['Panel','Offered blocks/s','Arm','Covered / offered heights','First vote p50 (ms)','First vote p95 (ms)','Third ordered p95 (ms)','Third verified p95 (ms)'],
                   ([panel, rate, arm, f"{sum(r.get('first_vote_covered_heights',0) for r in rows)}/{sum(r.get('offered_blocks',0) for r in rows)}",
                     *(mid(rows, k) for k in ('first_vote_p50_ms','first_vote_p95_ms','ordered_p95_ms','verified_p95_ms'))] for (panel, rate, arm), rows in sorted(cells.items())))
+    complete_primary_rates = sorted(rate for panel,rate,arm in cells if panel == 'primary' and arm == 'B'
+                                    and ('primary',rate,'C') in cells
+                                    and all(mid(cells['primary',rate,a], 'verified_p95_ms') is not None for a in ARMS))
+    for rate in complete_primary_rates[::max(1,len(complete_primary_rates)-1)]:
+        b, c = (cells['primary',rate,a] for a in ARMS)
+        text += ['', f"At {rate:g} blocks/s, the primary median p95 for first canonical dispatch was {fmt(mid(b,'first_vote_p95_ms'))} ms in B and {fmt(mid(c,'first_vote_p95_ms'))} ms in C. "
+                 f"The corresponding p95s for third-replica ordering were {fmt(mid(b,'ordered_p95_ms'))} and {fmt(mid(c,'ordered_p95_ms'))} ms. "
+                 f"Third-replica verification reached {fmt(mid(b,'verified_p95_ms'))} and {fmt(mid(c,'verified_p95_ms'))} ms."]
     text += ['', '## Replication by offered load', '',
              'Each primary value is the median of the three within-seed C/B ratios with their full range. The independent ratio uses a fresh fourth seed. Undefined ratios retain the reason in the seed table.', '']
     def ratio_range(group, metric):
