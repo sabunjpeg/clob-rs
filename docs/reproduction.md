@@ -11,7 +11,7 @@ cargo run --release --locked -p clob-rs-bench -- --config experiments/cancel-hea
 python3 experiments/verify_examples.py
 ```
 
-For a longer differential check, run the command below. Each generated sequence has 1–95 commands. After every command the test checks the receipt against an independent scan-and-sort matching path, checks balances against transfers at trade prices, derives reservations from live orders, and verifies invariants. It replays each sequence from fresh genesis. Proptest shrinks failures and reports a regression seed for replay.
+For a longer differential check, run the command below. Each generated sequence has 1–95 commands. An independent model starts at genesis, scans and sorts its own orders, and applies its predicted fills. After each command the test checks the receipt's ID, position and outcome. It compares the entire canonical snapshot with the model, including live order quantities, ownership, priorities, consumed IDs, next sequence and collateral. It replays each sequence from fresh genesis. Proptest shrinks failures and reports a regression seed for replay.
 
 ```bash
 PROPTEST_CASES=4096 PROPTEST_RNG_SEED=41001 cargo test --locked -p clob-rs-core --test properties
@@ -37,4 +37,4 @@ Each warm-up and repetition clones the same initialized engine. The monotonic in
 
 Attempted rate is submitted commands divided by elapsed seconds. Accepted rate uses accepted placements plus successful cancels over the same interval. Completed includes business rejections. Fills and lots are separate trade-event measures. The summary pools counts and elapsed times over the measured repetitions for each seed. These short, closed-loop component runs support harness development. Production order flow, durability, authentication, scheduling, VM costs and consensus latency require separate experiments.
 
-The CI workflow uses the same toolchain and lockfile for formatting, linting and tests. Performance has no CI threshold. The next milestone replays these traces and compares canonical outcomes with an equivalent Solidity contract compiled with Solar on a pinned EVM.
+CI runs formatting, linting, tests and the archived-evidence verifier with the pinned toolchain and lockfile. The verifier replays both saved traces, checks their input, initial-state, final-state and receipt hashes, and recomputes the arithmetic in the historical reports. CI applies no throughput threshold. The next milestone replays these traces and compares canonical outcomes with an equivalent Solidity contract compiled with Solar on a pinned EVM.

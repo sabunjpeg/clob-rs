@@ -26,7 +26,17 @@ impl Counts {
             completed_commands: receipts.len(),
             ..Self::default()
         };
-        for (cmd, receipt) in commands.iter().zip(receipts) {
+        for (position, (cmd, receipt)) in commands.iter().zip(receipts).enumerate() {
+            let id = match cmd {
+                Command::Place(order) => order.id,
+                Command::Cancel { id, .. } => *id,
+            };
+            if receipt.id != id {
+                return Err("command/receipt order ID mismatch");
+            }
+            if receipt.position != position as u64 {
+                return Err("receipt position differs from canonical command position");
+            }
             if let Command::Place(order) = cmd {
                 match order.tif {
                     Tif::Gtc => c.submitted_gtc += 1,
@@ -66,8 +76,7 @@ mod tests {
     use super::*;
     use clob_rs_core::{Engine, Funding, Place, Side};
 
-    #[test]
-    fn trades_and_business_rejections_have_separate_denominators() {
+    fn mixed_trace() -> ([Command; 5], Vec<Receipt>) {
         let mut e = Engine::new(&[
             Funding {
                 owner: 1,
@@ -108,6 +117,30 @@ mod tests {
             .enumerate()
             .map(|(i, c)| e.execute(i as u64, *c))
             .collect();
+        (cmds, receipts)
+    }
+
+    #[test]
+    fn rejects_wrong_receipt_ids_for_placements_and_cancellations() {
+        let (commands, receipts) = mixed_trace();
+        for index in 0..receipts.len() {
+            let mut wrong = receipts.clone();
+            wrong[index].id += 1;
+            assert!(Counts::from_receipts(&commands, &wrong).is_err());
+        }
+    }
+
+    #[test]
+    fn rejects_out_of_position_receipts_even_for_repeated_commands() {
+        let (commands, mut receipts) = mixed_trace();
+        // The two placements are identical, so checking the ID and outcome type permits this swap.
+        receipts.swap(1, 2);
+        assert!(Counts::from_receipts(&commands, &receipts).is_err());
+    }
+
+    #[test]
+    fn trades_and_business_rejections_have_separate_denominators() {
+        let (cmds, receipts) = mixed_trace();
         let c = Counts::from_receipts(&cmds, &receipts).unwrap();
         assert_eq!(
             (
