@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from verify_delayed import check_events, expected_chain, u64
+from verify_trial import check_dispatch, delivery_floors
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -112,6 +113,32 @@ class DelayedCommitmentTest(unittest.TestCase):
                               + sha256(self.bodies[h-1]).digest() + suffix).digest()
             self.assertEqual(expected.hex(), chain[h]["block_id"])
             ids.append(expected)
+
+    def test_frontiers_and_per_validator_release_across_restart(self):
+        chain = expected_chain(self.app, 2)
+        def event(height, kind, t, **fields):
+            return dict(height=height, kind=kind, mono_ns=t, block_id=chain[height]["block_id"], **fields)
+        log = [event(1, "admitted", 11, outstanding=1),
+               event(1, "vote_dispatch", 12, executed_height=0),
+               event(1, "executed", 13),
+               event(2, "admitted", 14, outstanding=1),
+               event(2, "executed", 15),
+               event(2, "vote_dispatch", 16, executed_height=2),
+               event(1, "admitted", 20, outstanding=1),
+               event(1, "executed", 21),
+               event(1, "vote_dispatch", 22, executed_height=1)]
+        floor = delivery_floors([dict(height=1, started_ns=8, delivered_ns=[9,10,11,12])], 3)
+        report = check_dispatch(log, chain, "overlap", floor, 2)
+        self.assertEqual((report["before_current_execution"], report["max_outstanding"]), (1,1))
+        with self.assertRaises(ValueError):
+            check_dispatch(log, chain, "overlap", {1:12}, 2)
+        with self.assertRaises(ValueError):
+            check_dispatch(log, chain, "overlap", floor, 1)
+        for index, field, value in [(0,"outstanding",2), (1,"executed_height",1), (2,"mono_ns",9)]:
+            changed = log.copy()
+            changed[index] = dict(changed[index], **{field:value})
+            with self.assertRaises(ValueError):
+                check_dispatch(changed, chain, "overlap", floor, 2)
 
     def test_root_alone_does_not_confirm_execution(self):
         chain = expected_chain(self.app, 4)

@@ -66,28 +66,57 @@ def history(path, chain, confirmed_through, certificates):
                 direct_commit_witnesses=len(witness_heights), non_genesis_history_qcs=len(rows)-1)
 
 
-def check_dispatch(log, chain, mode):
-    maximum = 0
-    lagging = 0
-    votes = 0
+def check_dispatch(log, chain, mode, delivery_floor=None, launches=1):
+    admitted = executed = ordered = maximum = lagging = votes = 0
+    last_clock = -1
+    epochs = 1
     for event in log:
-        if event["kind"] not in ("admitted", "vote_dispatch"):
+        kind, height, at = event["kind"], event["height"], event["mono_ns"]
+        checked(type(at) is int and at >= last_clock, "local monotonic telemetry is out of order")
+        last_clock = at
+        if kind not in ("admitted", "executed", "ordered", "verified", "vote_dispatch"):
             continue
-        height = event["height"]
         checked(0 < height < len(chain) and event["block_id"] == chain[height]["block_id"], "candidate ID")
-        if event["kind"] == "admitted":
-            outstanding = event["outstanding"]
-            checked(1 <= outstanding <= DELAY, "application exceeded the three-height work bound")
-            maximum = max(maximum, outstanding)
-        else:
+        if delivery_floor and height in delivery_floor:
+            checked(at >= delivery_floor[height], f"validator processed unreleased height {height}")
+        if kind == "admitted":
+            # Recovery reconstructs native state from height 1, and emits ready
+            # only *after* checking the durable chain. No other operation can
+            # enqueue an already admitted height in the same process lifetime.
+            if height == 1 and admitted:
+                admitted = executed = ordered = 0
+                epochs += 1
+            checked(height == admitted + 1, "nonconsecutive admission")
+            admitted = height
+            pending = admitted - executed
+            checked(1 <= pending <= DELAY and event["outstanding"] == pending, "wrong admitted backlog")
+            maximum = max(maximum, pending)
+        elif kind == "executed":
+            checked(height == executed + 1 and height <= admitted, "nonconsecutive or unadmitted execution")
+            executed = height
+        elif kind == "ordered":
+            checked(height == ordered + 1 and height <= admitted, "unadmitted or out-of-order durable block")
+            ordered = height
+        elif kind == "verified":
+            checked(height <= executed and height + DELAY <= ordered, "result lacks this process's execution/order")
+        elif kind == "vote_dispatch":
             votes += 1
-            executed = event["executed_height"]
-            checked(0 <= executed < len(chain) and height <= executed + DELAY, "vote exceeded delay bound")
+            checked(height <= admitted and event["executed_height"] == executed, "vote frontier differs from execution")
+            checked(height <= executed + DELAY, "vote exceeded delay bound")
             if height > executed:
                 checked(mode == "overlap", "gated vote preceded current execution")
                 lagging += 1
+    checked(epochs == launches, "reconstructed histories differ from actual launches")
     checked(votes > 0 and maximum > 0, "missing vote dispatch or admission telemetry")
-    return dict(vote_dispatches=votes, before_current_execution=lagging, max_outstanding=maximum)
+    return dict(vote_dispatches=votes, before_current_execution=lagging, max_outstanding=maximum,
+                reconstructed_process_histories=epochs)
+
+
+def delivery_floors(arrivals, node):
+    # Each reported per-node delivery timestamp is taken *after* its rename.
+    # That rename can unblock the local validator before its own stamp. The
+    # preceding node's stamp (or distribution start) is a valid lower bound.
+    return {r["height"]: (r["delivered_ns"][node-1] if node else r["started_ns"]) for r in arrivals}
 
 
 def timing(report, arrivals, observed, local, chain):
@@ -194,7 +223,8 @@ def qualify(trial, inputs, verifier):
         with gzip.open(trial / f"node{i}.jsonl.gz", "rt") as raw:
             events = [json.loads(line) for line in raw]
         node["application_events"] = check_events(events, chain, n)
-        node["execution_and_votes"] = check_dispatch(events, chain, report["mode"])
+        node["execution_and_votes"] = check_dispatch(events, chain, report["mode"], delivery_floors(arrivals, i),
+                                                    sum(launch["node"] == i for launch in report["launches"]))
         lagging_votes += node["execution_and_votes"]["before_current_execution"]
         for e in events:
             t, k, h = e["mono_ns"], e["kind"], e["height"]
@@ -232,9 +262,10 @@ def partial_qualification(trial, inputs, verifier):
             logs.append([json.loads(line) for line in f])
     achieved = [max(e["height"] for e in log if e["kind"] == "verified") for log in logs]
     nodes, count, roster_hash = verify_qcs(trial, chain, achieved, verifier)
-    for log, node, height in zip(logs, nodes, achieved):
+    for i, (log, node, height) in enumerate(zip(logs, nodes, achieved)):
         node["application_events"] = check_events(log, chain, height)
-        node["execution_and_votes"] = check_dispatch(log, chain, report["mode"])
+        node["execution_and_votes"] = check_dispatch(log, chain, report["mode"], delivery_floors(report["arrivals"], i),
+                                                    sum(launch["node"] == i for launch in report["launches"]))
     return dict(original_status="failed", original_error=report["error"], reached_phases=report["phases"],
                 mode=report["mode"], observed_verified_tip_by_node=achieved, nodes=nodes,
                 public_roster_sha256=roster_hash, distinct_aggregate_signatures_verified=count)
@@ -254,10 +285,13 @@ def verify(trial, inputs, verifier):
     logs = [[] for _ in nodes]
     local_first = {}
     observed_quorum = {}
+    last_observed = -1
     with gzip.open(trial / "events.jsonl.gz", "rt") as events:
         for line in events:
             sample = json.loads(line)
             i, event, observed = sample["node"], sample["event"], sample["observed_ns"]
+            checked(type(observed) is int and observed >= last_observed, "observer monotonic clock reordered")
+            last_observed = observed
             checked(type(i) is int and 0 <= i < len(nodes), "non-roster observation")
             logs[i].append(event)
             kind = event["kind"]
@@ -273,9 +307,11 @@ def verify(trial, inputs, verifier):
             arrivals.setdefault(i, event["mono_ns"])
             if len(arrivals) == 3:
                 observed_quorum.setdefault((kind, h), observed)
-    for log, node in zip(logs, nodes):
+    arrivals = json.loads((trial / "arrivals.json").read_bytes())
+    for i, (log, node) in enumerate(zip(logs, nodes)):
         node["application_events"] = check_events(log, chain, n)
-        node["execution_and_votes"] = check_dispatch(log, chain, report["mode"])
+        node["execution_and_votes"] = check_dispatch(log, chain, report["mode"], delivery_floors(arrivals, i),
+                                                    sum(launch["node"] == i for launch in report["launches"]))
     raw_quorum = json.loads((trial / "quorum.json").read_bytes())
     emitted = {(r["kind"], r["height"]): r["observed_ns"] for r in raw_quorum}
     checked(len(emitted) == len(raw_quorum) and emitted == observed_quorum, "quorum timestamps differ")
@@ -284,8 +320,7 @@ def verify(trial, inputs, verifier):
                 distinct_aggregate_signatures_verified=count,
                 confirmed_commands=sum(h["commands"] for h in chain[1:n+1]),
                 confirmed_fills=sum(h["fills"] for h in chain[1:n+1]), nodes=nodes,
-                observation_metrics=timing(report, json.loads((trial / "arrivals.json").read_bytes()),
-                                           observed_quorum, local_first, chain))
+                observation_metrics=timing(report, arrivals, observed_quorum, local_first, chain))
 
 
 def main():

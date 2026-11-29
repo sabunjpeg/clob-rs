@@ -9,6 +9,10 @@ fn invalid(msg: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, msg)
 }
 
+fn valid_vote_quorum(mask: u8) -> bool {
+    mask & 0x0f == 0 && mask.count_ones() == 3
+}
+
 fn main() -> io::Result<()> {
     let mut input = io::stdin().lock();
     let mut roster = Vec::with_capacity(4);
@@ -22,7 +26,7 @@ fn main() -> io::Result<()> {
     let mut count = 0;
     let mut mask = [0; 1];
     while input.read(&mut mask)? != 0 {
-        if mask[0] & 0x0f != 0 || mask[0].count_ones() < 3 {
+        if !valid_vote_quorum(mask[0]) {
             return Err(invalid("invalid four-node quorum"));
         }
         let mut message = [0; 80];
@@ -45,4 +49,19 @@ fn main() -> io::Result<()> {
     }
     println!("{count}");
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::valid_vote_quorum;
+
+    #[test]
+    fn pinned_four_validator_rule_uses_exactly_three_known_signers() {
+        for mask in 0..=u8::MAX {
+            assert_eq!(
+                valid_vote_quorum(mask),
+                [0x70, 0xb0, 0xd0, 0xe0].contains(&mask)
+            );
+        }
+    }
 }
