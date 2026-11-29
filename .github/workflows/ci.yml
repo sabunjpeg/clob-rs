@@ -15,3 +15,22 @@ jobs:
         run: python3 experiments/verify_examples.py
       - name: Check generated and supplied trace replay against v1 evidence
         run: python3 experiments/verify_timed_replay.py
+      - name: Check optional CPU and memory metadata on Linux
+        run: python3 -B experiments/verify_limit_metadata.py
+  scheduling:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: cargo fmt --manifest-path experiments/scheduling/Cargo.toml -- --check
+      - run: cargo clippy --manifest-path experiments/scheduling/Cargo.toml --all-targets --locked -- -D warnings
+      - run: cargo test --manifest-path experiments/scheduling/Cargo.toml --locked
+      - name: Compare complete scheduler outputs on a shared-account trace
+        run: python3 experiments/scheduling/pilot.py check "${{ runner.temp }}/scheduler-check" --scenario shared --seed 41
+  solidity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: cargo fmt --manifest-path experiments/evm/Cargo.toml -- --check
+      - run: experiments/evm/build.sh
+      - name: Compare actual deployed bytecode with the v1 reference
+        run: python3 experiments/evm/verify.py "${{ runner.temp }}/evm-verification.json"

@@ -20,6 +20,13 @@ def run(*args):
     return subprocess.check_output(args).decode().strip()
 
 
+def cgroup_limit(name):
+    try:
+        return (Path("/sys/fs/cgroup") / name).read_text().strip()
+    except FileNotFoundError:
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -41,8 +48,8 @@ def main():
         "fork": "Cancun",
         "python": platform.python_version(),
         "platform": platform.platform(),
-        "cpu_quota": Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
-        "memory_limit_bytes": Path("/sys/fs/cgroup/memory.max").read_text().strip(),
+        "cpu_quota": cgroup_limit("cpu.max"),
+        "memory_limit_bytes": cgroup_limit("memory.max"),
         "cpus_allowed": sorted(os.sched_getaffinity(0)),
         "contract_source_sha256": hashlib.sha256(Path("experiments/evm/Exchange.sol").read_bytes()).hexdigest(),
         "init_code_bytes": len(bytes.fromhex(artifact["bin"])),

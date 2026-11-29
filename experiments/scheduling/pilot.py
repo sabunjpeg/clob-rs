@@ -34,6 +34,13 @@ def fields(row):
     return tuple(row[k] for k in ["trace_sha256","initial_state_sha256","state_sha256","receipts_sha256","counts"])
 
 
+def cgroup_limit(name):
+    try:
+        return (Path("/sys/fs/cgroup") / name).read_text().strip()
+    except FileNotFoundError:
+        return None
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=["check","measure"])
@@ -60,8 +67,8 @@ def main():
                     python=platform.python_version(), rust=call(str(Path.home()/".cargo/bin/rustc"),"-Vv"),
                     kernel=platform.release(), os=platform.freedesktop_os_release().get("PRETTY_NAME"),
                     cpu_model=next(x.split(":",1)[1].strip() for x in cpuinfo if x.startswith("model name")),
-                    inherited_affinity=inherited_affinity, affinity=sorted(os.sched_getaffinity(0)),cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
-                    memory_max=Path("/sys/fs/cgroup/memory.max").read_text().strip(),
+                    inherited_affinity=inherited_affinity, affinity=sorted(os.sched_getaffinity(0)),cpu_max=cgroup_limit("cpu.max"),
+                    memory_max=cgroup_limit("memory.max"),
                     start_utc=dt.datetime.now(dt.timezone.utc).isoformat(), arguments=sys.argv[1:],
                     methods=METHODS,order_seed=ORDER_SEED,cases=cases,clock="std::time::Instant (monotonic)")
     def save():
