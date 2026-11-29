@@ -1,0 +1,4 @@
+method,seed,offered_commands_per_s,commands,batches,completed_by_horizon_fraction,admitted_by_horizon_fraction,drain_ms,p50_scheduled_ms,p95_scheduled_ms,p99_scheduled_ms,p95_producer_late_ms,p95_service_ms,max_waiting_commands,early_mean_unfinished,late_mean_unfinished,late_minus_early_backlog,criteria_met
+evm,109,11400,131072,2048,1.0,1.0,0.0,1.445337,2.403981,40.414048,0.053412,1.793356,1216,68.25,97.25,29.0,True
+evm,41,11400,131072,2048,1.0,1.0,0.0,1.449425,3.412096,47.690013,0.055031,1.830713,1280,76,97.5,21.5,True
+evm,7,11400,131072,2048,1.0,1.0,0.0,1.444748,2.796509,30.55486,0.057153,1.921328,1280,66.625,98.625,32.0,True
