@@ -319,3 +319,7 @@ impl App {
         })))
     }
 }
+
+#[cfg(test)]
+#[path = "application_tests.rs"]
+mod tests;
