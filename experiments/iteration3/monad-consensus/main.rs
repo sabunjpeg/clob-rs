@@ -54,7 +54,7 @@ impl Host{
     fn publish(&mut self,target:RouterTarget<PubKey>,msg:Outbound,index:u64)->Result<()>{
         let bytes=alloy_rlp::encode(&msg);
         if let Outbound::Consensus(signed)=&msg{
-            let protocol=&signed.message;
+            let protocol=&(***signed).message;
             let round=protocol.get_round().0;
             let (kind,fence)=match protocol{
                 ProtocolMessage::Proposal(_)=>("Proposal",true),
