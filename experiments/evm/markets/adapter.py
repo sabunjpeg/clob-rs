@@ -10,6 +10,11 @@ def require(test, message):
         raise ValueError(message)
 
 
+def uint64(v):
+    # bool subclasses int in Python. Rust serde rejects JSON booleans at numeric fields.
+    return type(v) is int and 0 <= v < 2**64
+
+
 def ordered(trace):
     return [sorted(batch, key=lambda entry: "Place" in entry["command"]) for batch in trace["batches"]]
 
@@ -27,10 +32,11 @@ def domains(trace):
 
 
 def prepare(trace, contract):
-    require(trace["version"] == 2 and trace["markets"] > 0 and trace["batches"] and all(trace["batches"]),
+    require(uint64(trace["version"]) and trace["version"] == 2 and uint64(trace["seed"])
+            and uint64(trace["markets"]) and trace["markets"] > 0 and trace["batches"] and all(trace["batches"]),
             "invalid v2 header or batches")
     def call(sig, *args):
-        require(all(isinstance(v, int) and 0 <= v < 2**64 for v in args), "invalid uint64 argument")
+        require(all(uint64(v) for v in args), "invalid uint64 argument")
         return contract["hashes"][sig] + "".join(int(v).to_bytes(32, "big").hex() for v in args)
 
     def command(entry):
@@ -41,7 +47,7 @@ def prepare(trace, contract):
             return call("cancel(uint64,uint64,uint64)", market, f["id"], f["owner"])
         require(f["side"] in ("Buy", "Sell") and f["tif"] in ("Gtc", "Ioc"), "invalid side/tif")
         return call("place(uint64,uint64,uint64,bool,uint64,uint64,bool)", market, f["id"], f["owner"],
-                    f["side"] == "Buy", f["price"], f["quantity"], f["tif"] == "Gtc")
+                    int(f["side"] == "Buy"), f["price"], f["quantity"], int(f["tif"] == "Gtc"))
 
     owners, ids = domains(trace)
     setup = [call("fund(uint64,uint64,uint64)", f["owner"], f["base"], f["quote"]) for f in trace["funding"]]

@@ -1,5 +1,6 @@
 """Compare real multi-book EVM output and state with the native scheduling oracle."""
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -82,6 +83,30 @@ def main():
                     write_trace(path, scenario, seed)
                     raw["observations"].append({"input": path.name, **compare(path, contract, tmp)})
             directed = json.loads((Path(__file__).parent / "shared-collateral.json").read_bytes())
+            # Both admission paths must reject JSON booleans wherever an integer is required.
+            controls = []
+            for path_keys in (("seed",), ("version",), ("markets",), ("funding", 0, "owner"),
+                              ("funding", 0, "base"), ("funding", 0, "quote"), ("initial", 0, "market"),
+                              *(("initial", 0, "command", "Place", k) for k in ("id", "owner", "price", "quantity")),
+                              ("batches", 0, 1, "command", "Cancel", "id")):
+                invalid = copy.deepcopy(directed)
+                parent = invalid
+                for key in path_keys[:-1]:
+                    parent = parent[key]
+                parent[path_keys[-1]] = True
+                try:
+                    prepare(invalid, contract)
+                except ValueError:
+                    pass
+                else:
+                    raise ValueError(f"adapter admitted boolean at {path_keys}")
+                bad_path = tmp / "invalid.json"
+                bad_path.write_text(json.dumps(invalid))
+                rejected = subprocess.run([ORACLE, "replay", bad_path, "seq", "1"], capture_output=True)
+                if not rejected.returncode:
+                    raise ValueError(f"native admitted boolean at {path_keys}")
+                controls.append(list(path_keys))
+            raw["rejected_boolean_fields"] = controls
             for length in range(1, len(directed["batches"]) + 1):
                 path = tmp / f"shared-collateral-prefix-{length}.json"
                 path.write_text(json.dumps({**directed, "batches": directed["batches"][:length]}, separators=(",", ":")))
