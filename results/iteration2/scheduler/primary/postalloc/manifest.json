@@ -1,0 +1,24 @@
+{
+  "source": "39f729d987c9cf33a2eaa114e9e207feeae5f7ba",
+  "dirty": false,
+  "binary_sha256": "6d14d9a8fb08ec285f16355d8bdbca7c9ef6c6596ac397400ded777c9a761965",
+  "started_unix_s": 1795961865.2544305,
+  "clock": "allocator calls during the measured replay",
+  "requested_bytes": "cumulative including reallocations",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "cases": 90,
+  "args": [
+    "run",
+    "/workspace/dsr2-scheduler",
+    "/tmp/dsr2-scheduler-postalloc-primary"
+  ],
+  "status": "complete",
+  "finished_unix_s": 1795961868.3788435
+}

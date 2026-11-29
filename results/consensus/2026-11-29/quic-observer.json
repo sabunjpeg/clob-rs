@@ -1,0 +1,310 @@
+{
+  "upstream_revision": "9c0694bae302c062609e425436fad4cf710b7fd7",
+  "binary_sha256": "24e2ae979bef0de4c55f5e540b3b7e3806274bcb07ad529500d68e3c423e7c9e",
+  "timeout_seconds_per_phase": 60,
+  "scope": "consensus with an application input ID; independent post-commit observers",
+  "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3",
+  "observer_binary_sha256": "42f157e1780df49474243fb4fbf370823c21a8a4c5b83582c3abf128f3a71e8d",
+  "public_keys_sha256": "182d57b151d0d4c3d987a67717c57515294f36392ca344df9676db4f3d93f91f",
+  "endpoints": [
+    "127.0.0.1:33350",
+    "127.0.0.1:48355",
+    "127.0.0.1:51195",
+    "127.0.0.1:53173"
+  ],
+  "launches": [
+    [
+      "-i",
+      "node0",
+      "run",
+      "-l",
+      "127.0.0.1:33350",
+      "-d",
+      "node0",
+      "-k",
+      "0.key",
+      "-p",
+      "public_keys",
+      "--peer-list",
+      "peers"
+    ],
+    [
+      "-i",
+      "node1",
+      "run",
+      "-l",
+      "127.0.0.1:48355",
+      "-d",
+      "node1",
+      "-k",
+      "1.key",
+      "-p",
+      "public_keys",
+      "--peer-list",
+      "peers"
+    ],
+    [
+      "-i",
+      "node2",
+      "run",
+      "-l",
+      "127.0.0.1:51195",
+      "-d",
+      "node2",
+      "-k",
+      "2.key",
+      "-p",
+      "public_keys",
+      "--peer-list",
+      "peers"
+    ],
+    [
+      "-i",
+      "node3",
+      "run",
+      "-l",
+      "127.0.0.1:53173",
+      "-d",
+      "node3",
+      "-k",
+      "3.key",
+      "-p",
+      "public_keys",
+      "--peer-list",
+      "peers"
+    ],
+    [
+      "-i",
+      "node3",
+      "run",
+      "-l",
+      "127.0.0.1:53173",
+      "-d",
+      "node3",
+      "-k",
+      "3.key",
+      "-p",
+      "public_keys",
+      "--peer-list",
+      "peers"
+    ]
+  ],
+  "checkpoints": {
+    "healthy": [
+      {
+        "node": 0,
+        "tip": 5,
+        "prefix_height": 5,
+        "block_id": "6CE4A2456C8A9E2C6BC9F79BC594227C762FEB3A65EE77157E38B9EC3A2758FB",
+        "prefix_sha256": "f7f8e0927d665eb4e9ea66a1f44377c5d7094f58656dea4683f12fdae988bd6e"
+      },
+      {
+        "node": 1,
+        "tip": 5,
+        "prefix_height": 5,
+        "block_id": "6CE4A2456C8A9E2C6BC9F79BC594227C762FEB3A65EE77157E38B9EC3A2758FB",
+        "prefix_sha256": "f7f8e0927d665eb4e9ea66a1f44377c5d7094f58656dea4683f12fdae988bd6e"
+      },
+      {
+        "node": 2,
+        "tip": 5,
+        "prefix_height": 5,
+        "block_id": "6CE4A2456C8A9E2C6BC9F79BC594227C762FEB3A65EE77157E38B9EC3A2758FB",
+        "prefix_sha256": "f7f8e0927d665eb4e9ea66a1f44377c5d7094f58656dea4683f12fdae988bd6e"
+      },
+      {
+        "node": 3,
+        "tip": 5,
+        "prefix_height": 5,
+        "block_id": "6CE4A2456C8A9E2C6BC9F79BC594227C762FEB3A65EE77157E38B9EC3A2758FB",
+        "prefix_sha256": "f7f8e0927d665eb4e9ea66a1f44377c5d7094f58656dea4683f12fdae988bd6e"
+      }
+    ],
+    "one_offline": [
+      {
+        "node": 0,
+        "tip": 11,
+        "prefix_height": 10,
+        "block_id": "E8B3C48B38A4B0DCE7DC49B88A18BDBA45B7BFE62E43803920A126DE81B4F7DC",
+        "prefix_sha256": "1a05e36778c4e8722066811f2a4dae6bccfa1eb8dac3b72de26c557cc8bb05a8"
+      },
+      {
+        "node": 1,
+        "tip": 11,
+        "prefix_height": 10,
+        "block_id": "E8B3C48B38A4B0DCE7DC49B88A18BDBA45B7BFE62E43803920A126DE81B4F7DC",
+        "prefix_sha256": "1a05e36778c4e8722066811f2a4dae6bccfa1eb8dac3b72de26c557cc8bb05a8"
+      },
+      {
+        "node": 2,
+        "tip": 11,
+        "prefix_height": 10,
+        "block_id": "E8B3C48B38A4B0DCE7DC49B88A18BDBA45B7BFE62E43803920A126DE81B4F7DC",
+        "prefix_sha256": "1a05e36778c4e8722066811f2a4dae6bccfa1eb8dac3b72de26c557cc8bb05a8"
+      }
+    ],
+    "recovered": [
+      {
+        "node": 0,
+        "tip": 16,
+        "prefix_height": 16,
+        "block_id": "78A850FD1D45FA10DA9F3B37C84BEDAAC76899EA41510A1004F54571344E1738",
+        "prefix_sha256": "01c638a051d154e86a7a5229fbb06dbb124e06c475c600424c84fa711e14ceae"
+      },
+      {
+        "node": 1,
+        "tip": 16,
+        "prefix_height": 16,
+        "block_id": "78A850FD1D45FA10DA9F3B37C84BEDAAC76899EA41510A1004F54571344E1738",
+        "prefix_sha256": "01c638a051d154e86a7a5229fbb06dbb124e06c475c600424c84fa711e14ceae"
+      },
+      {
+        "node": 2,
+        "tip": 16,
+        "prefix_height": 16,
+        "block_id": "78A850FD1D45FA10DA9F3B37C84BEDAAC76899EA41510A1004F54571344E1738",
+        "prefix_sha256": "01c638a051d154e86a7a5229fbb06dbb124e06c475c600424c84fa711e14ceae"
+      },
+      {
+        "node": 3,
+        "tip": 16,
+        "prefix_height": 16,
+        "block_id": "78A850FD1D45FA10DA9F3B37C84BEDAAC76899EA41510A1004F54571344E1738",
+        "prefix_sha256": "01c638a051d154e86a7a5229fbb06dbb124e06c475c600424c84fa711e14ceae"
+      }
+    ]
+  },
+  "interrupted_node": 3,
+  "max_tip_after_stop": 5,
+  "post_commit_observers": [
+    {
+      "node": 0,
+      "commit": {
+        "tip": 16,
+        "prefix_height": 2,
+        "block_id": "2C852F95DAB6D6C90B8375E9CB9BA609797B219CCD0E41719CC5889301BE4FA3",
+        "prefix_sha256": "7378fa03fdbc8482cf42f534e90d493ca6df00491a51694835387348eeab437a"
+      },
+      "replay": {
+        "counts": {
+          "accepted_placements": 7000,
+          "attempted_commands": 10000,
+          "completed_commands": 10000,
+          "failed_cancellations": 0,
+          "filled_lots": 2000,
+          "fills": 2000,
+          "rejected_commands": 0,
+          "rejected_placements": 0,
+          "rejections_by_reason": {},
+          "submitted_gtc": 5000,
+          "submitted_ioc": 2000,
+          "successful_cancellations": 3000,
+          "successful_commands": 10000
+        },
+        "final_resting_orders": 1460,
+        "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+        "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+        "invariants_passed": true,
+        "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+        "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3"
+      }
+    },
+    {
+      "node": 1,
+      "commit": {
+        "tip": 16,
+        "prefix_height": 2,
+        "block_id": "2C852F95DAB6D6C90B8375E9CB9BA609797B219CCD0E41719CC5889301BE4FA3",
+        "prefix_sha256": "7378fa03fdbc8482cf42f534e90d493ca6df00491a51694835387348eeab437a"
+      },
+      "replay": {
+        "counts": {
+          "accepted_placements": 7000,
+          "attempted_commands": 10000,
+          "completed_commands": 10000,
+          "failed_cancellations": 0,
+          "filled_lots": 2000,
+          "fills": 2000,
+          "rejected_commands": 0,
+          "rejected_placements": 0,
+          "rejections_by_reason": {},
+          "submitted_gtc": 5000,
+          "submitted_ioc": 2000,
+          "successful_cancellations": 3000,
+          "successful_commands": 10000
+        },
+        "final_resting_orders": 1460,
+        "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+        "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+        "invariants_passed": true,
+        "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+        "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3"
+      }
+    },
+    {
+      "node": 2,
+      "commit": {
+        "tip": 16,
+        "prefix_height": 2,
+        "block_id": "2C852F95DAB6D6C90B8375E9CB9BA609797B219CCD0E41719CC5889301BE4FA3",
+        "prefix_sha256": "7378fa03fdbc8482cf42f534e90d493ca6df00491a51694835387348eeab437a"
+      },
+      "replay": {
+        "counts": {
+          "accepted_placements": 7000,
+          "attempted_commands": 10000,
+          "completed_commands": 10000,
+          "failed_cancellations": 0,
+          "filled_lots": 2000,
+          "fills": 2000,
+          "rejected_commands": 0,
+          "rejected_placements": 0,
+          "rejections_by_reason": {},
+          "submitted_gtc": 5000,
+          "submitted_ioc": 2000,
+          "successful_cancellations": 3000,
+          "successful_commands": 10000
+        },
+        "final_resting_orders": 1460,
+        "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+        "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+        "invariants_passed": true,
+        "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+        "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3"
+      }
+    },
+    {
+      "node": 3,
+      "commit": {
+        "tip": 16,
+        "prefix_height": 2,
+        "block_id": "2C852F95DAB6D6C90B8375E9CB9BA609797B219CCD0E41719CC5889301BE4FA3",
+        "prefix_sha256": "7378fa03fdbc8482cf42f534e90d493ca6df00491a51694835387348eeab437a"
+      },
+      "replay": {
+        "counts": {
+          "accepted_placements": 7000,
+          "attempted_commands": 10000,
+          "completed_commands": 10000,
+          "failed_cancellations": 0,
+          "filled_lots": 2000,
+          "fills": 2000,
+          "rejected_commands": 0,
+          "rejected_placements": 0,
+          "rejections_by_reason": {},
+          "submitted_gtc": 5000,
+          "submitted_ioc": 2000,
+          "successful_cancellations": 3000,
+          "successful_commands": 10000
+        },
+        "final_resting_orders": 1460,
+        "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+        "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+        "invariants_passed": true,
+        "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+        "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3"
+      }
+    }
+  ],
+  "status": "complete"
+}

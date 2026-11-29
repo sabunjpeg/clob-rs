@@ -1,0 +1,12 @@
+{
+  "seeds": [41, 43, 47, 53, 59, 61],
+  "order_seed": 41001,
+  "commands": 10000,
+  "batch_size": 64,
+  "profiles": {
+    "balanced": [256, 50, 30, 20],
+    "cancel-heavy": [4096, 35, 60, 5],
+    "aggressive": [4096, 30, 20, 50],
+    "cancel-surge": [10000, 10, 85, 5]
+  }
+}

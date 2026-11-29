@@ -1,0 +1,6 @@
+     Running tests/raptorcast.rs (target/debug/deps/raptorcast-070073b28d3fcd57)
+
+running 1 test
+test raptorcast_smoke_four_nodes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s

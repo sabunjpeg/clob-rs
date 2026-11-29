@@ -1,0 +1,25 @@
+{
+  "panel": "calibration",
+  "estimates_blocks_s": {},
+  "rates": [],
+  "trials": [
+    {
+      "mode": "gated",
+      "seed": 701,
+      "rate": 64,
+      "heights": 48,
+      "restart": false,
+      "input": "701-48-32",
+      "key": "701-64-gated"
+    },
+    {
+      "mode": "overlap",
+      "seed": 701,
+      "rate": 64,
+      "heights": 48,
+      "restart": false,
+      "input": "701-48-32",
+      "key": "701-64-overlap"
+    }
+  ]
+}

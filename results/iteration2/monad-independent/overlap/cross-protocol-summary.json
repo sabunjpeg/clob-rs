@@ -1,0 +1,109 @@
+{
+  "repo_revision": "3141ed90b4fc2a8ef5d6f4fe042c42e0b4bdf613",
+  "policy_executable_sha256": "49022872c7bb6960e9d641d541095a3fb4b36fe6e66cd2e2b4e06bdf546d7c78",
+  "oracle_sha256": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "quic_oracle_sha256": "08c4dc554b8b427b09b5fb4d395f4096bd1e9188aa6ec98b02e9cdc269a1f763",
+  "seed": 347,
+  "payloads": 18,
+  "commands": 144,
+  "checked_heights_including_genesis": 22,
+  "matched_quic_witnesses": {
+    "0": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "events_sha256": "c1534cf4ca03c7fa02b2fd72001847e30571ae9e5bebea4ac92b25222ef1c2ef"
+    },
+    "1": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "events_sha256": "21c01ac09875bbef19fb9b761e335bcc2a5b71f882adf9049d46294e2f63b5f7"
+    },
+    "2": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "events_sha256": "d1b9b3beb28d4a49dab936530dcc2c7411ac589f9f0bb82ba8d8c04c5cc5d18c"
+    },
+    "3": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "events_sha256": "35fd99176e3269252254c559fa34168e2a1ecb9c23ec2d1fd535c452711b3a91"
+    }
+  },
+  "state": "0x03ee4bb654a491880c4fdf02322e015a6df5259aacd7cd5111cfa099b90309de",
+  "all_receipts": "0x1e7f345a4de5773644eb54e48a799bc355888130427c9639728667a4c100bff2",
+  "mismatch_controls": 57,
+  "unavailable_controls": 19
+}

@@ -1,0 +1,141 @@
+{
+  "phase": "finite cloud load sweep",
+  "commands": 131072,
+  "calibration_sha256": "ae7fcfbdd8964de877b22a9c8853fed1e372738a1edb8c201ead7420572f889e",
+  "pilot_commands_per_s": {
+    "evm": 45620.10641591498,
+    "native": 2909937.1004059287
+  },
+  "seeds": [
+    7,
+    41,
+    109
+  ],
+  "rate_levels": {
+    "evm": [
+      22800,
+      38800,
+      57000
+    ],
+    "native": [
+      38800,
+      1455000,
+      2473000,
+      3637000
+    ]
+  },
+  "order_seed": 20261129,
+  "criteria": {
+    "completion_by_horizon_min": 0.99,
+    "scheduled_p95_ns_max": 20000000,
+    "late_minus_early_mean_backlog_max_commands": 64,
+    "actual_admission_by_horizon_min": 0.99
+  },
+  "cells": [
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 22800
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 38800
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 2473000
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 38800
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 3637000
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 1455000
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 38800
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 22800
+    },
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 57000
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 3637000
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 38800
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 57000
+    },
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 38800
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 1455000
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 1455000
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 2473000
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 38800
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 2473000
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 57000
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 3637000
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 22800
+    }
+  ]
+}

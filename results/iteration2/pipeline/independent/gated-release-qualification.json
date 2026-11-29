@@ -1,0 +1,79 @@
+{
+  "mode": "gated",
+  "public_roster_sha256": "1d5f876121cf4710a741afdfbb78d3fef6e23ad5e9bb23fa52ba3e62df559748",
+  "reconstructed_application_heights": 18,
+  "post_stop_newly_released_verified_height": 8,
+  "distinct_aggregate_signatures_verified": 25,
+  "missing_body_events": 1,
+  "wrong_body_events": 1,
+  "nodes": [
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 30,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 23,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 22,
+      "qc_tip": 23,
+      "direct_commit_witnesses": 17,
+      "non_genesis_history_qcs": 23,
+      "application_events": {
+        "ordered": 22,
+        "executed": 24,
+        "verified": 19
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 22,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 2
+      }
+    }
+  ]
+}

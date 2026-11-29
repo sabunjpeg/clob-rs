@@ -1,0 +1,101 @@
+{
+  "original_status": "failed",
+  "original_error": "TimeoutError(\"failed phase three_verified_9_while_down; observed [('verified', 6), ('executed', 12), ('executed', 13), ('ordered', 10), ('verified', 7), ('ordered', 11), ('verified', 8), ('executed', 14)]\")",
+  "reached_phases": [
+    {
+      "name": "missing_body_observed",
+      "mono_ns": 5711745247849
+    },
+    {
+      "name": "wrong_digest_observed",
+      "mono_ns": 5711748859741
+    },
+    {
+      "name": "four_verified_2",
+      "mono_ns": 5713142651496
+    },
+    {
+      "name": "validator_3_killed",
+      "mono_ns": 5713143903492
+    }
+  ],
+  "mode": "gated",
+  "observed_verified_tip_by_node": [
+    8,
+    8,
+    8,
+    2
+  ],
+  "nodes": [
+    {
+      "commit_height": 11,
+      "qc_tip": 13,
+      "direct_commit_witnesses": 9,
+      "non_genesis_history_qcs": 13,
+      "application_events": {
+        "ordered": 11,
+        "executed": 14,
+        "verified": 8
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 55,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 11,
+      "qc_tip": 13,
+      "direct_commit_witnesses": 9,
+      "non_genesis_history_qcs": 13,
+      "application_events": {
+        "ordered": 11,
+        "executed": 14,
+        "verified": 8
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 55,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 11,
+      "qc_tip": 13,
+      "direct_commit_witnesses": 9,
+      "non_genesis_history_qcs": 13,
+      "application_events": {
+        "ordered": 11,
+        "executed": 14,
+        "verified": 8
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 55,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 5,
+      "qc_tip": 6,
+      "direct_commit_witnesses": 5,
+      "non_genesis_history_qcs": 6,
+      "application_events": {
+        "ordered": 5,
+        "executed": 7,
+        "verified": 2
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 7,
+        "before_current_execution": 0,
+        "max_outstanding": 1,
+        "reconstructed_process_histories": 1
+      }
+    }
+  ],
+  "public_roster_sha256": "5c26d84da2c43301b5c94a243339da3e411420d82809dd094ac766ff97b4d5a1",
+  "distinct_aggregate_signatures_verified": 13
+}

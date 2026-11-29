@@ -1,0 +1,44 @@
+{
+  "phase": "post-sweep lower EVM bracket",
+  "commands": 131072,
+  "calibration_sha256": "ae7fcfbdd8964de877b22a9c8853fed1e372738a1edb8c201ead7420572f889e",
+  "pilot_commands_per_s": {
+    "evm": 45620.10641591498,
+    "native": 2909937.1004059287
+  },
+  "seeds": [
+    7,
+    41,
+    109
+  ],
+  "rate_levels": {
+    "evm": [
+      11400
+    ]
+  },
+  "criteria": {
+    "completion_by_horizon_min": 0.99,
+    "scheduled_p95_ns_max": 20000000,
+    "late_minus_early_mean_backlog_max_commands": 64,
+    "actual_admission_by_horizon_min": 0.99
+  },
+  "cells": [
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 11400
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 11400
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 11400
+    }
+  ],
+  "reason": "All three seeds passed at no EVM level in the original sweep. Test one half of the original lowest offer using the same criteria, three seeds and trace generator; retain the original results.",
+  "original_sweep_source": "52b6d81f65ce29fc65cc35a9f4aeb664f893f6ab"
+}

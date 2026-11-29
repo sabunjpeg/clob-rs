@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "mode": "measure",
+  "source": "39f729d987c9cf33a2eaa114e9e207feeae5f7ba",
+  "dirty": false,
+  "original_data_sha256": "9897b5249b51a7a8e027e35914ef6fe3586a48ea0011080b8f213d2dbf8fa5fc",
+  "order_seed": 20261130,
+  "binary_sha256": "7c769cfdc663c8d85811a3aa57c38a4935dd19f3e8fced52737feab1b5686022",
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "started_unix_s": 1795961890.4235437,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "kernel": "6.18.57",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "python": "3.12.14",
+  "arguments": [
+    "measure",
+    "/workspace/scratch/reviewer/dsr2-ablation-repeat"
+  ],
+  "planned_rows": 1680,
+  "finished_unix_s": 1795961961.8537364
+}

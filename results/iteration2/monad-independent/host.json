@@ -1,0 +1,61 @@
+{
+  "kernel": "6.18.57",
+  "machine": "x86_64",
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "required_settings": {
+    "/sys/fs/cgroup/cpu.max": {
+      "value": "400000 100000",
+      "writable": false
+    },
+    "/sys/fs/cgroup/memory.max": {
+      "value": "17179869184",
+      "writable": false
+    },
+    "/sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages": {
+      "value": "0",
+      "writable": false
+    },
+    "/sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages": {
+      "value": "0",
+      "writable": false
+    },
+    "/proc/sys/net/core/rmem_max": {
+      "value": "4194304",
+      "writable": false
+    },
+    "/proc/sys/net/core/rmem_default": {
+      "value": "212992",
+      "writable": false
+    },
+    "/proc/sys/net/core/wmem_max": {
+      "value": "4194304",
+      "writable": false
+    },
+    "/proc/sys/net/core/wmem_default": {
+      "value": "212992",
+      "writable": false
+    }
+  },
+  "io_uring_setup": {
+    "created": false,
+    "errno": 1,
+    "name": "EPERM",
+    "message": "Operation not permitted"
+  },
+  "hugetlbfs": false,
+  "devices_visible": [],
+  "workspace_free_bytes": 42829766656,
+  "compiler_tools": {
+    "gcc-15": null,
+    "g++-15": null,
+    "clang-19": null,
+    "cmake": null,
+    "liburing-config": null
+  }
+}

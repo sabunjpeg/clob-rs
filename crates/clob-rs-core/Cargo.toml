@@ -1,0 +1,17 @@
+[package]
+name = "clob-rs-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rayon = { version = "=1.11.0", optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+proptest = "=1.9.0"
+
+[features]
+projection-profile = []
+partition-experiment = ["dep:rayon"]

@@ -1,0 +1,24 @@
+{
+  "source": "39f729d987c9cf33a2eaa114e9e207feeae5f7ba",
+  "dirty": false,
+  "binary_sha256": "f0082911d78284a163406a65d9db40b87230dfd436dbeefadd08da62a66ba7eb",
+  "started_unix_s": 1795961961.9158852,
+  "clock": "allocator calls during the measured replay",
+  "requested_bytes": "cumulative including reallocations",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "cases": 90,
+  "args": [
+    "run",
+    "/workspace/scratch/dsr2-rq2-independent",
+    "/workspace/scratch/reviewer/dsr2-postalloc-repeat"
+  ],
+  "status": "complete",
+  "finished_unix_s": 1795961966.2877867
+}

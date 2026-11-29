@@ -1,0 +1,161 @@
+{
+  "argv": [
+    "target/release/clob-rs-bench",
+    "--config",
+    "experiments/edge-replay.json"
+  ],
+  "command": [
+    "cargo",
+    "run",
+    "--release",
+    "--locked",
+    "-p",
+    "clob-rs-bench",
+    "--",
+    "--config",
+    "experiments/edge-replay.json"
+  ],
+  "config": {
+    "repetitions": 3,
+    "trace": "../crates/clob-rs-workload/tests/fixtures/edge-v1.json",
+    "warmups": 1
+  },
+  "config_path": "experiments/edge-replay.json",
+  "config_sha256": "f5e64f7c205b8166bf23650b9ef8d5df6f327126ffed622a2cc1769f74de441d",
+  "environment": {
+    "architecture": "x86_64",
+    "available_cpus": 4,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max_bytes": "17179869184",
+    "cpu_affinity": "0-4",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "executable_sha256": "7b2c00b42964d47f5e797a302c4d111989cd1da0ea35dc50304bfbc2765f6ec6",
+    "git_dirty": false,
+    "git_revision": "6d0bf88a46dfe9b89612c8e2e3a94cc4a7a4c4f1",
+    "host_memory_total": "18440100 kB",
+    "kernel": "Linux 6.18.57",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "profile": "release",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "source_sha256": "c748bb7d8af5a2238b2a46bb4f60be647f2f5832334814ba27a0136fcf3dae69"
+  },
+  "format_version": 2,
+  "latency_samples": 0,
+  "measurement": "sequential in-memory execute + ordered receipt collection; preallocated outer receipt vector; includes engine/fill allocations; no per-operation clock",
+  "panel": "native-sequential-component",
+  "run_id": "1795956383792524732-12362",
+  "seeds": [
+    {
+      "initial_state_sha256": "f39fa96d3a90bff7fc9fa654a9eeb4e1cdc23ab90f7889daf0a5d17996ca9995",
+      "initialization_ns": 5408,
+      "policy": "stable-cancels-first/v1",
+      "runs": [
+        {
+          "accepted_commands_per_second": 4166666.666666667,
+          "attempted_commands_per_second": 12500000.000000002,
+          "counts": {
+            "accepted_placements": 1,
+            "attempted_commands": 6,
+            "completed_commands": 6,
+            "failed_cancellations": 2,
+            "filled_lots": 2,
+            "fills": 1,
+            "rejected_commands": 4,
+            "rejected_placements": 2,
+            "rejections_by_reason": {
+              "DuplicateId": 1,
+              "SelfTrade": 1,
+              "UnknownOrder": 2
+            },
+            "submitted_gtc": 2,
+            "submitted_ioc": 1,
+            "successful_cancellations": 1,
+            "successful_commands": 2
+          },
+          "elapsed_ns": 480,
+          "final_resting_orders": 0,
+          "final_state_sha256": "8d502c9ebd387b4d0ba1d243ab100666055f67534021581ef73e4eaab6fa8cda",
+          "initial_resting_orders": 2,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7bd8048ce10076267f3ba39400a57f92cfd51f8ea5dd36ee9fd0f0a7bcdeebf1",
+          "repetition": 1,
+          "verification_ns": 2564
+        },
+        {
+          "accepted_commands_per_second": 6250000.0,
+          "attempted_commands_per_second": 18750000.0,
+          "counts": {
+            "accepted_placements": 1,
+            "attempted_commands": 6,
+            "completed_commands": 6,
+            "failed_cancellations": 2,
+            "filled_lots": 2,
+            "fills": 1,
+            "rejected_commands": 4,
+            "rejected_placements": 2,
+            "rejections_by_reason": {
+              "DuplicateId": 1,
+              "SelfTrade": 1,
+              "UnknownOrder": 2
+            },
+            "submitted_gtc": 2,
+            "submitted_ioc": 1,
+            "successful_cancellations": 1,
+            "successful_commands": 2
+          },
+          "elapsed_ns": 320,
+          "final_resting_orders": 0,
+          "final_state_sha256": "8d502c9ebd387b4d0ba1d243ab100666055f67534021581ef73e4eaab6fa8cda",
+          "initial_resting_orders": 2,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7bd8048ce10076267f3ba39400a57f92cfd51f8ea5dd36ee9fd0f0a7bcdeebf1",
+          "repetition": 2,
+          "verification_ns": 3466
+        },
+        {
+          "accepted_commands_per_second": 8000000.0,
+          "attempted_commands_per_second": 24000000.0,
+          "counts": {
+            "accepted_placements": 1,
+            "attempted_commands": 6,
+            "completed_commands": 6,
+            "failed_cancellations": 2,
+            "filled_lots": 2,
+            "fills": 1,
+            "rejected_commands": 4,
+            "rejected_placements": 2,
+            "rejections_by_reason": {
+              "DuplicateId": 1,
+              "SelfTrade": 1,
+              "UnknownOrder": 2
+            },
+            "submitted_gtc": 2,
+            "submitted_ioc": 1,
+            "successful_cancellations": 1,
+            "successful_commands": 2
+          },
+          "elapsed_ns": 250,
+          "final_resting_orders": 0,
+          "final_state_sha256": "8d502c9ebd387b4d0ba1d243ab100666055f67534021581ef73e4eaab6fa8cda",
+          "initial_resting_orders": 2,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7bd8048ce10076267f3ba39400a57f92cfd51f8ea5dd36ee9fd0f0a7bcdeebf1",
+          "repetition": 3,
+          "verification_ns": 1913
+        }
+      ],
+      "seed": 0,
+      "summary": {
+        "measured_repetitions": 3,
+        "pooled_accepted_commands_per_second": 5714285.714285715,
+        "pooled_attempted_commands_per_second": 17142857.14285714,
+        "total_elapsed_ns": 1050
+      },
+      "trace": "trace-0.json",
+      "trace_sha256": "d7f73df56edf51fa41e79fd1a716198fd4ddf4958d6d4e61535c4e8564597180",
+      "untimed_warmups": 1
+    }
+  ],
+  "status": "complete"
+}

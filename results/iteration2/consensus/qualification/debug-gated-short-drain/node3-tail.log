@@ -1,0 +1,10 @@
+2026-11-29T14:14:59.737031Z  WARN example::protocol: slow gossip message processing remote=127.0.0.1:44074 elapsed=17.704968ms
+2026-11-29T14:14:59.741804Z  WARN example::protocol: failed to process gossip message error=Condition failed: `wish.inner > self.state.lock().view` (1 vs 1) remote=127.0.0.1:50383
+2026-11-29T14:14:59.741845Z  WARN example::protocol: failed to process gossip message error=Condition failed: `timeout.inner > self.state.lock().view` (1 vs 1) remote=127.0.0.1:50383
+2026-11-29T14:15:00.336721Z  WARN example::protocol: slow gossip message processing remote=127.0.0.1:37614 elapsed=91.11365ms
+2026-11-29T14:15:00.353708Z  WARN example::protocol: failed to validate own message error=votes for view 1 were already aggregated
+2026-11-29T14:15:00.737817Z  WARN example::protocol: slow gossip message processing remote=127.0.0.1:44074 elapsed=90.079201ms
+2026-11-29T14:15:00.936809Z  WARN example::protocol: slow gossip message processing remote=127.0.0.1:50383 elapsed=90.110417ms
+2026-11-29T14:15:01.144173Z  WARN example::protocol: slow gossip message processing remote=127.0.0.1:37614 elapsed=92.625456ms
+2026-11-29T14:15:01.158920Z  WARN example::protocol: failed to validate own message error=votes for view 5 were already aggregated
+2026-11-29T14:15:01.538007Z  WARN example::protocol: slow gossip message processing remote=127.0.0.1:44074 elapsed=93.457383ms

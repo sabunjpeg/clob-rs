@@ -1,0 +1,21 @@
+# Sequential spot transition v1
+
+The engine receives prevalidated commands for market 1. The owner is the admitted account identity. One base unit (asset 1) is one lot. A price tick is one unit of quote (asset 2) per lot. Quantities, prices, balances, client order IDs and priority numbers are unsigned 64-bit integers. Each asset's total genesis supply must fit this width. Accounts are fixed at genesis. There are no fees, deposits, withdrawals, clocks or signatures in this component.
+
+## Admission and settlement
+
+A placement checks the owner exists, the ID has never been accepted, and price and quantity are positive, in that order. A buy checks its full limit times original quantity for overflow before checking available quote. A sell needs its original quantity in available base. A marketable order walks best price first, then ascending resting sequence. A limit is inclusive. The maker sets the execution price. If any fill on this path would hit the owner's own order, the whole placement rejects, including earlier prospective fills. A self order beyond the incoming quantity or limit has no effect.
+
+Reserve the full placement at entry by moving available funds into reserved funds. For each fill, debit the buyer's reserved quote at its own limit, credit the seller's available quote at maker price, and credit the difference back to the buyer's available quote. Move the filled lots from seller reserved base to buyer available base. A price improvement occurs only for a taking buyer. The remaining reservation equals limit times remaining lots for a buy, or remaining lots for a sell. A GTC residual rests. An IOC residual expires and releases exactly that remaining reservation. A fully filled, cancelled or expired placement permanently consumes its ID. Rejected IDs can be retried.
+
+Only a new resting residual takes a sequence, starting at zero in execution order. The next sequence must be representable or the entire command rejects. A partially filled maker keeps its original sequence. A cancel checks for a live ID first, then checks its owner, and releases its full remaining reservation. Unknown, filled, expired and already cancelled IDs all return UnknownOrder. Every business rejection leaves the complete exchange state unchanged.
+
+## Ordering and interchange
+
+Each declared batch executes its cancels in submission order, then its placements in submission order. For a fresh ID, a cancel paired with its placement in the same batch returns UnknownOrder. The trace file stores batches in canonical execution order. A receipt carries the zero-based absolute position supplied by replay, the command's order ID, and either a rejection reason, a cancellation, or an accepted placement with ordered fills and rested/expired quantities. Fills identify maker and taker via maker ID and the enclosing receipt's ID. The trace supplies the submitted quantity, side and owner.
+
+Version 1 canonical bytes are compact UTF-8 serde_json output, no trailing newline. Struct fields have declaration order, enum labels are case-sensitive, integers use unsigned decimal. Snapshot fields encode the schema version, market and scale constants, initial supplies, next sequence, accounts sorted by ID, live orders sorted by ID (including sequence) and all consumed IDs sorted numerically. Receipts form an array in canonical execution order. SHA-256 digests are lowercase hex over those bytes. The workload stores genesis balances and the ordered GTC placements that construct the initial book, sufficient to reconstruct the initial snapshot in another runtime.
+
+## Implementation decisions
+
+Keep two price/time indexes and an ID lookup for live orders. Plan only the incoming order's matched prefix before mutating anything. This avoids a per-command clone of the growing book and ID history, and gives self-trade rejection a single atomic boundary. Once funding, matching and sequence capacity pass preflight, the commit has no fallible business checks. Total-supply bounds and the full reservation bound each individual settlement transfer. Arithmetic in the commit is still checked. The untimed verifier recomputes total supplies and expected reservations from live orders, and cross-checks both price/time indexes.

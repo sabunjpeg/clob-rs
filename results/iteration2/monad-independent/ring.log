@@ -1,0 +1,1 @@
+io_uring_setup(entries=2,flags=0) errno=1 Operation not permitted

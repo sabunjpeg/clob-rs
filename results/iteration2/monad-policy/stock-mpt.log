@@ -1,0 +1,24 @@
+
+      0x55de2cd82bd4
+      0x55de2cd82c35
+      0x55de2cd82a6b
+      0x55de2cdc7a2c
+      0x55de2cd30e6b
+      0x55de2cd1e7e4
+      0x7f7d7e0dc355
+      0x7f7d7e0dc478
+      0x55de2cd29e25
+
+   Attempting async signal unsafe human readable stacktrace (this may hang):
+      0x55de2cd82bd4: 
+      0x55de2cd82c35: 
+      0x55de2cd82a6b: 
+      0x55de2cdc7a2c: 
+      0x55de2cd30e6b: 
+      0x55de2cd1e7e4: 
+      0x7f7d7e0dc355: __libc_start_call_main
+      0x7f7d7e0dc478: __libc_start_main
+      0x55de2cd29e25: 
+monad-mpt: /usr/src/monad/category/core/io/ring.cpp:45: monad::io::Ring::Ring(const monad::io::RingConfig&): Assertion 'result == 0' failed.
+assertion failure message: io_uring_queue_init_params failed: Operation not permitted (1)
+

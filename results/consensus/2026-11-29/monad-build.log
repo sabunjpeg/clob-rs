@@ -1,0 +1,18 @@
+error: failed to run custom build command for `monad-cxx v0.1.0 (/tmp/clob-protocol-probe/monad-bft/monad-execution/rust/crates/monad-cxx)`
+
+Caused by:
+  process didn't exit successfully: `/tmp/clob-protocol-probe/monad-bft/target/debug/build/monad-cxx-c5a16856cebcde7c/build-script-build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-env-changed=TRIEDB_TARGET
+  cargo:rerun-if-env-changed=TARGET
+  cargo:rerun-if-env-changed=BINDGEN_EXTRA_CLANG_ARGS_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=BINDGEN_EXTRA_CLANG_ARGS_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=BINDGEN_EXTRA_CLANG_ARGS
+  cargo:rerun-if-changed=wrapper.h
+
+  --- stderr
+  /tmp/clob-protocol-probe/monad-bft/monad-execution/category/core/log_ffi.h:32:10: fatal error: 'stddef.h' file not found
+
+  thread 'main' (28053) panicked at monad-execution/rust/crates/monad-build/src/bindgen.rs:122:43:
+  Unable to generate bindings: ClangDiagnostic("/tmp/clob-protocol-probe/monad-bft/monad-execution/category/core/log_ffi.h:32:10: fatal error: 'stddef.h' file not found\n")
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
