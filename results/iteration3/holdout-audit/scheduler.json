@@ -1,0 +1,65 @@
+{
+  "held_out_seeds": [
+    1009,
+    1013,
+    1019
+  ],
+  "checked_release_binary_sha256": "44fe200dfb3761f8eb2b90cad57982a1485f8b50d0ded889119f5f4a65aa8a0d",
+  "cases": [
+    {
+      "scenario": "uniform",
+      "seed": 1009,
+      "independently_checked_commands": 1536,
+      "trace_sha256": "6cb04413900ffa5f75ac6ba9942a0a79977fcf2c95eb4470d233243497fbdc42",
+      "state_sha256": "d6da68ace06f8530bdc93c63bb1ca216623f158175df8f89aa38db80f4c7fce8",
+      "receipts_sha256": "92cdbbdea4d1a5408a0135944f72b0e7095927e96ba4558655d4ed8327cf94a6"
+    },
+    {
+      "scenario": "uniform",
+      "seed": 1013,
+      "independently_checked_commands": 1536,
+      "trace_sha256": "228a85f51438f268292da4a339cac468f869f3973fc584fd408309780969ae90",
+      "state_sha256": "ea6cc4a4d21bb3b1d2654ae0a96e9525a0b3827846f23c7b10f67309c928e930",
+      "receipts_sha256": "ee22845712a354e10b6a30f19b15477b4c1fdf31c21ff8a08c86314b5b33dfd7"
+    },
+    {
+      "scenario": "uniform",
+      "seed": 1019,
+      "independently_checked_commands": 1536,
+      "trace_sha256": "34cbc7f8b17c4c91498ef519d93c44c988a0928f94a3ea95bc68aad9785701ca",
+      "state_sha256": "27c410ddb83693bc1146160829f918d4469977c1cb41d6937792a471400c12ab",
+      "receipts_sha256": "19f51e5c55c36115603d99c63b1bb1f2b042ed2142ee0a197426178d5cb5a583"
+    },
+    {
+      "scenario": "hot",
+      "seed": 1009,
+      "independently_checked_commands": 1536,
+      "trace_sha256": "04795d5d8a2b01669771f7a73f76df43c4ad65f40b8f48b951f0990bd5be5a3d",
+      "state_sha256": "d790045e0f41afb5dea71a6ca5bbe3546fff1f4c7dc170e9117959d4e2069d7e",
+      "receipts_sha256": "e3422b17e481d0d669e1bab4327898b24bc75585bb1304e5b7ee3ad39afb0b17"
+    },
+    {
+      "scenario": "hot",
+      "seed": 1013,
+      "independently_checked_commands": 1536,
+      "trace_sha256": "a112c63eccb22feed6808d747d60216ecbffe85070bcdaaea3c7ce1e63637475",
+      "state_sha256": "a9723d497265b14aee5d9965f2e31944e48c86c5c507493b2a6344bef008125f",
+      "receipts_sha256": "a0ee24f3e5fef21069c6488c4df9064026193981a9b34c3d7e1c3db1bd223f1d"
+    },
+    {
+      "scenario": "hot",
+      "seed": 1019,
+      "independently_checked_commands": 1536,
+      "trace_sha256": "dee658f665b1a649e95394d2bce10d8b3e182c3a7732e75b1226c18fb1befbaf",
+      "state_sha256": "5953bc9a23cb6f55fb375c122cb53c6085df4f0a250ad04f4b70ef9789e7a6ca",
+      "receipts_sha256": "2ca5d1639a2130fddcb3c3b2c8060c473cc291df22d2204564f95ae26adb1e3d"
+    }
+  ],
+  "exact_cells": 42,
+  "timed_cells_checked": 84,
+  "paired_contrasts": 12,
+  "individual_seed_ratios": 36,
+  "new_measurements": "correctness replay only",
+  "raw_timing_sha256": "1ac38b1b49a31653bdc72b83e1707d08da382e7a8644c5ed6ac2a5ce6ce67507",
+  "reproduced_csv_sha256": "bb6e3fbcd79963371788fca69b49e0b38b76843f147e332055255a004a9cb55f"
+}
