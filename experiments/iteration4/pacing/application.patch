@@ -8,9 +8,7 @@
  use std::{
      path::Path,
      sync::{Arc, Mutex},
-@@ -190,15 +193,18 @@
- }
- 
+@@ -192,13 +195,16 @@
  pub struct App {
 +    chain: Chain,
      policy: Policy,
