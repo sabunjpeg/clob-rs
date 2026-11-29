@@ -27,3 +27,27 @@ A and B can differ in execution placement while holding the signed IDs and confi
 ## Independent executable reference
 
 `python3 -B experiments/consensus/test_delayed.py` checks the reference header encoding, per-height receipt hashes against the archived native record, full-width settlement, empty drain blocks and the requirement for locally ordered execution and its ordered anchor. For a retained validator input directory, use `python3 -B experiments/consensus/verify_delayed.py APP --through H --events NODE0.jsonl NODE1.jsonl NODE2.jsonl NODE3.jsonl`. The Python CLOB model independently scans live orders, derives reservations from total wealth and recomputes the full state and per-height receipts. It derives IDs from the raw manifest and batch bytes. The optional local-event checks verify the semantics of trusted telemetry; signed consensus evidence is checked separately.
+
+For a completed A/B trial, `verify_trial.py` reads the retained public roster, four SQLite backups, raw observation stream, quorum table and externally released manifest/bodies. It checks ancestry, per-height native-compatible state/receipt roots, three-validator vote quorums, the signed parent/child pair recorded for each direct commit, the durable cursor, local ordering/confirmation causality and independently calculated scheduled-offer percentiles. The separate verifier uses the pinned `blst` library to check every distinct aggregate against the validator vote domain and its actual bitmap-selected public keys. Validator selection trusts the four experiment-generated public keys. The checks establish that evidence survived the run. They do not establish the time of public availability of a transferable proof.
+
+```sh
+cargo build --release --locked -j1 --manifest-path experiments/consensus/vote-check/Cargo.toml
+python3 -B experiments/consensus/verify_trial.py TRIAL PREPARED_INPUTS \
+  experiments/consensus/vote-check/target/release/clob-vote-check
+CLOB_REVIEW_EVALUATOR=/absolute/path/libclob_pipeline_eval.so \
+  python3 -B experiments/consensus/test_delayed.py
+```
+
+The independent debug qualification checked 23 distinct aggregate signatures for gated execution and 26 for overlap. All four replicas verified each of 18 data heights. The controller released heights 8–16 after validator 3 stopped. Three survivors confirmed height 8 while it was down, it recovered and confirmed height 8, and only then did the controller release heights 17–18. Full shutdown logs contained 0/104 gated votes and 91/114 overlap votes preceding current execution, with maximum outstanding counts of one and three respectively. The live overlap observer ended one vote earlier. The [first failed run](../results/iteration2/pipeline/independent/failed-debug-qualification.json) reached verified heights 8/8/8/2 and could not satisfy its original height-9 outage criterion. Its retained history verified 13 distinct aggregate signatures. These process-qualification runs used an injected executor wait and supply correctness evidence only. [Gated audit](../results/iteration2/pipeline/independent/gated-debug-qualification.json) · [Overlap audit](../results/iteration2/pipeline/independent/overlap-debug-qualification.json)
+
+The optimized validator subsequently passed the same release and restart checks. All four replicas confirmed heights 1–18 in each mode. The gated archive contained 25 distinct valid aggregate signatures and 0/110 votes before execution. The overlap archive contained 24 distinct valid aggregate signatures and 87/109 votes before execution. The complete logs again bounded outstanding work at one and three heights. An offline integrity control accepted an original aggregate and rejected both a changed parent ID and a two-member signer bitmap. [Gated release audit](../results/iteration2/pipeline/independent/gated-release-qualification.json) · [Overlap release audit](../results/iteration2/pipeline/independent/overlap-release-qualification.json)
+
+The final audit requires exactly three distinct signers, reconstructs each process's admitted, executed and ordered heights from raw events, and compares those frontiers to every vote and queue counter. Each local event also respects its validator's release bound. All 20 original scheduled trials passed these evidence checks, including both interrupted runs. The independent checks verified 19,627 distinct per-trial aggregate signatures and reproduced the published local and observed quorum percentiles, verified throughput, backlog and recovery calculations. [Primary audit](../results/iteration2/pipeline/independent/primary-audit.json)
+
+To repeat the full numerical and signature audit, regenerate panel inputs with the frozen matrix runner's `--prepare-only` option and run the following from the repository root. The output path must be new.
+
+```sh
+python3 -B experiments/consensus/verify_panel.py PANEL_DIR PREPARED_INPUTS \
+  experiments/consensus/vote-check/target/release/clob-vote-check \
+  experiments/iteration2/pipeline/analyze.py OUTPUT.json
+```

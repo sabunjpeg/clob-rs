@@ -1,0 +1,79 @@
+{
+  "mode": "overlap",
+  "public_roster_sha256": "6825c89cf6081fdd75da74e82eed088dc29bb09c2ab226ed76a604f1120367a4",
+  "reconstructed_application_heights": 18,
+  "post_stop_newly_released_verified_height": 8,
+  "distinct_aggregate_signatures_verified": 24,
+  "missing_body_events": 1,
+  "wrong_body_events": 1,
+  "nodes": [
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 20,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 23,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 20,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 23,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 14,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 21,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 29,
+        "before_current_execution": 23,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 21,
+      "qc_tip": 22,
+      "direct_commit_witnesses": 16,
+      "non_genesis_history_qcs": 22,
+      "application_events": {
+        "ordered": 21,
+        "executed": 20,
+        "verified": 18
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 22,
+        "before_current_execution": 18,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 2
+      }
+    }
+  ]
+}
