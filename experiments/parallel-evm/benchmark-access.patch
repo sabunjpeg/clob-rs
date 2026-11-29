@@ -1,0 +1,28 @@
+diff --git a/crates/pevm/Cargo.toml b/crates/pevm/Cargo.toml
+index 0904f95..69844ab 100644
+--- a/crates/pevm/Cargo.toml
++++ b/crates/pevm/Cargo.toml
+@@ -11,6 +11,7 @@ rpc-storage = ["dep:alloy-transport", "dep:reqwest", "dep:tokio"]
+ global-alloc = ["dep:rpmalloc", "dep:snmalloc-rs", "dep:tikv-jemallocator"]
+
+ [dependencies]
++serde_json.workspace = true
+ alloy-consensus.workspace = true
+ alloy-primitives.workspace = true
+ alloy-provider.workspace = true
+diff --git a/crates/pevm/src/storage/in_memory.rs b/crates/pevm/src/storage/in_memory.rs
+index 1bdc9f1..56f1a33 100644
+--- a/crates/pevm/src/storage/in_memory.rs
++++ b/crates/pevm/src/storage/in_memory.rs
+@@ -16,6 +16,11 @@ pub struct InMemoryStorage {
+ }
+
+ impl InMemoryStorage {
++    /// Expose the owned state for applying per-block changes in the replay driver.
++    pub fn accounts_mut(&mut self) -> &mut ChainState {
++        &mut self.accounts
++    }
++
+     /// Construct a new [`InMemoryStorage`]
+     pub const fn new(
+         accounts: ChainState,
