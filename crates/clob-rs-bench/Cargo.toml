@@ -1,0 +1,10 @@
+[package]
+name = "clob-rs-bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clob-rs-core = { path = "../clob-rs-core" }
+clob-rs-workload = { path = "../clob-rs-workload" }
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,11 @@
+{
+  "seeds": [41],
+  "warmups": 1,
+  "repetitions": 3,
+  "profile": {
+    "operations": 10000,
+    "batch_size": 64,
+    "initial_book_size": 256,
+    "mix_percent": {"passive": 50, "cancel": 30, "aggressive": 20}
+  }
+}
