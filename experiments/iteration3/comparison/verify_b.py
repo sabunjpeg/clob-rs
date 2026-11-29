@@ -172,6 +172,7 @@ def main():
     p.add_argument("out",type=Path)
     args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
+    indexed = {}
     if args.panel=="diagnostics":
         jobs=[(p.parent.name,p.parent,args.inputs) for p in sorted(args.raw.glob("*/diagnostic.json"))
               if read(p)["arm"]=="B"]
@@ -179,13 +180,24 @@ def main():
     else:
         plan=read(args.raw/"plan.json")
         checked(plan["panel"]==args.panel,"incorrect B panel")
-        jobs=[(t["key"],args.raw/t["key"],args.inputs/t["input"]) for t in plan["trials"] if t["arm"]=="B"]
+        indexed={t["key"]:t for t in plan["trials"] if t["arm"]=="B"}
+        expected={"calibration":1,"primary":10,"repeat":4}[args.panel]
+        checked(len(indexed)==expected,"missing or duplicate B trial in declared plan")
+        jobs=[(k,args.raw/k,args.inputs/t["input"]) for k,t in indexed.items()]
     for key,trial,inputs in jobs:
         if args.panel=="diagnostics":d=diagnostic(trial,inputs,args.verifier.resolve())
         else:
             report=read(trial/"run.json")
-            checked(report["panel"]=="RQ3B" and report["mode"]=="overlap" and report["input"]==read(inputs/"config.json"),
-                    "B metadata differs from prepared workload")
+            t=indexed[key]
+            checked(report["panel"]=="RQ3B" and report["mode"]=="overlap" and report["input"]==read(inputs/"config.json")
+                    and report["input"]["heights"]==t["heights"] and report["input"]["seed"]==t["seed"]
+                    and report["input"]["batch_size"]==32 and report["offered_blocks_s"]==t["rate"]
+                    and report["prelude"]==8 and report["restart"]==t["restart"]
+                    and report["upstream_revision"]=="9c0694bae302c062609e425436fad4cf710b7fd7"
+                    and report["protocol_revision"]=="98f3d051f91b5075a7014c20b77498763cb3bc94"
+                    and report["native_revision"]=="983f98599c75b209c4eacd75135cb140bd648dc7"
+                    and report.get("worker_delay_us",0)==0 and len(report["affinity"])==4,
+                    "B metadata differs from frozen protocol/workload")
             if report["status"]=="complete":
                 d=verify(trial,inputs,args.verifier.resolve())
             else:
