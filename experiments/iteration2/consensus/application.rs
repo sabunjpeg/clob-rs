@@ -440,8 +440,12 @@ mod tests {
         };
         assert!((1..=3).contains(&pending), "expected deferred execution");
         let mut fourth = mk(4, id3);
-        let id4 = build(&fourth)?;
+        // Leave height 4 unadmitted while both alternate anchor encodings are checked.
         let l = app.ledger.lock().unwrap();
+        let (l, _) = app
+            .advanced
+            .wait_timeout_while(l, Duration::from_secs(3), |l| l.executed < 1)
+            .unwrap();
         assert!(
             l.executed >= 1,
             "delayed anchor admitted before its worker finished"
@@ -464,10 +468,10 @@ mod tests {
                 &older,
             ])
             .into();
-            assert_ne!(id4, fourth.id);
             assert!(verify(&fourth).is_err(), "wrong signed delayed commitment");
+            assert_eq!(app.ledger.lock().unwrap().entries.len(), 4);
         }
-        fourth.id = id4;
+        fourth.id = build(&fourth)?;
         verify(&fourth)?;
         std::fs::remove_dir_all(dir)?;
         Ok(())

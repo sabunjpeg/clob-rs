@@ -249,7 +249,7 @@ index 5fcf6d6..2fe2853 100644
  mod crypto;
  pub mod pipelined;
 diff --git a/src/pipelined.rs b/src/pipelined.rs
-index 9258c7e..fff79e8 100644
+index 9258c7e..9ea7613 100644
 --- a/src/pipelined.rs
 +++ b/src/pipelined.rs
 @@ -162,6 +162,17 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
@@ -280,7 +280,7 @@ index 9258c7e..fff79e8 100644
  
          let mut state = self.state.lock();
          let last_cert: &Certificate<Vote> = state.chain.last_key_value().map(|(_, cert)| cert).unwrap();
-@@ -209,20 +221,20 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+@@ -209,20 +221,26 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
          tracing::debug!(propose = ?propose, "received propose");
          ensure!(propose.signer == self.participants.leader(propose.view));
          self.verify_one(Domain::Propose, &propose.inner, &propose.signature, propose.signer)?;
@@ -288,13 +288,6 @@ index 9258c7e..fff79e8 100644
 -            ensure!(propose.block.height == propose.lock.height + 1);
 -            ensure!(propose.block.prev == propose.lock.id);
 -            self.verify_certificate(Domain::Vote, &propose.lock.inner, &propose.lock.signature, &propose.lock.signers)?;
--        }
--        if propose.block.height > 2 {
--            ensure!(propose.lock.height == propose.commit.height + 1);
--            ensure!(propose.lock.block.prev == propose.commit.block.id);
--            if !self.state.lock().is_known_cert(&propose.commit) {
--                self.verify_certificate(Domain::Vote, &propose.commit.inner, &propose.commit.signature, &propose.commit.signers)?;
--            }
 +        ensure!(propose.block.height > 0 && propose.lock.height.checked_add(1) == Some(propose.block.height));
 +        ensure!(propose.block.prev == propose.lock.id);
 +        if propose.block.height == 1 {
@@ -303,9 +296,21 @@ index 9258c7e..fff79e8 100644
 +            ensure!(propose.commit.height.checked_add(1) == Some(propose.lock.height));
 +            ensure!(propose.lock.prev == propose.commit.id && propose.lock.view > propose.commit.view);
          }
+-        if propose.block.height > 2 {
+-            ensure!(propose.lock.height == propose.commit.height + 1);
+-            ensure!(propose.lock.block.prev == propose.commit.block.id);
+-            if !self.state.lock().is_known_cert(&propose.commit) {
+-                self.verify_certificate(Domain::Vote, &propose.commit.inner, &propose.commit.signature, &propose.commit.signers)?;
+-            }
++        ensure!(propose.view > propose.lock.view);
++        {
++            let state = self.state.lock();
++            let highest = state.chain.last_key_value().context("missing chain")?.1;
++            ensure!(propose.view == state.view.max(propose.lock.view + 1));
++            ensure!(propose.view > state.voted && propose.lock.view >= highest.view);
+         }
 -        
 -        let (commit, update) = {
-+        ensure!(propose.view > propose.lock.view);
 +        self.verify_app_certificate(&propose.commit)?;
 +        self.verify_app_certificate(&propose.lock)?;
 +        crate::application::verify(&propose.block)?;
@@ -314,7 +319,7 @@ index 9258c7e..fff79e8 100644
              let mut state = self.state.lock();
  
              if propose.lock.view + 1 > state.view {
-@@ -244,38 +256,27 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+@@ -244,38 +262,27 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
              } else {
                  None
              };
@@ -366,10 +371,15 @@ index 9258c7e..fff79e8 100644
          Ok(())
      }
  
-@@ -286,9 +287,11 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+@@ -286,9 +293,16 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
      pub(crate) fn on_vote(&self, vote: Signed<Vote>) -> Result<()> {
          ensure!(vote.view == self.state.lock().view);
          self.verify_one(Domain::Vote, &vote.inner, &vote.signature, vote.signer)?;
++        {
++            let state = self.state.lock();
++            let highest = state.chain.last_key_value().context("missing chain")?.1;
++            ensure!(vote.view == state.view && vote.prev == highest.id && vote.height == highest.height + 1);
++        }
 +        crate::application::verify(&vote.block)?;
  
          let votes = {
@@ -378,7 +388,7 @@ index 9258c7e..fff79e8 100644
  
              let last_cert = state.chain.last_key_value().map(|(_, cert)| cert).unwrap();
              ensure!(vote.block.height == last_cert.block.height + 1);
-@@ -318,10 +321,12 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+@@ -318,10 +332,12 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
                  signers: votes.signers().into(),
              };
              let mut state = self.state.lock();
@@ -392,7 +402,7 @@ index 9258c7e..fff79e8 100644
  
              tracing::debug!(
                  view=%cert.inner.view, height=%cert.height, 
-@@ -447,8 +452,14 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
+@@ -447,8 +463,14 @@ impl<EVENTS: Events, CRYPTO: crypto::Backend> Consensus<EVENTS, CRYPTO> {
      }
  
      #[tracing::instrument(skip(self))]
