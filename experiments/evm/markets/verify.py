@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 
+sys.dont_write_bytecode = True
 from adapter import prepare, snapshot, receipts
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -72,6 +73,11 @@ def main():
                     path = tmp / f"{scenario}-{seed}.json"
                     write_trace(path, scenario, seed)
                     raw["observations"].append({"input": path.name, **compare(path, contract, tmp)})
+            directed = json.loads((Path(__file__).parent / "shared-collateral.json").read_bytes())
+            for length in range(1, len(directed["batches"]) + 1):
+                path = tmp / f"shared-collateral-prefix-{length}.json"
+                path.write_text(json.dumps({**directed, "batches": directed["batches"][:length]}, separators=(",", ":")))
+                raw["observations"].append({"input": path.name, **compare(path, contract, tmp)})
             for path in args.extra:
                 raw["observations"].append({"input": path.name, **compare(path, contract, tmp)})
             raw["status"] = "complete"

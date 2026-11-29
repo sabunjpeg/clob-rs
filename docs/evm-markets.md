@@ -1,0 +1,12 @@
+# Four-book EVM differential replay
+
+The v2 Solar contract uses independent price-time heaps and priority counters for each book. The balances and consumed-ID map remain global. The order record carries its resting book, so a cancellation against another book receives `UnknownOrder` before the owner check. An order can spend proceeds or collateral released on any book in the same batch subject to global stable cancellation-first ordering. The admitted market index is checked by the adapter before execution. The artifact applies the v2 changes to the pinned v1 contract as a small source patch and compiles the resulting Solidity contract with the same Solar release, gas objective and Cancun target. The separate source path preserves v1 bytecode and historical measurements. [V2 specification](scheduling-model.md) · [Contract changes](../experiments/evm/markets/ExchangeV2.patch)
+
+```bash
+experiments/evm/markets/build.sh
+python3 -B experiments/evm/markets/verify.py target/evm-tools/v2/verification.json
+```
+
+The verifier uses an independently compiled native `clob-schedule replay ... seq 1` as the S02 reference and an embedded REVM 19.7.0 process for the contract. It sends the real deployment bytecode, verifies the deployed runtime, funds the accounts, applies the declared genesis commands and executes every measured call. It reads supply, every genesis account, each book's priority, and the used/live state of every ID in the trace. It compares the complete native/EVM market-tagged receipts and the full canonical final state as well as their hashes. Business reverts include the checked custom selector and rejection code. Unexpected VM halts, malformed events and projection mismatches stop the run. Getter calls inspect uncommitted REVM state and do not affect the sequence of admitted command transactions. These checks have no timing interpretation.
+
+The default sweep uses the identical five RQ2 workload profiles and six seeds (30 four-book traces). A two-book directed case additionally runs all seven batch prefixes from fresh genesis to exercise shared-fund overspending, wrong-book cancellation, global ID reuse, price-time priority, intra-batch funding release and late self-trade rollback. Further v2 JSON traces may be supplied with `--extra`. The shared Python codec accepts per-command EVM status, return data and validated trade events, permitting separate verification of the parallel client. The experiment represents four synthetic books trading a single pair of assets under one ledger.
