@@ -1,4 +1,5 @@
 mod exchange;
+mod load;
 use clob_rs_core::{
     Command, Engine, Funding, Outcome, Place, Receipt, Side, Tif, canonical_bytes, canonicalize,
     digest_bytes,
@@ -217,7 +218,7 @@ fn timed(trace: &Trace, code: &[u8], method: &str) -> Result<Value> {
 fn run() -> Result<Value> {
     let args: Vec<_> = env::args().skip(1).collect();
     match args.as_slice() {
-        [op, compiled, file] => {
+        [op, compiled, file, rest @ ..] => {
             let compiled = serde_json::from_slice(&fs::read(compiled).map_err(|e| e.to_string())?)
                 .map_err(|e| e.to_string())?;
             let code = creation_code(&compiled)?;
@@ -226,9 +227,15 @@ fn run() -> Result<Value> {
             if canonical_bytes(&trace) != bytes {
                 return Err("input differs from v1 canonical trace bytes".into());
             }
-            let mut value = match op.as_str() {
-                "verify" => verify(&trace, &code, trace.commands().count() <= 200)?,
-                "native" | "evm" => timed(&trace, &code, op)?,
+            let mut value = match (op.as_str(), rest) {
+                ("verify", []) => verify(&trace, &code, trace.commands().count() <= 200)?,
+                ("native" | "evm", []) => timed(&trace, &code, op)?,
+                ("load", [method, rate]) => load::run(
+                    &trace,
+                    &code,
+                    method,
+                    rate.parse().map_err(|_| "invalid offered rate")?,
+                )?,
                 _ => return Err("unknown operation".into()),
             };
             value["trace_sha256"] = json!(digest_bytes(&bytes));
@@ -246,6 +253,25 @@ fn main() -> Result<()> {
         && op == "edges"
     {
         let trace = seeded_edges(seed.parse().map_err(|_| "invalid seed")?)?;
+        return std::io::stdout()
+            .write_all(&canonical_bytes(&trace))
+            .map_err(|e| e.to_string());
+    }
+    if let [op, count, seed] = args.as_slice()
+        && op == "load-trace"
+    {
+        use clob_rs_workload::{Mix, Profile, generate};
+        let profile = Profile {
+            operations: count.parse().map_err(|_| "invalid count")?,
+            batch_size: 64,
+            initial_book_size: 4096,
+            mix_percent: Mix {
+                passive: 48,
+                cancel: 44,
+                aggressive: 8,
+            },
+        };
+        let trace = generate(&profile, seed.parse().map_err(|_| "invalid seed")?)?;
         return std::io::stdout()
             .write_all(&canonical_bytes(&trace))
             .map_err(|e| e.to_string());
