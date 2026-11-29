@@ -1,0 +1,28 @@
+{
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "eth_account": "0.13.7",
+  "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE",
+  "filled_heights": 18,
+  "members": [
+    {
+      "node": 0,
+      "finalized_carriers": 22,
+      "delayed_anchors": 20
+    },
+    {
+      "node": 1,
+      "finalized_carriers": 22,
+      "delayed_anchors": 20
+    },
+    {
+      "node": 2,
+      "finalized_carriers": 22,
+      "delayed_anchors": 20
+    },
+    {
+      "node": 3,
+      "finalized_carriers": 22,
+      "delayed_anchors": 20
+    }
+  ]
+}

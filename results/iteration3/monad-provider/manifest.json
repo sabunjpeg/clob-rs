@@ -1,0 +1,20 @@
+{
+  "implementation": "280c10b88f55e8320ac8af6f2192b048616c5bf1",
+  "checkout": "e6098dac4cc9a1f074a3b53d19bc7c45707ccf35",
+  "probe_binary_sha256": "553bda2e375ae540773e2c962282a158a3f59e4fb12e62de0a1af5cb203f677e",
+  "evaluator_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "journal_sha256": "76b031a9acc22c4e92be7cf398808a8a0e44cb3c006e76e012ffc8b33f8dd360",
+  "fixture_oracle_sha256": "08c4dc554b8b427b09b5fb4d395f4096bd1e9188aa6ec98b02e9cdc269a1f763",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "timing": "component correctness only",
+  "first_mode": "overlap with 250000us artificial work delay",
+  "restart_mode": "gated with zero artificial delay",
+  "event_source": "direct probe notifications; no protocol vote or certificate is claimed"
+}
