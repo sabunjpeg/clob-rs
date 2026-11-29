@@ -211,6 +211,33 @@ def compare_historical_stocks(rows):
         comparisons.append(comparison)
     return sorted(comparisons,key=lambda r:(r["seed"],r["arm"]))
 
+
+def check_repeat_metrics(rows, path):
+    """Check the repeat analyst's separate event-level reconstruction and signed archive identities."""
+    audit_rows = read(path)["trials"]
+    actual = {r["trial"]:r for r in rows if r["panel"]=="repeat"}
+    check(len(audit_rows)==len(actual)==8 and {a["key"] for a in audit_rows}==set(actual), "Independent repeat keys")
+    checks = []
+    for audit in audit_rows:
+        row = actual[audit["key"]]
+        fields = {k:(row[k],audit[k]) for k in ("panel","arm","seed","rate","status","condition","delta_ms")}
+        if row["status"] == audit["status"] == "complete":
+            check(audit["signature_check"]>0, f"Missing independent signature check for {row['trial']}")
+            keys = {"pace_ms":"vote_pace_ms","roster_sha256":"signed_roster_sha256","manifest":"manifest_sha256",
+                    "driver_sha":"consensus_driver","tail_verified_commands_s":"verified_commands_s","tail_verified_fills_s":"verified_fills_s",
+                    "tail_verified_blocks_s":"steady_verified_blocks_s","release_within_1s":"release_within_one_second",
+                    "pending_q1":"first_pending","pending_q4":"last_pending","finite_window_pass":"passed","drain_ms":"drain_ms",
+                    "admitted_unexecuted_peak":"peak_admitted_pending","votes_before_execution":"early_votes","votes":"votes","window_s":"measured_seconds"}
+            fields.update({k:(row[k],audit[v]) for k,v in keys.items()})
+            for stage, dist in audit["stages"].items():
+                name = "verified_observed" if stage=="observed_verified" else stage
+                fields.update({f"{name}_{q}_ms":(row[f"{name}_{q}_ms"],value) for q,value in dist.items()})
+        for field,(a,b) in fields.items():
+            same = math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-8) if isinstance(a,float) and isinstance(b,(int,float)) else a==b
+            check(same,f"Independent repeat {row['trial']} {field} differs: {a} versus {b}")
+        checks.append(dict(trial=row["trial"],condition=row["condition"],status=row["status"],checked_fields=len(fields)))
+    return checks
+
 def median(rows, field):
     values = [r[field] for r in rows if r.get(field) is not None]
     return statistics.median(values) if values else None
@@ -374,6 +401,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw",type=Path,required=True,help="Contains primary, repeat, capacity and profile panels")
     ap.add_argument("--audits",type=Path,help="Independent per-panel, per-trial signed report root")
+    ap.add_argument("--independent-metrics",type=Path,help="Separate eight-condition repeat reconstruction, including signed rosters")
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--no-figures",action="store_true")
     args=ap.parse_args()
@@ -384,7 +412,12 @@ def main():
     for name,data in (("trials",rows),("contrasts",pairs),("capacity",probes),
                       ("capacity-heights",points),("provisional-dispatch",dispatches),("stock-replication",historical)):
         bc["write_csv"](args.out/(name+".csv"),data)
-    (args.out/"summary.md").write_text(report(rows,pairs,probes,historical))
+    summary=report(rows,pairs,probes,historical)
+    if args.independent_metrics:
+        checks=check_repeat_metrics(rows,args.independent_metrics)
+        bc["write_csv"](args.out/"repeat-crosscheck.csv",checks)
+        summary+=f"\nThe separate event-level reduction of the eight repeat trials matched {sum(r['checked_fields'] for r in checks)} timing and provenance fields.\n"
+    (args.out/"summary.md").write_text(summary)
     if not args.no_figures:
         plot(rows,probes,args.out)
 
