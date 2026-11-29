@@ -24,7 +24,7 @@ Per-node JSON lines carry Linux monotonic nanoseconds. `admitted` records the nu
 
 ## Correctness qualification
 
-Generate the eighteen-height filled trace using the common controller. Run each mode in a fresh output directory. The script waits for missing bytes and a mismatched body digest to block progress, then releases the right bytes. It kills process 3 after all four independently verify block 2, waits for the three survivors to verify block 9 from newly released bytes, and restarts process 3 from its original disk. All four must verify every filled block through 18. Measured load uses the separately frozen controller plan.
+Generate the eighteen-height filled trace using the common controller. Run each mode in a fresh output directory. The script waits for missing bytes and a mismatched body digest to block progress, then releases the right bytes. It kills process 3 after all four independently verify block 2, waits for the three survivors to verify block 8 from newly released bytes, and restarts process 3 from its original disk. All four must verify every filled block through 18. Measured load uses the separately frozen controller plan.
 
 ```sh
 CONTROLLER=experiments/iteration2/pipeline
