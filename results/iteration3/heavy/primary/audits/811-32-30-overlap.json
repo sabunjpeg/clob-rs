@@ -1,0 +1,129 @@
+{
+  "mode": "overlap",
+  "input_sha256": "ecf966064c0bee399ab6d0e53ffa3f54d565f9c92f8614e58896e33d05132e89",
+  "public_roster_sha256": "155b692ccba06f681d23540fcbb16476b9e1453caecaa1abf6468e77cde9a721",
+  "declared_data_heights": 144,
+  "distinct_aggregate_signatures_verified": 148,
+  "confirmed_commands": 4608,
+  "confirmed_fills": 2304,
+  "nodes": [
+    {
+      "commit_height": 147,
+      "qc_tip": 148,
+      "direct_commit_witnesses": 147,
+      "non_genesis_history_qcs": 148,
+      "application_events": {
+        "ordered": 147,
+        "executed": 146,
+        "verified": 144
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 150,
+        "before_current_execution": 149,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 147,
+      "qc_tip": 148,
+      "direct_commit_witnesses": 147,
+      "non_genesis_history_qcs": 148,
+      "application_events": {
+        "ordered": 147,
+        "executed": 146,
+        "verified": 144
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 149,
+        "before_current_execution": 149,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 147,
+      "qc_tip": 148,
+      "direct_commit_witnesses": 147,
+      "non_genesis_history_qcs": 148,
+      "application_events": {
+        "ordered": 147,
+        "executed": 147,
+        "verified": 144
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 150,
+        "before_current_execution": 149,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    },
+    {
+      "commit_height": 147,
+      "qc_tip": 148,
+      "direct_commit_witnesses": 147,
+      "non_genesis_history_qcs": 148,
+      "application_events": {
+        "ordered": 147,
+        "executed": 147,
+        "verified": 144
+      },
+      "execution_and_votes": {
+        "vote_dispatches": 148,
+        "before_current_execution": 148,
+        "max_outstanding": 3,
+        "reconstructed_process_histories": 1
+      }
+    }
+  ],
+  "recovery": null,
+  "observation_metrics": {
+    "ordered": {
+      "on_time_heights": 84,
+      "scheduled_p50_ms": 700.432265,
+      "scheduled_p95_ms": 1291.656217,
+      "scheduled_p99_ms": 1353.112799
+    },
+    "executed": {
+      "on_time_heights": 83,
+      "scheduled_p50_ms": 724.431482,
+      "scheduled_p95_ms": 1311.525367,
+      "scheduled_p99_ms": 1362.38277
+    },
+    "verified": {
+      "on_time_heights": 81,
+      "scheduled_p50_ms": 800.176612,
+      "scheduled_p95_ms": 1389.485315,
+      "scheduled_p99_ms": 1435.359813
+    },
+    "local_quorum_ms": {
+      "ordered": {
+        "p50": 699.94608,
+        "p95": 1291.232107,
+        "p99": 1352.487948
+      },
+      "executed": {
+        "p50": 724.026044,
+        "p95": 1311.323605,
+        "p99": 1362.190537
+      },
+      "verified": {
+        "p50": 800.04199,
+        "p95": 1388.993112,
+        "p99": 1435.005753
+      }
+    },
+    "local_quorum_service": {
+      "steady_heights": 64,
+      "blocks_per_second": 32.9999999896875,
+      "first_quarter_mean_backlog": 10.548798789222575,
+      "last_quarter_mean_backlog": 42.6201075998207,
+      "arrival_punctual_fraction": 1.0,
+      "finite_window_pass": false
+    },
+    "on_time_verified_fills": 1296,
+    "scheduled_offer_heights": 128,
+    "horizon_seconds": 2.585858586,
+    "confirmed_tail_after_horizon_ms": 1441.2831
+  }
+}
