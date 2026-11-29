@@ -38,6 +38,9 @@ fn wait_result(p: &Provider, id: [u8; 32], height: u64) -> Result<Commitment> {
 fn phase(dir: &Path, fixtures: &Path, part: &str) -> Result<()> {
     let oracle: Vec<Value> = serde_json::from_slice(&fs::read(fixtures.join("oracle.json"))?)?;
     let p = Provider::open(dir, key(0))?;
+    // This direct component probe supplies the explicit post-host-restore callback.
+    // Integrated measurements supply it only after the genuine consensus WAL has replayed.
+    p.consensus_ready()?;
     ensure!(
         Provider::open(dir, key(0)).is_err(),
         "concurrent access admitted"
@@ -204,6 +207,18 @@ fn main() -> Result<()> {
             && events.iter().any(|v| v["kind"] == "vote_dispatch"
                 && v["executed_height"].as_u64() < v["height"].as_u64()),
         "event checks"
+    );
+    let ready: Vec<_> = events
+        .iter()
+        .filter(|v| v["kind"] == "ready" || v["kind"] == "native_ready")
+        .collect();
+    ensure!(
+        ready.len() == 4
+            && ready[0]["kind"] == "native_ready"
+            && ready[1]["kind"] == "ready"
+            && ready[2]["kind"] == "native_ready"
+            && ready[3]["kind"] == "ready",
+        "incorrect readiness boundaries"
     );
     let summary = json!({"fixture":fixture,"bounded_outstanding":3,"verified_heights":verified,
     "oracle_prefixes":6,"independent_process_restart":true,"torn_tail_truncated":true,"complete_frame_corruption_rejected":true,
