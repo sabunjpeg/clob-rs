@@ -1,0 +1,63 @@
+{
+  "repo_revision": "3141ed90b4fc2a8ef5d6f4fe042c42e0b4bdf613",
+  "policy_executable_sha256": "49022872c7bb6960e9d641d541095a3fb4b36fe6e66cd2e2b4e06bdf546d7c78",
+  "oracle_sha256": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "quic_oracle_sha256": "08c4dc554b8b427b09b5fb4d395f4096bd1e9188aa6ec98b02e9cdc269a1f763",
+  "seed": 347,
+  "payloads": 18,
+  "commands": 144,
+  "checked_heights_including_genesis": 22,
+  "matched_quic_witnesses": {
+    "0": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "events_sha256": "9967f0160898aaa8527a2367b8910a6e28b0e5662b17e3ceb4dbc6eff5f6b597"
+    },
+    "1": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "events_sha256": "ac428ad8475303c0cb3f3e52411fbbb4dc656d6ef038ffb3959ed577281a194c"
+    },
+    "2": {
+      "verified_heights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "events_sha256": "1a5e1d96a3ea2eb62272f1900af55091d04b3c76e1c1a81550e077d9fd244917"
+    },
+    "3": {
+      "verified_heights": [
+        1,
+        2
+      ],
+      "events_sha256": "e70b8f3ac6440bf667c36c6d010195ab9f6db669725510a859c9b7a7e421a937"
+    }
+  },
+  "state": "0x03ee4bb654a491880c4fdf02322e015a6df5259aacd7cd5111cfa099b90309de",
+  "all_receipts": "0x1e7f345a4de5773644eb54e48a799bc355888130427c9639728667a4c100bff2",
+  "mismatch_controls": 57,
+  "unavailable_controls": 19
+}
