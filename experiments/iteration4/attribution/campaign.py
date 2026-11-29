@@ -94,7 +94,8 @@ def run(t, args, dest, hashes, revision):
                                  network_delay=f'{t["delta_ms"]}ms', worker_delay_us=0, rate=t["rate"],
                                  prelude=8, restart=False, outage=1, timeout=60)
     report = dict(status="incomplete",issue=95,panel=args.panel,implementation=t["arm"],
-                  condition=t["condition"],vote_pace_ms=t["pace_ms"],delta_ms=t["delta_ms"],
+                  condition=t["condition"],reference_fingerprints="locally-rebuilt" if args.reference_hashes else "archived",
+                  vote_pace_ms=t["pace_ms"],delta_ms=t["delta_ms"],
                   profiled=is_profile,platform=platform.platform(),affinity=sorted(os.sched_getaffinity(0)),
                   cpu_max=common.limit("cpu.max"),memory_max=common.limit("memory.max"),
                   driver_sha=git("rev-parse","HEAD"),driver_dirty=git("status","--porcelain"),
@@ -132,6 +133,8 @@ def main():
     for name in ("out","inputs","profiles","hotstuff","monad","shadow","library"):
         p.add_argument("--"+name, required=True, type=Path)
     p.add_argument("--shadow-revision", required=True)
+    p.add_argument("--reference-hashes",type=Path,
+                   help="JSON of the local hotstuff, monad and library digests for a new source-built replication")
     p.add_argument("--prepare",action="store_true")
     a=p.parse_args()
     group=a.out/a.panel
@@ -156,8 +159,9 @@ def main():
     if any((group/t["key"]).exists() for t in frozen["trials"]):
         raise FileExistsError("Trial already exists; preserve earlier campaign")
     hashes={key:get_sha(getattr(a,key)) for key in (*FROZEN_HASHES,"shadow")}
-    if any(hashes[k]!=v for k,v in FROZEN_HASHES.items()):
-        raise ValueError("Unexpected original release or native library")
+    expected = json.loads(a.reference_hashes.read_bytes()) if a.reference_hashes else FROZEN_HASHES
+    if set(expected) != set(FROZEN_HASHES) or any(hashes[k] != v for k,v in expected.items()):
+        raise ValueError("Reference binaries differ from their declared build fingerprints")
     os.environ["LD_LIBRARY_PATH"]=str(a.library.resolve().parent)
     errors=[]
     for t in frozen["trials"]:

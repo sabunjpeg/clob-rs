@@ -1,0 +1,105 @@
+name: Vote-pacing attribution evidence
+on:
+  push:
+    paths:
+      - '**/iteration4/**'
+      - 'experiments/iteration3/comparison/**'
+      - 'experiments/independent/**'
+      - 'experiments/iteration2/pipeline/**'
+      - 'experiments/iteration3/bc-review/**'
+      - 'results/iteration3/comparison/analysis/trials.csv'
+      - 'experiments/iteration3/c-audit/**'
+      - 'experiments/consensus/**'
+      - '.github/workflows/attribution-evidence.yml'
+  pull_request:
+    paths:
+      - '**/iteration4/**'
+      - 'experiments/iteration3/comparison/**'
+      - 'experiments/independent/**'
+      - 'experiments/iteration2/pipeline/**'
+      - 'experiments/iteration3/bc-review/**'
+      - 'results/iteration3/comparison/analysis/trials.csv'
+      - 'experiments/iteration3/c-audit/**'
+      - 'experiments/consensus/**'
+      - '.github/workflows/attribution-evidence.yml'
+
+jobs:
+  restore-reduce-and-verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore all 30 declared trials, inputs, profiles and signed reports
+        run: |
+          python3 -B experiments/iteration4/attribution/evidence.py restore \
+            results/iteration4/attribution "$RUNNER_TEMP/attribution"
+      - name: Reconstruct numerical results from the restored trials
+        run: |
+          scratch="$RUNNER_TEMP/attribution"
+          study=results/iteration4/attribution
+          python3 -B experiments/iteration4/attribution/reduce.py --raw "$scratch" --audits "$scratch/audits" \
+            --independent-metrics "$study/independent/metrics.json" --out "$RUNNER_TEMP/table-check" --no-figures
+          for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv repeat-crosscheck.csv summary.md; do
+            cmp "$study/analysis/$name" "$RUNNER_TEMP/table-check/$name"
+          done
+          python3 -B experiments/iteration4/attribution/height_delays.py "$scratch/primary" "$RUNNER_TEMP/height" --no-figure
+          cmp "$study/analysis/height-delays.csv" "$RUNNER_TEMP/height/height-delays.csv"
+      - name: Recompute both four-validator offered-window host profiles
+        run: |
+          scratch="$RUNNER_TEMP/attribution"
+          for key in 911-C100-d50 911-C300-d50; do
+            python3 -B experiments/iteration4/profile/summarize.py "$scratch/profiles/$key" \
+              --report "$scratch/profile/$key/run.json" --window offered > "$RUNNER_TEMP/$key.json"
+            cmp "results/iteration4/attribution/profiles/$key.json" "$RUNNER_TEMP/$key.json"
+          done
+      - name: Recheck independent signed histories and the unseen-seed numerical result
+        run: |
+          python3 -m venv "$RUNNER_TEMP/attribution-decoder"
+          source "$RUNNER_TEMP/attribution-decoder/bin/activate"
+          pip install blake3==1.0.8 eth-account==0.13.7 coincurve==21.0.0
+          cargo build --locked --release --manifest-path experiments/consensus/vote-check/Cargo.toml
+          cargo build --locked --release --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml
+          b=experiments/consensus/vote-check/target/release/clob-vote-check
+          c=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+          scratch="$RUNNER_TEMP/attribution"
+          python -B experiments/iteration4/attribution/audit.py "$scratch" "$scratch/inputs" "$RUNNER_TEMP/rechecked" "$b" "$c"
+          python -B experiments/iteration4/independent/panel.py "$scratch" "$b" "$c" "$RUNNER_TEMP/independent" --panel repeat
+          python - "$scratch/audits" "$RUNNER_TEMP/rechecked" "$RUNNER_TEMP/independent" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          def reports(folder):
+              return {p.relative_to(folder): json.loads(p.read_bytes()) for p in folder.glob("*/*.json")}
+
+          archived, replayed, independent = map(Path, sys.argv[1:])
+          truth = reports(archived)
+          assert len(truth) == 30 and reports(replayed) == truth
+          assert reports(independent) == {k: v for k, v in truth.items() if k.parts[0] == "repeat"}
+          published = Path("results/iteration4/attribution/independent/metrics.json")
+          assert json.loads((independent/"metrics.json").read_bytes()) == json.loads(published.read_bytes())
+          PY
+      - name: Verify direct storage diagnostics and their signed timing controls
+        run: |
+          source "$RUNNER_TEMP/attribution-decoder/bin/activate"
+          b=experiments/consensus/vote-check/target/release/clob-vote-check
+          c=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+          scratch="$RUNNER_TEMP/sync"
+          data="$RUNNER_TEMP/attribution"
+          pub=results/iteration4/sync
+          mkdir "$scratch"
+          for arm in B C; do
+            expected=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha256"])' "$pub/$arm.archive.json")
+            echo "$expected  $pub/$arm.tar.zst" | sha256sum -c -
+            tar --zstd -xf "$pub/$arm.tar.zst" -C "$scratch"
+          done
+          python -B experiments/iteration4/sync/reduce.py "$scratch" "$data/primary" "$scratch/summary"
+          cmp "$pub/syscalls.csv" "$scratch/summary/syscalls.csv"
+          cmp "$pub/controls.json" "$scratch/summary/controls.json"
+          python -B experiments/iteration4/sync/cadence_compare.py "$scratch/C" "$data/primary/911-C-stock" > "$scratch/cadence.json"
+          cmp "$pub/C-cadence.json" "$scratch/cadence.json"
+          python -B experiments/consensus/verify_trial.py "$scratch/B" "$data/inputs/911-68-32" "$b" > "$scratch/B-proof.json"
+          python -B experiments/iteration3/c-audit/audit.py "$scratch/C/certificates" "$data/inputs/911-68-32" "$c" > "$scratch/C-proof.json"
+          for arm in B C; do
+            python -c 'import json, sys; a, b = sys.argv[1:]; assert json.load(open(a)) == json.load(open(b))' \
+              "$pub/$arm-proof.json" "$scratch/$arm-proof.json"
+          done

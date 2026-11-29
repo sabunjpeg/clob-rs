@@ -13,14 +13,15 @@ import tempfile
 
 PUBLIC = re.compile(
     r"(?:run\.json|arrivals\.json|quorum\.json|events\.jsonl\.gz|diagnostic\.json|udp\.json|node[0-3](?:-tail)?\.log"
-    r"|trace/udp\.[0-3]\.\d+|certificates/(?:public_keys|roster\.json|peers\.json|node[0-3]\.sqlite\.gz"
+    r"|trace/(?:udp|sync)\.[0-3]\.\d+|certificates/(?:public_keys|roster\.json|peers\.json|node[0-3]\.sqlite\.gz"
     r"|node[0-3]/(?:wal\.bin|app/(?:native\.wal|events\.jsonl)|network\.bin|protocol\.jsonl"
     r"|wire/[0-9a-f]{64}|ledger/(?:headers|bodies)/[0-9a-f]{64}|ledger/finalized/\d+\.json)))"
 )
 INPUT = re.compile(r"(?:manifest\.json|config\.json|oracle\.json|bodies/\d+\.json)")
 
 
-def write_bundle(directory, output, inputs):
+def write_bundle(directory, output, inputs, member_pattern=None):
+    allowed = member_pattern or (INPUT if inputs else PUBLIC)
     seen = {}
     files = 0
     with output.open("xb") as out, subprocess.Popen(
@@ -31,7 +32,7 @@ def write_bundle(directory, output, inputs):
                     if path.is_dir() and not path.is_symlink():
                         continue
                     relative = path.relative_to(directory).as_posix()
-                    if not path.is_file() or path.is_symlink() or not (INPUT if inputs else PUBLIC).fullmatch(relative):
+                    if not path.is_file() or path.is_symlink() or not allowed.fullmatch(relative):
                         raise ValueError(f"Unexpected evidence file: {relative}")
                     raw = path.read_bytes()
                     info = tarfile.TarInfo(f"{directory.name}/{relative}")
@@ -53,11 +54,11 @@ def write_bundle(directory, output, inputs):
     return files, len(seen)
 
 
-def pack(directory, output, inputs=False):
+def pack(directory, output, inputs=False, member_pattern=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         completed = Path(tmp) / "archive.tar.zst"
-        files, unique = write_bundle(directory, completed, inputs)
+        files, unique = write_bundle(directory, completed, inputs, member_pattern)
         with completed.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         os.link(completed, output)

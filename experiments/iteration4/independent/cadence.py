@@ -49,7 +49,7 @@ def source_rounds(directory, end):
     return sources[0]
 
 
-def monad_protocol(directory, manifest_digest, end):
+def monad_protocol(directory, manifest_digest, end, *, allow_short_tail=False, vote_triggers=None):
     """Read the earliest canonical proposal and earliest outbound witness of a QC for that proposal."""
     rst = (directory / "roster.json").read_bytes()
     canonical, rounds = {}, {}
@@ -59,7 +59,7 @@ def monad_protocol(directory, manifest_digest, end):
         base = directory / f"node{node}"
         binding = sha256(b"clob-rs/monad-wal/1\0" + node.to_bytes(8, "big")
                          + sha256(rst).digest() + bytes.fromhex(manifest_digest)).digest()
-        wal = read_wal((base / "wal.bin").read_bytes(), binding)
+        wal = read_wal((base / "wal.bin").read_bytes(), binding, allow_short_tail=allow_short_tail)
         for h in range(1, end + 1):
             mark = read(base / "ledger/finalized" / f"{h}.json")
             block = mark["block_id"]
@@ -94,6 +94,14 @@ def monad_protocol(directory, manifest_digest, end):
                     require(1 <= ordinal <= len(wal.events), "invalid signed vote input")
                     trigger = rlp.decode(wal.events[ordinal - 1][1])
                     is_timer = trigger == [b"\x01", [b"\x04", wire_round]]
+                    if vote_triggers is not None:
+                        if trigger[0] == b"\x01" and trigger[1][0] == b"\x04":
+                            label = f"send_vote_round_offset_{number(trigger[1][1])-rd:+d}"
+                        elif trigger[0] == b"\x01" and trigger[1][0] == b"\x01":
+                            label = "incoming_consensus_message"
+                        else:
+                            label = f"other_event_family_{number(trigger[0])}"
+                        vote_triggers[(*key, node)] = label
                     votes[key][node] = (t, is_timer)
             elif kind == "Timeout":
                 timeouts[rd].add(node)

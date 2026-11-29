@@ -1,0 +1,78 @@
+{
+  "B": {
+    "verified_fields": 330,
+    "traced": {
+      "scheduled_to_verified_p95_ms": 1048.931634,
+      "third_verified_elapsed_ms": 12150.626754,
+      "complete_at_horizon": 60
+    },
+    "untraced": {
+      "scheduled_to_verified_p95_ms": 1037.134355,
+      "third_verified_elapsed_ms": 12106.566672,
+      "complete_at_horizon": 60
+    },
+    "clock_and_calls": {
+      "realtime_offset_change_ns": -270,
+      "horizon_after_shutdown_signal_ms": 42.154772,
+      "horizon_after_process_exit_ms": 26.362845,
+      "shared_next_trial_clock_anchor": true,
+      "max_anchor_bracket_ns": 1662,
+      "threads": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "all_successful_calls": 364,
+      "all_failed_calls": 0,
+      "traced": {
+        "scheduled_to_verified_p95_ms": 1048.931634,
+        "third_verified_elapsed_ms": 12150.626754,
+        "complete_at_horizon": 60
+      },
+      "untraced": {
+        "scheduled_to_verified_p95_ms": 1037.134355,
+        "third_verified_elapsed_ms": 12106.566672,
+        "complete_at_horizon": 60
+      }
+    }
+  },
+  "C": {
+    "verified_fields": 330,
+    "traced": {
+      "scheduled_to_verified_p95_ms": 4429.47753,
+      "third_verified_elapsed_ms": 16533.390136,
+      "complete_at_horizon": 42
+    },
+    "untraced": {
+      "scheduled_to_verified_p95_ms": 7368.823303,
+      "third_verified_elapsed_ms": 19657.14439,
+      "complete_at_horizon": 35
+    },
+    "clock_and_calls": {
+      "realtime_offset_change_ns": -255,
+      "horizon_after_shutdown_signal_ms": 0.0,
+      "horizon_after_process_exit_ms": 0.0,
+      "shared_next_trial_clock_anchor": false,
+      "max_anchor_bracket_ns": 1302,
+      "threads": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "all_successful_calls": 12327,
+      "all_failed_calls": 0,
+      "traced": {
+        "scheduled_to_verified_p95_ms": 4429.47753,
+        "third_verified_elapsed_ms": 16533.390136,
+        "complete_at_horizon": 42
+      },
+      "untraced": {
+        "scheduled_to_verified_p95_ms": 7368.823303,
+        "third_verified_elapsed_ms": 19657.14439,
+        "complete_at_horizon": 35
+      }
+    }
+  }
+}
