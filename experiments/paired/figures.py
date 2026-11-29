@@ -38,7 +38,7 @@ def interval(data):
 
 def write_table(path, rows):
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0])
+        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -163,7 +163,7 @@ def scheduler_panel(path, out):
         ax.axhline(1,ls="--",color="#545454",lw=1)
         ax.set_yscale("log")
         ax.grid(axis="y",lw=.5,alpha=.35)
-    axes[0].legend(fontsize=8,frameon=False)
+    axes[0].legend(loc="upper center",bbox_to_anchor=(.5,-.22),ncol=3,fontsize=8,frameon=False)
     fig.suptitle("Multi-book schedulers · speed relative to sequential replay",fontweight="bold")
     print_figure(fig,out,"rq2-scheduling")
 
