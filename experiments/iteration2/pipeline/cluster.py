@@ -158,7 +158,7 @@ def archive_certificates(nodes, out):
             shutil.copyfileobj(inp,packed)
 
 
-def run(args,root,out,report):
+def run(args,root,out,report, *, node_factory=Nodes, archive=archive_certificates):
     inputs=args.inputs.resolve()
     config=json.loads((inputs/"config.json").read_bytes())
     manifest=(inputs/"manifest.json").read_bytes()
@@ -173,7 +173,7 @@ def run(args,root,out,report):
     if [hashlib.sha256(x).hexdigest() for x in bodies]!=json.loads(manifest)["payload_sha256"]:
         raise ValueError("Input bytes differ from frozen manifest")
     expected=json.loads(expected_raw)
-    nodes=Nodes(root,args.binary.resolve(),args.mode,manifest,args.network_delay,args.worker_delay_us)
+    nodes=node_factory(root,args.binary.resolve(),args.mode,manifest,args.network_delay,args.worker_delay_us)
     obs=Observer(nodes,expected)
     stop=threading.Event()
     pub_error=[]
@@ -254,7 +254,7 @@ def run(args,root,out,report):
             for item in obs.rows:
                 log.write(json.dumps(item,separators=(",",":"))+"\n")
         write(out/"quorum.json",[{ "kind":k,"height":h,"observed_ns":v} for (k,h),v in obs.quorum.items()])
-        archive_certificates(nodes,out/"certificates")
+        archive(nodes,out/"certificates")
         if report["status"]!="complete":
             for i in range(4):
                 p=root/f"node{i}.log"
