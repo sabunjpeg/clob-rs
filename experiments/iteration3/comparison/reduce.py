@@ -77,8 +77,11 @@ def summarize_trial(root, panel, plan):
     if start is not None and end is not None and run["end_ns"] >= end:
         steady = start + (end - start) // 4
         row["window_s"] = (end - start) / 1e9
-        row["tail_verified_blocks"] = sum(steady <= t < end for t in verified.values())
-        row["tail_verified_blocks_s"] = row["tail_verified_blocks"] * 1e9 / (end - steady)
+        for stage in STAGES:
+            count = sum(kind == stage and 1 <= h <= n and steady <= t < end for (kind, h), t in thirds.items())
+            row[f"tail_{stage}_blocks"] = count
+            row[f"tail_{stage}_blocks_s"] = count * 1e9 / (end - steady)
+        row["tail_verified_commands_s"] = row["tail_verified_blocks_s"] * row["size"]
         row["tail_verified_fills_s"] = row["tail_verified_blocks_s"] * row["size"] / 2
         row["tail_service_fraction"] = row["tail_verified_blocks_s"] / row["rate"]
         row["tail_rate_pass"] = row["tail_service_fraction"] >= .95
@@ -264,7 +267,7 @@ def report(trials, pairs, diags):
     if failures:
         text += ['', '## Incomplete trials', '', *table(['Trial', 'Status', 'Error', 'Cohort observed at quorum', 'Planned cohort'],
                 ([r['trial'],r['status'],r.get('error'),r.get('quorum_verified_cohort'),r.get('offered_blocks')] for r in failures))]
-    text += ['', 'The trial CSV retains scheduled-to-third-local and scheduled-to-third-controller-observed p50/p95/p99 for each stage, exact release and backlog gates, worker backlog, dispatch counts, and drain duration. Paired ratios use the measured rates without a continuity correction. The diagnostics CSV preserves per-peer traffic.', '']
+    text += ['', 'The trial CSV retains scheduled-to-third-local and scheduled-to-third-controller-observed p50/p95/p99 for each stage, each stage’s tail completion rate, exact release and backlog gates, worker backlog, dispatch counts, and drain duration. Paired ratios use the measured rates without a continuity correction. The diagnostics CSV preserves per-peer traffic.', '']
     return '\n'.join(text)
 
 
@@ -373,7 +376,7 @@ def crosscheck(trials, independently_reduced):
         fields = {'status': (actual['status'], audit['status'])}
         if audit['status'] == 'complete':
             mapping = {'arm':'arm', 'seed':'seed', 'rate':'rate', 'manifest':'manifest_sha256',
-                       'tail_verified_blocks_s':'steady_verified_blocks_s', 'tail_verified_fills_s':'verified_fills_s',
+                       'tail_verified_blocks_s':'steady_verified_blocks_s', 'tail_verified_commands_s':'verified_commands_s', 'tail_verified_fills_s':'verified_fills_s',
                        'release_within_1s':'release_within_one_second', 'pending_q1':'first_pending',
                        'pending_q4':'last_pending', 'admitted_unexecuted_peak':'peak_admitted_pending',
                        'votes_before_execution':'early_votes', 'votes':'votes', 'drain_ms':'drain_ms', 'window_s':'measured_seconds'}
