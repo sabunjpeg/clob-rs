@@ -1,3 +1,5 @@
+#[cfg(feature = "allocation-profile")]
+mod allocations;
 mod arrival;
 mod schedule;
 use clob_rs_core::market::{MarketCommand, MarketReceipt, MultiMarket};
@@ -118,6 +120,8 @@ fn execute_file(
     let mut receipts = Vec::with_capacity(batches.iter().map(Vec::len).sum());
     let mut stats = schedule::Stats::default();
     let mut block_ns = Vec::with_capacity(batches.len());
+    #[cfg(feature = "allocation-profile")]
+    let prior = allocations::sample();
     let window = if let Some(rate) = offered {
         Some(arrival::run(
             &mut state,
@@ -145,6 +149,8 @@ fn execute_file(
         }
         start.elapsed().as_nanos()
     };
+    #[cfg(feature = "allocation-profile")]
+    let delta = allocations::sample().difference(prior);
     let snapshot = state.snapshot();
     snapshot.verify()?;
     if !receipts
@@ -162,6 +168,10 @@ fn execute_file(
         "state_sha256":digest_bytes(&canonical_bytes(&snapshot)),"receipts_sha256":digest_bytes(&canonical_bytes(&receipts)),
         "elapsed_ns":elapsed_ns,"block_ns":block_ns,"stats":stats,"counts":counts(&receipts)
     });
+    #[cfg(feature = "allocation-profile")]
+    {
+        result["allocation_profile"] = serde_json::to_value(delta)?;
+    }
     if let Some(w) = window {
         result["window"] = serde_json::to_value(w)?;
     }
@@ -188,7 +198,20 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let workers: usize = args[4].parse()?;
     if workers == 0
-        || !["seq", "static", "occ", "dag", "dag-empty-hints"].contains(&args[3].as_str())
+        || ![
+            "seq",
+            "static",
+            "occ",
+            "dag",
+            "dag-empty-hints",
+            "static-coarse",
+            "static-move",
+            "occ-sparse",
+            "dag-sparse",
+            "dag-inline",
+            "adaptive",
+        ]
+        .contains(&args[3].as_str())
     {
         return Err("unknown method or invalid worker count".into());
     }
