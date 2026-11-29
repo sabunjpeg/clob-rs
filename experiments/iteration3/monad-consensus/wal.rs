@@ -1,6 +1,6 @@
 //! Crash-recoverable, single-writer journal for the fixed-roster consensus fixture.
 //! The caller supplies public, typed RLP event bytes and actual signed outbound bytes.
-use anyhow::{anyhow, bail, ensure, Context, Result};
+use anyhow::{Context, Result, anyhow, bail, ensure};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
@@ -56,7 +56,10 @@ impl Wal {
     pub fn open(node_dir: &Path, binding: &[u8; 32]) -> Result<(Self, Vec<Vec<u8>>)> {
         let path = node_dir.join("wal.bin");
         let mut options = OpenOptions::new();
-        options.read(true).write(true).custom_flags(libc::O_NOFOLLOW);
+        options
+            .read(true)
+            .write(true)
+            .custom_flags(libc::O_NOFOLLOW);
         let mut file = match options.create_new(true).mode(0o600).open(&path) {
             Ok(file) => file,
             Err(e) if e.kind() == ErrorKind::AlreadyExists => {
@@ -81,7 +84,10 @@ impl Wal {
         } else {
             let mut actual = [0; 40];
             file.read_exact(&mut actual)?;
-            ensure!(actual.as_slice() == header, "WAL version or node binding differs");
+            ensure!(
+                actual.as_slice() == header,
+                "WAL version or node binding differs"
+            );
         }
         // In particular, handle a crash after creating the file but before
         // syncing its name. No signing may occur until both calls succeed.
@@ -117,15 +123,28 @@ impl Wal {
             let seq = u64::from_be_bytes(prefix[4..12].try_into()?);
             let tag = prefix[12];
             let size = u32::from_be_bytes(prefix[13..17].try_into()?) as usize;
-            ensure!(seq == wal.frame_no.checked_add(1).context("WAL sequence exhausted")?
-                && prefix[17..] == wal.previous, "WAL sequence or digest chain mismatch");
-            ensure!(matches!(tag, EVENT | FENCE) && (1..=MAX_BODY).contains(&size)
-                && (tag != FENCE || size == 41), "invalid WAL record type or length");
+            ensure!(
+                seq == wal
+                    .frame_no
+                    .checked_add(1)
+                    .context("WAL sequence exhausted")?
+                    && prefix[17..] == wal.previous,
+                "WAL sequence or digest chain mismatch"
+            );
+            ensure!(
+                matches!(tag, EVENT | FENCE)
+                    && (1..=MAX_BODY).contains(&size)
+                    && (tag != FENCE || size == 41),
+                "invalid WAL record type or length"
+            );
             let head_hash = digest(&prefix);
             let hash_available = (remaining - PREFIX as u64).min(DIGEST as u64) as usize;
             let mut actual = [0; DIGEST];
             wal.file.read_exact(&mut actual[..hash_available])?;
-            ensure!(actual[..hash_available] == head_hash[..hash_available], "WAL prefix checksum");
+            ensure!(
+                actual[..hash_available] == head_hash[..hash_available],
+                "WAL prefix checksum"
+            );
             let complete_size = PREFIX + 2 * DIGEST + size;
             if remaining < complete_size as u64 {
                 wal.truncate_tail(start)?;
@@ -134,7 +153,10 @@ impl Wal {
             let mut body = vec![0; size];
             wal.file.read_exact(&mut body)?;
             wal.file.read_exact(&mut actual)?;
-            ensure!(actual == record_digest(&prefix, &body), "WAL record checksum");
+            ensure!(
+                actual == record_digest(&prefix, &body),
+                "WAL record checksum"
+            );
             if tag == EVENT {
                 events.push(body);
                 wal.events += 1;
@@ -143,7 +165,10 @@ impl Wal {
                 ensure!((1..=4).contains(&kind), "unknown WAL fence type");
                 let round = u64::from_be_bytes(body[1..9].try_into()?);
                 let payload_hash: Hash = body[9..].try_into()?;
-                ensure!(wal.fenced.insert((kind, round), payload_hash).is_none(), "duplicate WAL fence");
+                ensure!(
+                    wal.fenced.insert((kind, round), payload_hash).is_none(),
+                    "duplicate WAL fence"
+                );
             }
             wal.frame_no = seq;
             wal.previous = actual;
@@ -159,9 +184,18 @@ impl Wal {
     }
 
     fn append(&mut self, tag: u8, body: &[u8]) -> Result<()> {
-        ensure!(!self.poisoned, "WAL write failed earlier; reopen before use");
-        ensure!(!body.is_empty() && body.len() <= MAX_BODY, "invalid WAL payload size");
-        let seq = self.frame_no.checked_add(1).context("WAL sequence exhausted")?;
+        ensure!(
+            !self.poisoned,
+            "WAL write failed earlier; reopen before use"
+        );
+        ensure!(
+            !body.is_empty() && body.len() <= MAX_BODY,
+            "invalid WAL payload size"
+        );
+        let seq = self
+            .frame_no
+            .checked_add(1)
+            .context("WAL sequence exhausted")?;
         let mut prefix = Vec::with_capacity(PREFIX);
         prefix.extend_from_slice(FRAME);
         prefix.extend_from_slice(&seq.to_be_bytes());
@@ -192,7 +226,10 @@ impl Wal {
 
     /// Fence signed outbound bytes before handing them to the transport.
     pub fn fence(&mut self, kind: &str, round: u64, payload: &[u8]) -> Result<()> {
-        ensure!(!self.poisoned, "WAL write failed earlier; reopen before use");
+        ensure!(
+            !self.poisoned,
+            "WAL write failed earlier; reopen before use"
+        );
         ensure!(!payload.is_empty(), "empty signed outbound payload");
         let tag = kind_id(kind)?;
         let id = digest(payload);
@@ -224,7 +261,8 @@ mod tests {
     impl Dir {
         fn new() -> Self {
             let id = NEXT.fetch_add(1, Ordering::Relaxed);
-            let dir = std::env::temp_dir().join(format!("clob-fixture-wal-{}-{id}", std::process::id()));
+            let dir =
+                std::env::temp_dir().join(format!("clob-fixture-wal-{}-{id}", std::process::id()));
             fs::create_dir(&dir).unwrap();
             Self(dir)
         }
@@ -270,8 +308,16 @@ mod tests {
         wal.append_event(b"incomplete terminal event")?;
         drop(wal);
         let full = fs::read(&path)?;
-        for cut in [1, 4, 18, PREFIX, PREFIX+DIGEST-1, PREFIX+DIGEST+1, full.len()-durable-1] {
-            fs::write(&path, &full[..durable+cut])?;
+        for cut in [
+            1,
+            4,
+            18,
+            PREFIX,
+            PREFIX + DIGEST - 1,
+            PREFIX + DIGEST + 1,
+            full.len() - durable - 1,
+        ] {
+            fs::write(&path, &full[..durable + cut])?;
             let (mut wal, events) = Wal::open(&tmp.0, &binding)?;
             assert_eq!(events, [b"durable prior event".to_vec()]);
             assert_eq!(wal.file.metadata()?.len() as usize, durable);
@@ -292,8 +338,18 @@ mod tests {
         wal.append_event(b"beta")?;
         drop(wal);
         let full = fs::read(&path)?;
-        for position in [1, 12, second, second+11, second+12, second+16, second+24,
-                         second+PREFIX, second+PREFIX+DIGEST, full.len()-1] {
+        for position in [
+            1,
+            12,
+            second,
+            second + 11,
+            second + 12,
+            second + 16,
+            second + 24,
+            second + PREFIX,
+            second + PREFIX + DIGEST,
+            full.len() - 1,
+        ] {
             let mut bytes = full.clone();
             bytes[position] ^= 1;
             fs::write(&path, &bytes)?;
