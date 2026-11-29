@@ -1,6 +1,6 @@
 //! Crash-recoverable, single-writer journal for the fixed-roster consensus fixture.
 //! The caller supplies public, typed RLP event bytes and actual signed outbound bytes.
-use anyhow::{Context, Result, anyhow, bail, ensure};
+use anyhow::{Context, Result, anyhow, ensure};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
