@@ -1,0 +1,40 @@
+[package]
+name = "clob-monad-harness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[[bin]]
+name = "clob-monad"
+path = "src/main.rs"
+[dependencies]
+alloy-consensus = { workspace = true, features = ["k256"] }
+alloy-eips = { workspace = true }
+alloy-primitives = { workspace = true }
+alloy-rlp = { workspace = true }
+alloy-signer = { workspace = true }
+alloy-signer-local = { workspace = true }
+anyhow = "1"
+hex = { workspace = true }
+libc = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+monad-blocksync = { workspace = true }
+monad-bls = { workspace = true }
+monad-chain-config = { workspace = true }
+monad-consensus = { workspace = true }
+monad-consensus-state = { workspace = true }
+monad-consensus-types = { workspace = true }
+monad-crypto = { workspace = true }
+monad-eth-block-policy = { workspace = true }
+monad-eth-block-validator = { workspace = true }
+monad-eth-testutil = { workspace = true }
+monad-eth-types = { workspace = true }
+monad-execution-state-read = { workspace = true }
+monad-executor-glue = { workspace = true }
+monad-node-config = { workspace = true, features=["crypto"] }
+monad-secp = { workspace = true }
+monad-state = { workspace = true }
+monad-types = { workspace = true }
+monad-validator = { workspace = true }
