@@ -30,7 +30,7 @@ jobs:
           study=results/iteration4/attribution
           python3 -B experiments/iteration4/attribution/reduce.py --raw "$scratch" --audits "$scratch/audits" \
             --out "$RUNNER_TEMP/table-check" --no-figures
-          for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv summary.md; do
+          for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
             cmp "$study/analysis/$name" "$RUNNER_TEMP/table-check/$name"
           done
       - name: Recheck independent signed histories and the unseen-seed numerical result
