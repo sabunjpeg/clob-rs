@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from statistics import median
 
@@ -68,8 +69,11 @@ def main():
             if replication:
                 [replicated],_ = values(replication,profile,method)
                 ax.scatter([replicated], [y-.18], color='#333333', marker='x', s=26,zorder=2)
+            blocks = sorted(t for (name,rep,*m),row in pilot.items() if name==profile and tuple(m)==method
+                            for t in row['block_ns'])
+            tails = {f'block_p{q}_ms':blocks[math.ceil(q*len(blocks)/100)-1]/1e6 for q in (50,95,99)}
             summaries.append({'profile':profile,'runtime':method[0],'method':method[1],'workers':method[2],
-                              'min_commands_s':min(rates),'median_commands_s':median(rates),'max_commands_s':max(rates),
+                              'block_sample_count':len(blocks),**tails,'min_commands_s':min(rates),'median_commands_s':median(rates),'max_commands_s':max(rates),
                               'median_paired_speedup':median(speedups),'replication_commands_s':replicated})
         ax.set_xscale('log')
         ax.grid(True,axis='x',alpha=.2)

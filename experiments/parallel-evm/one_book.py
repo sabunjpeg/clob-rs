@@ -34,6 +34,22 @@ def call(cmd):
     return json.loads(result.stdout)
 
 
+def measured_call(cmd):
+    # wait4 returns this subprocess's peak RSS and total CPU across all worker threads.
+    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        with subprocess.Popen(cmd, stdout=stdout, stderr=stderr) as child:
+            _, status, usage = os.wait4(child.pid, 0)
+            child.returncode = os.waitstatus_to_exitcode(status)
+        stderr.seek(0)
+        diagnostic = stderr.read().decode()
+        if child.returncode or diagnostic.strip():
+            raise RuntimeError(f'{cmd[0]} exited {child.returncode}: {diagnostic[-3000:]}')
+        stdout.seek(0)
+        result = json.load(stdout)
+    return result, {'whole_process_cpu_s':usage.ru_utime + usage.ru_stime,
+                    'whole_process_peak_rss_kib':usage.ru_maxrss}
+
+
 def ordered(obj, names):
     return {name:obj[name] for name in names.split()}
 
@@ -108,13 +124,13 @@ def prepare(folder, profile, compiled, bins):
 
 def observe(phase, profile, repetition, runtime, method, workers, spec, bins):
     if runtime=='native':
-        obs=call([bins['schedule'],'measure',spec['v2_input'],method,str(workers)])
+        obs,resources=measured_call([bins['schedule'],'measure',spec['v2_input'],method,str(workers)])
         assert all(obs[k]==v for k,v in spec['v2'].items())
         assert obs['trace_sha256']==spec['v2_trace_sha256']
         assert obs['counts']['commands']==spec['v1']['counts']['completed_commands']
         gas=None
     else:
-        obs=call([bins['pevm'],spec['evm_input'],'seq' if method=='seq' else str(workers)])
+        obs,resources=measured_call([bins['pevm'],spec['evm_input'],'seq' if method=='seq' else str(workers)])
         getters=[f'1 {data} 0' for data in obs['getters']]
         assert digest(snapshot(getters,spec['owners'],spec['ids'])) == spec['v1']['final_state_sha256']
         assert digest(v1_receipts(obs['receipts'])) == spec['v1']['receipts_sha256']
@@ -124,7 +140,7 @@ def observe(phase, profile, repetition, runtime, method, workers, spec, bins):
     return {'phase':phase,'profile':profile,'repetition':repetition,'runtime':runtime,'method':method,'workers':workers,
             'trace_sha256':spec['v1']['trace_sha256'],'initial_state_sha256':spec['v1']['initial_state_sha256'],
             'final_state_sha256':spec['v1']['final_state_sha256'],'receipts_sha256':spec['v1']['receipts_sha256'],
-            'counts':spec['v1']['counts'],'elapsed_ns':obs['elapsed_ns'],'block_ns':obs['block_ns'],'gas':gas}
+            'counts':spec['v1']['counts'],**resources,'elapsed_ns':obs['elapsed_ns'],'block_ns':obs['block_ns'],'gas':gas}
 
 
 def main():
@@ -142,7 +158,10 @@ def main():
         return dt.datetime.now(dt.timezone.utc).isoformat()
     cpuinfo=Path('/proc/cpuinfo').read_text().splitlines()
     report={'status':'incomplete','phase':args.phase,'start_utc':utc(),'command':sys.argv,
-            'source_sha':git('rev-parse','HEAD'),'tracked_dirty':bool(git('status','--porcelain','-uno')),
+            'source_sha':git('rev-parse','HEAD'),
+            'pevm_source':'e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0',
+            'upstream_lock_sha256':'dd1176f4bb7b5aea60292ce4d0df130f231d563b5c546d8a2b13bc0759b63ceb',
+            'rust_toolchain':(ROOT/'rust-toolchain.toml').read_text(),'tracked_dirty':bool(git('status','--porcelain','-uno')),
             'binaries_sha256':{k:sha(v) for k,v in bins.items()},'solar_artifact_sha256':sha(args.compiled),
             'runtime_bytecode_sha256':hashlib.sha256(bytes.fromhex(compiled['bin-runtime'])).hexdigest(),
             'profiles':{},'order_seed':ORDER_SEED,'platform':platform.platform(),'python':platform.python_version(),
