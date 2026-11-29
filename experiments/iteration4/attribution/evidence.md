@@ -8,8 +8,8 @@ driver=experiments/iteration4/attribution
 scratch=$(mktemp -d)
 python3 -B "$driver/evidence.py" restore "$study" "$scratch/restored"
 python3 -B "$driver/reduce.py" --raw "$scratch/restored" --audits "$scratch/restored/audits" \
-  --out "$scratch/analysis" --no-figures
-for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
+  --independent-metrics "$study/independent/metrics.json" --out "$scratch/analysis" --no-figures
+for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv repeat-crosscheck.csv summary.md; do
   cmp "$study/analysis/$name" "$scratch/analysis/$name"
 done
 python3 -B "$driver/height_delays.py" "$scratch/restored/primary" "$scratch/height" --no-figure
