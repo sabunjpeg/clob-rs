@@ -4,6 +4,10 @@ on:
     paths:
       - '**/iteration4/**'
       - 'experiments/iteration3/comparison/**'
+      - 'experiments/independent/**'
+      - 'experiments/iteration2/pipeline/**'
+      - 'experiments/iteration3/bc-review/**'
+      - 'results/iteration3/comparison/analysis/trials.csv'
       - 'experiments/iteration3/c-audit/**'
       - 'experiments/consensus/**'
       - '.github/workflows/attribution-evidence.yml'
@@ -11,6 +15,10 @@ on:
     paths:
       - '**/iteration4/**'
       - 'experiments/iteration3/comparison/**'
+      - 'experiments/independent/**'
+      - 'experiments/iteration2/pipeline/**'
+      - 'experiments/iteration3/bc-review/**'
+      - 'results/iteration3/comparison/analysis/trials.csv'
       - 'experiments/iteration3/c-audit/**'
       - 'experiments/consensus/**'
       - '.github/workflows/attribution-evidence.yml'
