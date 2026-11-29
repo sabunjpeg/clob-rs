@@ -1,0 +1,744 @@
+{
+  "status": "complete",
+  "issues": [
+    14,
+    15,
+    17
+  ],
+  "revision": "ec05532c7d994e5200ffd9e43c30257fd3320372",
+  "git_status": "",
+  "command": [
+    "experiments/evm/markets/verify.py",
+    "target/evm-tools/v2/independent-frozen.json",
+    "--extra",
+    "/workspace/scratch/rq1-review/v2-max-cross.json"
+  ],
+  "fork": "Cancun",
+  "runtime_sha256": "542bce3d18e2cd3d38702c0b47bf9ac3c73af3716c0358e229ffa99e9b1a1945",
+  "vm_binary_sha256": "d4e56438343463a4b3780db1ee05a3eb230012e915ab88d8e5b1401a794d03a7",
+  "oracle_binary_sha256": "0a7d84e21f6efe3f281f078f90df37c0f54695502b3d22fd3db72aaed7a3ae80",
+  "observations": [
+    {
+      "input": "uniform-41.json",
+      "trace_sha256": "4553ae483b72b0b6e715d51879a619e8f53ae344c7d8204edf50a2b9cc7c34ac",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "56282a844e4072cbfbc1374893d90e50dea2320d897390dc37d06cfac2d1425c",
+      "receipts_sha256": "286500d716f20d326ab221a35b482d658c0392c7a123e5898c67b9cffa9bbe23",
+      "counts": {
+        "cancels": 307,
+        "commands": 1536,
+        "fills": 489,
+        "lots": 760,
+        "placements": 1158,
+        "rejected": 71
+      },
+      "seed": 41,
+      "commands": 1536,
+      "gas_used": 196927992,
+      "markets": 4
+    },
+    {
+      "input": "uniform-43.json",
+      "trace_sha256": "4f6d355fd2af9412ef8d357fb15ebd56909be36240ec02dfc8c571157ddd3b4e",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "5a4680c4e53b6c58f7e3a5be89e582db4dc929de0c6cec790dda6359743aab00",
+      "receipts_sha256": "6c2688570a919910d694317447ea77aae6048f336b478b4258ab27f59a736829",
+      "counts": {
+        "cancels": 280,
+        "commands": 1536,
+        "fills": 530,
+        "lots": 830,
+        "placements": 1194,
+        "rejected": 62
+      },
+      "seed": 43,
+      "commands": 1536,
+      "gas_used": 204926322,
+      "markets": 4
+    },
+    {
+      "input": "uniform-47.json",
+      "trace_sha256": "db277051f62001808f1830e2a9e90ba8da7da154532e6e55ded43b9d92d4c58d",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "587f038cb51ec1e1a3273a0dd9dff1456e7df5646932e57cd91b8c9775c24a2f",
+      "receipts_sha256": "ee70d8e1608263c48678f3040936dcc13b4150e35dcae612ba3abf894fdb424d",
+      "counts": {
+        "cancels": 285,
+        "commands": 1536,
+        "fills": 482,
+        "lots": 776,
+        "placements": 1170,
+        "rejected": 81
+      },
+      "seed": 47,
+      "commands": 1536,
+      "gas_used": 201672211,
+      "markets": 4
+    },
+    {
+      "input": "uniform-53.json",
+      "trace_sha256": "e4ebc4f2e76f6338bf22d49d51017c55fd5110fadb5d597c91ba0420d7bf0714",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "ad1bae4e3743b86b40f6ce8e0c528d4afedb568904760757198f51dd9673f46e",
+      "receipts_sha256": "6aa642e38b055b01c669652115deb6c0f3e0b56dec0ecb891c92d9d9bedca42d",
+      "counts": {
+        "cancels": 299,
+        "commands": 1536,
+        "fills": 473,
+        "lots": 768,
+        "placements": 1163,
+        "rejected": 74
+      },
+      "seed": 53,
+      "commands": 1536,
+      "gas_used": 202169099,
+      "markets": 4
+    },
+    {
+      "input": "uniform-59.json",
+      "trace_sha256": "a5081ee54d740a7f003dec5924afd3c3c4fd825d1fb505fef326549c9f2c8e05",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "845decfadf4ac4fbbc1af4d0d4af56e38e2ebad76492a2d78f29551c236ba747",
+      "receipts_sha256": "e7faf33ff0e13d0a9bc1641def3fcda0039529c4471581c8624cfab7a78ef840",
+      "counts": {
+        "cancels": 271,
+        "commands": 1536,
+        "fills": 449,
+        "lots": 721,
+        "placements": 1177,
+        "rejected": 88
+      },
+      "seed": 59,
+      "commands": 1536,
+      "gas_used": 207434799,
+      "markets": 4
+    },
+    {
+      "input": "uniform-61.json",
+      "trace_sha256": "04e8fc2107f717c01e9e7a3a7981dcee0fe5cb2df720fe9de3909d1d9b8e1435",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "751eb00b57ebbab7d989c8172fbd7cf5b16fadc39f31534aa1b3643372c60f28",
+      "receipts_sha256": "cb2080869645a6d328c8d5967ebc1c8772abcd529e54a315961834b7f54d3421",
+      "counts": {
+        "cancels": 278,
+        "commands": 1536,
+        "fills": 472,
+        "lots": 742,
+        "placements": 1197,
+        "rejected": 61
+      },
+      "seed": 61,
+      "commands": 1536,
+      "gas_used": 209082922,
+      "markets": 4
+    },
+    {
+      "input": "hot-41.json",
+      "trace_sha256": "b46928887b11ae2c6d70912e8899488917445eaf8354f33eeb0adb1a198dd69d",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "eaa73859f97fb5ba3350496594a250ef568d313eaabe78eba6d9ffa467c34656",
+      "receipts_sha256": "7f8527c954ed8c3abcd21f8ec60c8021bf495b756dda31e95bd1e59753f7d078",
+      "counts": {
+        "cancels": 274,
+        "commands": 1536,
+        "fills": 486,
+        "lots": 777,
+        "placements": 1196,
+        "rejected": 66
+      },
+      "seed": 41,
+      "commands": 1536,
+      "gas_used": 215810956,
+      "markets": 4
+    },
+    {
+      "input": "hot-43.json",
+      "trace_sha256": "1302719fc9119fd9b5c8b4f300aa667a55d430e0f083d87791092e883590257a",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "ba36f50eec72b490921fe988f9e87abcbc1241c6d828490438f8206467248d51",
+      "receipts_sha256": "7c762f67ba9a4971246df95f5f5d767d9e0e0c34a95ad91f7c98adac39ad8905",
+      "counts": {
+        "cancels": 295,
+        "commands": 1536,
+        "fills": 489,
+        "lots": 791,
+        "placements": 1168,
+        "rejected": 73
+      },
+      "seed": 43,
+      "commands": 1536,
+      "gas_used": 205459572,
+      "markets": 4
+    },
+    {
+      "input": "hot-47.json",
+      "trace_sha256": "f0e55cc43b1a507ba1674bd7e43021b3df8cd702fb8dd943b7ee8a3a7349120d",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "31217d2071d10a0081e60e4c4efe25d57d26669bd276fc52a1e834f0230bd1f9",
+      "receipts_sha256": "338b144a00c65d9076587a8bc31f48f0559764e5a171ab6c007ef1b8804f80bf",
+      "counts": {
+        "cancels": 282,
+        "commands": 1536,
+        "fills": 500,
+        "lots": 770,
+        "placements": 1180,
+        "rejected": 74
+      },
+      "seed": 47,
+      "commands": 1536,
+      "gas_used": 205609030,
+      "markets": 4
+    },
+    {
+      "input": "hot-53.json",
+      "trace_sha256": "3f6a9bfefe5fc6b6343d711806c138c6ab851f96787cd739bc367c8c405893ef",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "a53fd0ffe25e150596a99e54ed0a8a0db12f27e424b6ccec0f3786baae54cafa",
+      "receipts_sha256": "9c4682e580fc773bacb578ea7c343fcace496545fabc3d87a62253a3eafca302",
+      "counts": {
+        "cancels": 286,
+        "commands": 1536,
+        "fills": 512,
+        "lots": 817,
+        "placements": 1177,
+        "rejected": 73
+      },
+      "seed": 53,
+      "commands": 1536,
+      "gas_used": 209200974,
+      "markets": 4
+    },
+    {
+      "input": "hot-59.json",
+      "trace_sha256": "abf945266c13ed747f59cb8bf1dcaa39cbfe7c0522e0e5827f9219bf42497735",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "29de426ac638da3ddb6aa71e14b427167294157b2465ebfb1df013d34e73d1b4",
+      "receipts_sha256": "84f4136790969e9821956cb8c78fed3fbe87c3dac31a4ba32a0e559bcf218bee",
+      "counts": {
+        "cancels": 270,
+        "commands": 1536,
+        "fills": 480,
+        "lots": 792,
+        "placements": 1193,
+        "rejected": 73
+      },
+      "seed": 59,
+      "commands": 1536,
+      "gas_used": 213001923,
+      "markets": 4
+    },
+    {
+      "input": "hot-61.json",
+      "trace_sha256": "2221d9f5789a57f83f579e2da5ddb9c1319bc718eeab9fd370a23450c9b5c4d5",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "c1eebc5cde7184c2bb8674d66fd88ff5fc4c2490b8abb778698fb8bb86b6b4e1",
+      "receipts_sha256": "71418c7aaf4b1b971a6f6601bb48af350da8e6e974e3999d59654016861b48fd",
+      "counts": {
+        "cancels": 301,
+        "commands": 1536,
+        "fills": 479,
+        "lots": 749,
+        "placements": 1151,
+        "rejected": 84
+      },
+      "seed": 61,
+      "commands": 1536,
+      "gas_used": 211021078,
+      "markets": 4
+    },
+    {
+      "input": "shared-41.json",
+      "trace_sha256": "e3d2b8457f745d6777302592a32b3cc0e9dc412348a1172c3a828c3061d3e979",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "6159da6c9553614dc514454230c70269108ef008ad0e3c93471fbf9deee67056",
+      "receipts_sha256": "66354c976468e047e4a0b4449cd9f4070ebe2f4e58fd229dd90af1134dd0b25f",
+      "counts": {
+        "cancels": 307,
+        "commands": 1536,
+        "fills": 517,
+        "lots": 817,
+        "placements": 1184,
+        "rejected": 45
+      },
+      "seed": 41,
+      "commands": 1536,
+      "gas_used": 196945548,
+      "markets": 4
+    },
+    {
+      "input": "shared-43.json",
+      "trace_sha256": "7438286613ebcfda641956811aa1abf5d2dcd9f85969e3800f446eb3d53355b6",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "5c313cf4f9590520bd6f1df8b5ad1881e3666f07cd032d63abe7fdc7cc2326a6",
+      "receipts_sha256": "37afe5e6340309fed381a59bd96a33da39171345207965fadacbc81db9ea40f0",
+      "counts": {
+        "cancels": 280,
+        "commands": 1536,
+        "fills": 534,
+        "lots": 861,
+        "placements": 1205,
+        "rejected": 51
+      },
+      "seed": 43,
+      "commands": 1536,
+      "gas_used": 203757751,
+      "markets": 4
+    },
+    {
+      "input": "shared-47.json",
+      "trace_sha256": "4d277e007452ee7fe287979fdc9f09f639dd7ea78e71bed44e97a20735ce746b",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "ec3dd9f80e83bee408b6c670f177563c9259be3167f771066bf484d7faa57252",
+      "receipts_sha256": "2968a2e60966e76538922e7587ac475b09a99b708402db7094d20df5326ef80a",
+      "counts": {
+        "cancels": 285,
+        "commands": 1536,
+        "fills": 509,
+        "lots": 829,
+        "placements": 1198,
+        "rejected": 53
+      },
+      "seed": 47,
+      "commands": 1536,
+      "gas_used": 201644089,
+      "markets": 4
+    },
+    {
+      "input": "shared-53.json",
+      "trace_sha256": "3135377942f919be25a580548ac8a77b910e854b5f9643e495ed24a7a7c5180a",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "dc46b7a0b111e7492a5aae2d0df6dffbdbc099c7140bac9fba9f94180e4ca9c7",
+      "receipts_sha256": "07176e533f78c84a6e4dfc7456b10456432c9f0683ec4bcc055c8a2be4751cae",
+      "counts": {
+        "cancels": 299,
+        "commands": 1536,
+        "fills": 511,
+        "lots": 820,
+        "placements": 1194,
+        "rejected": 43
+      },
+      "seed": 53,
+      "commands": 1536,
+      "gas_used": 200619831,
+      "markets": 4
+    },
+    {
+      "input": "shared-59.json",
+      "trace_sha256": "90ce46ad927bd1f064ee662999d28ce6d7396a0f9cde1309671153540694b023",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "b199fbeb749aca449d3a46f2bb95aa0abd2f54a28ef6aba04a1adfece4523341",
+      "receipts_sha256": "506d0b6502a66d2aed01d245f341d0ab19452ff5cf820434854cc3ed562c8945",
+      "counts": {
+        "cancels": 271,
+        "commands": 1536,
+        "fills": 481,
+        "lots": 775,
+        "placements": 1207,
+        "rejected": 58
+      },
+      "seed": 59,
+      "commands": 1536,
+      "gas_used": 206555811,
+      "markets": 4
+    },
+    {
+      "input": "shared-61.json",
+      "trace_sha256": "b47a2b046e7b407c7f96f547ebab8aa3f2902c268bfd4b1f205679c8ff799394",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "9b9b460cc2b2a70a75f1af56d92df414e65d23897cafe18c971f3efe23ff464a",
+      "receipts_sha256": "9d09730177332943a18336276e0c80bbad5bf5ea18e44507e00998313fb2aabe",
+      "counts": {
+        "cancels": 278,
+        "commands": 1536,
+        "fills": 486,
+        "lots": 763,
+        "placements": 1203,
+        "rejected": 55
+      },
+      "seed": 61,
+      "commands": 1536,
+      "gas_used": 210293200,
+      "markets": 4
+    },
+    {
+      "input": "small-block-41.json",
+      "trace_sha256": "c7e2e816c17d5b97a4a89b66f8ef98b34e024132afae7d5941b0f6aac16d1ed9",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "b9709379d33c7c5063cb6bff1470aa02e63978ca8b6a4430444202f1cb13f324",
+      "receipts_sha256": "7bc6fc8cc03f9c234d481d77e7527419e86ca5fc42f4347ece35f8a31bfea6db",
+      "counts": {
+        "cancels": 308,
+        "commands": 1536,
+        "fills": 489,
+        "lots": 760,
+        "placements": 1157,
+        "rejected": 71
+      },
+      "seed": 41,
+      "commands": 1536,
+      "gas_used": 197225223,
+      "markets": 4
+    },
+    {
+      "input": "small-block-43.json",
+      "trace_sha256": "cf3454043782a47584143fc2c7b63a67cb56cef6765e4d66d4685d7ea288faa1",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "5a4680c4e53b6c58f7e3a5be89e582db4dc929de0c6cec790dda6359743aab00",
+      "receipts_sha256": "6094c35f03b1be50e9b584883620578d884a47c34e07e634045917606c086d33",
+      "counts": {
+        "cancels": 280,
+        "commands": 1536,
+        "fills": 530,
+        "lots": 830,
+        "placements": 1194,
+        "rejected": 62
+      },
+      "seed": 43,
+      "commands": 1536,
+      "gas_used": 205310227,
+      "markets": 4
+    },
+    {
+      "input": "small-block-47.json",
+      "trace_sha256": "ce5de1551504e83fe9ccfe1cd316faf791745a77e2c4b89db139bba23b99437c",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "587f038cb51ec1e1a3273a0dd9dff1456e7df5646932e57cd91b8c9775c24a2f",
+      "receipts_sha256": "41357bd97fc6b3d436fc266e04391c0150bb49cab77e913f676a4331082be7d0",
+      "counts": {
+        "cancels": 285,
+        "commands": 1536,
+        "fills": 482,
+        "lots": 776,
+        "placements": 1170,
+        "rejected": 81
+      },
+      "seed": 47,
+      "commands": 1536,
+      "gas_used": 202366840,
+      "markets": 4
+    },
+    {
+      "input": "small-block-53.json",
+      "trace_sha256": "79794a52ed07ae66304afe0951df094cf6190eb8f4bcfd5ba70aad8063616c98",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "c57031b736307011221d893ae25cf03e95d0b389a9102884e4ab9d4315be65c2",
+      "receipts_sha256": "a3e93fe38d09ec5bfb8c37ba1f04aada3b0d48e0af23aa8e37509363e60bcbaa",
+      "counts": {
+        "cancels": 301,
+        "commands": 1536,
+        "fills": 473,
+        "lots": 768,
+        "placements": 1161,
+        "rejected": 74
+      },
+      "seed": 53,
+      "commands": 1536,
+      "gas_used": 202307269,
+      "markets": 4
+    },
+    {
+      "input": "small-block-59.json",
+      "trace_sha256": "9ab96e99b1cf0c66388a8ca17df5f35ae30150571b56fa51d62c036e1c8c171d",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "845decfadf4ac4fbbc1af4d0d4af56e38e2ebad76492a2d78f29551c236ba747",
+      "receipts_sha256": "8ae3631126114c388f5c93acbc906bf6fca316ed20b1e35f774f3b2eb5615552",
+      "counts": {
+        "cancels": 271,
+        "commands": 1536,
+        "fills": 449,
+        "lots": 721,
+        "placements": 1177,
+        "rejected": 88
+      },
+      "seed": 59,
+      "commands": 1536,
+      "gas_used": 207916194,
+      "markets": 4
+    },
+    {
+      "input": "small-block-61.json",
+      "trace_sha256": "6f6e8ab46ec8a99fd9d92324d977f0c4fd7c911450c0cd524a679e87d3d0cb43",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "751eb00b57ebbab7d989c8172fbd7cf5b16fadc39f31534aa1b3643372c60f28",
+      "receipts_sha256": "14583226b2e7c510fc86f573326fc2fb6d75cc7b479b2ad565659e1cc3ab4012",
+      "counts": {
+        "cancels": 278,
+        "commands": 1536,
+        "fills": 472,
+        "lots": 742,
+        "placements": 1197,
+        "rejected": 61
+      },
+      "seed": 61,
+      "commands": 1536,
+      "gas_used": 209475221,
+      "markets": 4
+    },
+    {
+      "input": "large-block-41.json",
+      "trace_sha256": "cc625e3ab16d07cc8eb6c098ce00c0eb13d47ec1772008336ee67e7750562439",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "4e5e1615b43ebf3b5e545e20cb2fe4c537f918ad1b78754ddbdf33c99b523ce4",
+      "receipts_sha256": "e66b9f789a3039ad3d384df696eb8e7ec2791a328482bae4c587252cd57b19d2",
+      "counts": {
+        "cancels": 299,
+        "commands": 1536,
+        "fills": 489,
+        "lots": 760,
+        "placements": 1166,
+        "rejected": 71
+      },
+      "seed": 41,
+      "commands": 1536,
+      "gas_used": 197061644,
+      "markets": 4
+    },
+    {
+      "input": "large-block-43.json",
+      "trace_sha256": "b243df686008448c3265412bbee11ea21f11e62b07f583d53dd29cc2b76c344c",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "6ecaa30fcf076fd78b1d1d3ac6ee403f2fcd2c199a62926620f24062e68d9fc2",
+      "receipts_sha256": "bbf5290e453379e5b7d87cdef656c24aab8b3e61238db0d6a0287a6a05227499",
+      "counts": {
+        "cancels": 276,
+        "commands": 1536,
+        "fills": 530,
+        "lots": 830,
+        "placements": 1198,
+        "rejected": 62
+      },
+      "seed": 43,
+      "commands": 1536,
+      "gas_used": 203264191,
+      "markets": 4
+    },
+    {
+      "input": "large-block-47.json",
+      "trace_sha256": "5ec8c0ef2d7ac759f619df1bed82cb1af955a873ecd7d98fd61681b1e3ad05ed",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "fa9104cecf3a68c33585090db56f1f69ec3cbadb7d9f53c3b31bb6893dc054f8",
+      "receipts_sha256": "98ab4f1f84bde89c4bf4fec0f4e2eb1781ab9208ce0b36297b037aaec7bf5a5f",
+      "counts": {
+        "cancels": 281,
+        "commands": 1536,
+        "fills": 482,
+        "lots": 776,
+        "placements": 1174,
+        "rejected": 81
+      },
+      "seed": 47,
+      "commands": 1536,
+      "gas_used": 199815269,
+      "markets": 4
+    },
+    {
+      "input": "large-block-53.json",
+      "trace_sha256": "ec5607ce039c4aa6057d7606a580e3cd19c944f9a3fdca3da768399c973e4c7e",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "2d11e600d9ffa5f14e5bc841b56a3b0acb2d62a16552da61271c28f29d52a3cc",
+      "receipts_sha256": "6a40dec8427c2efce77c62ab59e11a3e587a3d269fe10d0b9cbf4c1b92fc700b",
+      "counts": {
+        "cancels": 297,
+        "commands": 1536,
+        "fills": 473,
+        "lots": 768,
+        "placements": 1165,
+        "rejected": 74
+      },
+      "seed": 53,
+      "commands": 1536,
+      "gas_used": 200891957,
+      "markets": 4
+    },
+    {
+      "input": "large-block-59.json",
+      "trace_sha256": "1dfeaa2185c213685b56d452c56131572047a17b574d4a72e6f96a7bcc7ff303",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "ad3450e672052805844725a9a90c2363ad864eb702d7871fe963ef9e0f3a9be6",
+      "receipts_sha256": "b5b38db49df697ef03032e40dd94fe8001e57c1a323f4f3bf4ce3040dea2a754",
+      "counts": {
+        "cancels": 270,
+        "commands": 1536,
+        "fills": 449,
+        "lots": 721,
+        "placements": 1178,
+        "rejected": 88
+      },
+      "seed": 59,
+      "commands": 1536,
+      "gas_used": 205097735,
+      "markets": 4
+    },
+    {
+      "input": "large-block-61.json",
+      "trace_sha256": "fd1b73cdc98d5f807d67539c6c3d01d754dd8f11620ec6bd9c3aaf01b58e8497",
+      "initial_state_sha256": "43cda1be8bc8a6d1105a227cbb1f92a4c02656db8d0577e53567d57694db315a",
+      "state_sha256": "c0bff6c2b74b5f338347599011911cad80871431e8736f57ad575d5c2f8cf898",
+      "receipts_sha256": "b3fd57f8ae5ad34886da99012ea9c6fc3c3abdc2f4537c5c6b688553801e6fed",
+      "counts": {
+        "cancels": 273,
+        "commands": 1536,
+        "fills": 472,
+        "lots": 742,
+        "placements": 1202,
+        "rejected": 61
+      },
+      "seed": 61,
+      "commands": 1536,
+      "gas_used": 207630311,
+      "markets": 4
+    },
+    {
+      "input": "shared-collateral-prefix-1.json",
+      "trace_sha256": "408ca73cc633905ddd17b44d6d673dfb1fd8a11267d7d58dd84acdc2cc54d45a",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "18933437001d4a013daed7c80c49bdea5ac2886a78c7512b4c9cabc92c4bd6e6",
+      "receipts_sha256": "6987b392e297906a6e0ca45af8560b522afa0d418f947f8b06e73e3f4baa6aff",
+      "counts": {
+        "cancels": 0,
+        "commands": 2,
+        "fills": 0,
+        "lots": 0,
+        "placements": 1,
+        "rejected": 1
+      },
+      "seed": 0,
+      "commands": 2,
+      "gas_used": 194569,
+      "markets": 2
+    },
+    {
+      "input": "shared-collateral-prefix-2.json",
+      "trace_sha256": "fb27e8943ed1cdb72dd4ee64bf28e9c4c43f00923bb6ba785ee0cdc51ca4ab1c",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "18933437001d4a013daed7c80c49bdea5ac2886a78c7512b4c9cabc92c4bd6e6",
+      "receipts_sha256": "2fc765dc4ec47f09e100a70334897fbee88c0d6966536ba9f3f5dd107a2dfa86",
+      "counts": {
+        "cancels": 0,
+        "commands": 4,
+        "fills": 0,
+        "lots": 0,
+        "placements": 1,
+        "rejected": 3
+      },
+      "seed": 0,
+      "commands": 4,
+      "gas_used": 250381,
+      "markets": 2
+    },
+    {
+      "input": "shared-collateral-prefix-3.json",
+      "trace_sha256": "fee54d4292d351cbcc6ff8b24aecc88df8c203a3d4d83e7117f55cdf1408f531",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "b799690ebd532b435c222389199408a290520a0e8d13dad651411b055217a0f7",
+      "receipts_sha256": "ab5596bfe08340010b0f90cff02b8cd390eb7503bf37485b9e90922cd4c62a4a",
+      "counts": {
+        "cancels": 1,
+        "commands": 6,
+        "fills": 1,
+        "lots": 1,
+        "placements": 2,
+        "rejected": 3
+      },
+      "seed": 0,
+      "commands": 6,
+      "gas_used": 360224,
+      "markets": 2
+    },
+    {
+      "input": "shared-collateral-prefix-4.json",
+      "trace_sha256": "c488c4c2df19c036a2395ed91206ad5f504aa95d40130f7695ea2e3156d87712",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "d30e8c750185f70a8e23888083c9991d3e6a0ca9759ebcfc46ca4a9aa6a63d5f",
+      "receipts_sha256": "a0be8ab74098700d64fbaf4e886745e52528c045f83e10b4d4ab5776b549fe96",
+      "counts": {
+        "cancels": 1,
+        "commands": 8,
+        "fills": 2,
+        "lots": 2,
+        "placements": 4,
+        "rejected": 3
+      },
+      "seed": 0,
+      "commands": 8,
+      "gas_used": 581108,
+      "markets": 2
+    },
+    {
+      "input": "shared-collateral-prefix-5.json",
+      "trace_sha256": "b4a668cd7333d2c7d620fa53b66933aaeb8d84467f446debe63550b0fe6d924a",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "d30e8c750185f70a8e23888083c9991d3e6a0ca9759ebcfc46ca4a9aa6a63d5f",
+      "receipts_sha256": "f8d7dd6740198b0ce78b12b8cce1b34b12273309fbfd4acd803dc64c9d85b8cb",
+      "counts": {
+        "cancels": 1,
+        "commands": 9,
+        "fills": 2,
+        "lots": 2,
+        "placements": 4,
+        "rejected": 4
+      },
+      "seed": 0,
+      "commands": 9,
+      "gas_used": 610139,
+      "markets": 2
+    },
+    {
+      "input": "shared-collateral-prefix-6.json",
+      "trace_sha256": "dd56ba912a56bd0f6a792326e930229acc83d582af12d9636d4d96be3e1815a7",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "3bcb98aa7e3b1bc244253bb223c85f63549c9668c3e653045c8e5dde4aa8de71",
+      "receipts_sha256": "86171e0bf1b7906dd4114cecdcabb5c0f69a76a482f37d23ccb85290838360bb",
+      "counts": {
+        "cancels": 2,
+        "commands": 11,
+        "fills": 2,
+        "lots": 2,
+        "placements": 4,
+        "rejected": 5
+      },
+      "seed": 0,
+      "commands": 11,
+      "gas_used": 679505,
+      "markets": 2
+    },
+    {
+      "input": "shared-collateral-prefix-7.json",
+      "trace_sha256": "da981c57b14b60fdcd77809ad02fc2f6bbcdea9ba920ea5a39a5f2c5d822249d",
+      "initial_state_sha256": "69adf340dcfceec0c908d79f55c89fbbdd1ed432cba54a28c4024f8432794547",
+      "state_sha256": "29c67ee50f20c09eab37baa1fec0de31c4fa3b1492f26e984287b2bab3596666",
+      "receipts_sha256": "22618f6e47cc9e751127906412d0a5d106337d0cf538422459de38b54b17f336",
+      "counts": {
+        "cancels": 2,
+        "commands": 13,
+        "fills": 3,
+        "lots": 3,
+        "placements": 5,
+        "rejected": 6
+      },
+      "seed": 0,
+      "commands": 13,
+      "gas_used": 773233,
+      "markets": 2
+    },
+    {
+      "input": "v2-max-cross.json",
+      "trace_sha256": "1c77cd7783d7fb5695d2be42742f2bae1a5a09a0fcbe81a060c95f9ffb9ef021",
+      "initial_state_sha256": "5660a82001bc90ef194c8487ec5f0c4859dacc7938aec15d46e0fa66fed04849",
+      "state_sha256": "3601b3690f6597028abdb467a31fbe3d14dda3ec1160fadbe8960cbb7ebc2538",
+      "receipts_sha256": "90a88cb06ce7f3cc61c85f096aff82a93756768dad11530d42917c38aad7b3be",
+      "counts": {
+        "cancels": 2,
+        "commands": 15,
+        "fills": 2,
+        "lots": 2,
+        "placements": 6,
+        "rejected": 7
+      },
+      "seed": 20261129,
+      "commands": 15,
+      "gas_used": 1046706,
+      "markets": 3
+    }
+  ]
+}
