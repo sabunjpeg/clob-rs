@@ -15,7 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from eth_account import Account
-from trace_inputs import artifact, inputs
+from trace_inputs import artifact, file_sha256, inputs
 
 CHAIN_ID = 733177
 ZERO = '0x' + '00' * 32
@@ -153,7 +153,8 @@ def main():
                              'block_access_list_hash':block['blockAccessListHash'],'receipt_statuses':[int(r['status'],16) for r in receipts],
                              'logs':sum(len(r['logs']) for r in receipts)})
         assert {k:v for k,v in rows[0].items() if k != 'path'} == {k:v for k,v in rows[1].items() if k != 'path'}
-        print(json.dumps({'probe':'E06','client':version.splitlines()[:2], 'chain_id':CHAIN_ID,'genesis_hash':genesis_hash,
+        print(json.dumps({'probe':'E06','binary_sha256':file_sha256(args.reth),'solar_artifact_sha256':file_sha256(args.compiled),
+                          'client':version.splitlines()[:2], 'chain_id':CHAIN_ID,'genesis_hash':genesis_hash,
                           'trace_sha256':trace['trace_sha256'],'runtime_sha256':trace['runtime_sha256'],
                           'setup_commands':len(trace['setup']),'replay_commands':len(calls)-len(trace['setup']),
                           'transactions':tx_hashes,'bal_bytes':len(bal),'bal_sha256':hashlib.sha256(bal).hexdigest(),

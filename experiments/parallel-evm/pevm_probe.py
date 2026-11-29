@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from trace_inputs import artifact, calldata, inputs
+from trace_inputs import artifact, calldata, file_sha256, inputs
 
 REASONS = ['UnknownAccount', 'DuplicateId', 'InvalidPrice', 'InvalidQuantity', 'Overflow',
            'InsufficientFunds', 'SelfTrade', 'UnknownOrder', 'Unauthorized']
@@ -130,8 +130,9 @@ def main():
               'receipts_sha256':digest(results), 'final_state_sha256':digest(snapshot(after,owners,ids))}
     for field, observed in actual.items():
         assert native[field] == observed, (field,native[field],observed)
-    print(json.dumps({'probe':'E05','pevm_commit':'e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0',
-                      'fork':'Cancun','workers':args.workers,'setup_commands':len(funding),'commands':len(commands),
+    print(json.dumps({'probe':'E05','expected_pevm_commit':'e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0',
+                      'binary_sha256':file_sha256(args.binary),'native_sha256':file_sha256(args.native),
+                      'solar_artifact_sha256':file_sha256(args.compiled),'fork':'Cancun','workers':args.workers,'setup_commands':len(funding),'commands':len(commands),
                       'blocks':len(batches),'state_getters_per_checkpoint':len(getters),
                       'trace_sha256':calls['trace_sha256'],'runtime_sha256':calls['runtime_sha256'],
                       **actual,'native_counts':native['counts'],'per_transaction_evm_transitions_checked':sum(map(len,all_blocks)),

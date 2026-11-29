@@ -4,6 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("Run without Python -O so that all validation checks execute")
+
+
+def file_sha256(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
 
 def artifact(path):
     contracts = json.loads(Path(path).read_bytes())['contracts']
