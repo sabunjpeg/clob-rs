@@ -36,3 +36,26 @@ jobs:
         run: python3 experiments/evm/verify.py "${{ runner.temp }}/evm-verification.json"
       - name: Compare shared-ledger Solidity and native multi-book replay
         run: python3 -B experiments/evm/markets/verify.py "${{ runner.temp }}/evm-multibook-verification.json"
+  validator-evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the native evaluator and offline certificate verifier
+        run: |
+          cargo build --locked --release --manifest-path experiments/consensus/native-evaluator/Cargo.toml
+          cargo build --locked --release --manifest-path experiments/consensus/vote-check/Cargo.toml
+      - name: Verify native execution and delayed commitment controls
+        run: |
+          export CLOB_REVIEW_EVALUATOR="$PWD/experiments/consensus/native-evaluator/target/release/libclob_pipeline_eval.so"
+          python3 -B experiments/consensus/native-evaluator/check.py "$CLOB_REVIEW_EVALUATOR" "$RUNNER_TEMP/evaluator.json"
+          python3 -B experiments/consensus/test_delayed.py
+          python3 -B experiments/iteration2/pipeline/test_analysis.py
+      - name: Replay both calibration cohorts and verify their signed checkpoints
+        run: |
+          python3 -B experiments/iteration2/pipeline/workload.py "$RUNNER_TEMP/inputs" --seed 701 --heights 48 --batch-size 32
+          for mode in gated overlap; do
+            key="701-64-$mode"
+            tar -xzf "results/iteration2/pipeline/calibration/$key.tar.gz" -C "$RUNNER_TEMP"
+            python3 -B experiments/consensus/verify_trial.py "$RUNNER_TEMP/$key" "$RUNNER_TEMP/inputs" \
+              experiments/consensus/vote-check/target/release/clob-vote-check
+          done
