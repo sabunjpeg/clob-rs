@@ -212,3 +212,97 @@ impl Wal {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    struct Dir(std::path::PathBuf);
+    impl Dir {
+        fn new() -> Self {
+            let id = NEXT.fetch_add(1, Ordering::Relaxed);
+            let dir = std::env::temp_dir().join(format!("clob-fixture-wal-{}-{id}", std::process::id()));
+            fs::create_dir(&dir).unwrap();
+            Self(dir)
+        }
+    }
+    impl Drop for Dir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn restart_replays_events_in_order_and_preserves_signing_fences() -> Result<()> {
+        let tmp = Dir::new();
+        let binding = [5; 32];
+        let (mut wal, events) = Wal::open(&tmp.0, &binding)?;
+        assert!(events.is_empty());
+        assert!(Wal::open(&tmp.0, &binding).is_err());
+        assert_eq!(wal.append_event(b"first")?, 1);
+        wal.fence("Vote", 9, b"signed vote")?;
+        assert_eq!(wal.append_event(b"second")?, 2);
+        drop(wal);
+        assert!(Wal::open(&tmp.0, &[6; 32]).is_err());
+        let (mut wal, recovered) = Wal::open(&tmp.0, &binding)?;
+        assert_eq!(recovered, [b"first".to_vec(), b"second".to_vec()]);
+        let old = wal.file.metadata()?.len();
+        wal.fence("Vote", 9, b"signed vote")?;
+        assert_eq!(old, wal.file.metadata()?.len());
+        assert!(wal.fence("Vote", 9, b"different vote").is_err());
+        wal.fence("Timeout", 9, b"signed timeout")?;
+        assert_eq!(wal.append_event(b"third")?, 3);
+        Ok(())
+    }
+
+    #[test]
+    fn interrupted_final_frame_recovers_only_complete_prefix() -> Result<()> {
+        let tmp = Dir::new();
+        let path = tmp.0.join("wal.bin");
+        let binding = [9; 32];
+        let (mut wal, _) = Wal::open(&tmp.0, &binding)?;
+        wal.append_event(b"durable prior event")?;
+        wal.fence("Proposal", 1, b"durable prior proposal")?;
+        let durable = wal.file.metadata()?.len() as usize;
+        wal.append_event(b"incomplete terminal event")?;
+        drop(wal);
+        let full = fs::read(&path)?;
+        for cut in [1, 4, 18, PREFIX, PREFIX+DIGEST-1, PREFIX+DIGEST+1, full.len()-durable-1] {
+            fs::write(&path, &full[..durable+cut])?;
+            let (mut wal, events) = Wal::open(&tmp.0, &binding)?;
+            assert_eq!(events, [b"durable prior event".to_vec()]);
+            assert_eq!(wal.file.metadata()?.len() as usize, durable);
+            assert!(wal.fence("Proposal", 1, b"conflicting").is_err());
+            assert_eq!(wal.append_event(b"replacement")?, 2);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn corruption_and_invalid_record_order_fail_closed() -> Result<()> {
+        let tmp = Dir::new();
+        let path = tmp.0.join("wal.bin");
+        let binding = [2; 32];
+        let (mut wal, _) = Wal::open(&tmp.0, &binding)?;
+        wal.append_event(b"alpha")?;
+        let second = wal.file.metadata()?.len() as usize;
+        wal.append_event(b"beta")?;
+        drop(wal);
+        let full = fs::read(&path)?;
+        for position in [1, 12, second, second+11, second+12, second+16, second+24,
+                         second+PREFIX, second+PREFIX+DIGEST, full.len()-1] {
+            let mut bytes = full.clone();
+            bytes[position] ^= 1;
+            fs::write(&path, &bytes)?;
+            assert!(Wal::open(&tmp.0, &binding).is_err());
+        }
+        let mut missing = full[..40].to_vec();
+        missing.extend_from_slice(&full[second..]);
+        fs::write(&path, &missing)?;
+        assert!(Wal::open(&tmp.0, &binding).is_err());
+        Ok(())
+    }
+}
