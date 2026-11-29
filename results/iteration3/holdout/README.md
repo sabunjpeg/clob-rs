@@ -38,7 +38,7 @@ p=results/iteration3/holdout
 "$BAL_PY" -B experiments/iteration3/holdout/analyze.py "$p/bal" "$p/scheduler-check" "$p/scheduler" /tmp/holdout-summary-from-archive
 ```
 
-The independent BAL reviewer additionally recovered all 580 distinct Ethereum transaction signers across these archives and replayed all six native status and fill projections. The independent scheduler reviewer compared all 42 exact-output cases and 2,016 captured block intervals with a second reconstruction of each of the 36 seed ratios. [Signed-transaction replay](analysis-independent/bal_review.json) · [Independent scheduler audit](../holdout-audit/README.md)
+The independent BAL reviewer additionally recovered the same Ethereum signer from all 580 distinct transactions across these archives and replayed all six native status and fill projections. The independent scheduler reviewer compared all 42 exact-output cases and 2,016 captured block intervals with a second reconstruction of each of the 36 seed ratios. [Signed-transaction replay](analysis-independent/bal_review.json) · [Independent scheduler audit](../holdout-audit/README.md)
 
 ```sh
 "$BAL_PY" -B experiments/iteration3/holdout/bal_review.py results/iteration3/holdout/bal "$BAL_NATIVE_BIN"
