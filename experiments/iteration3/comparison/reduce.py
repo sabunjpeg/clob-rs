@@ -319,6 +319,7 @@ def report(trials, pairs, diags):
                  'Peer UDP payload totals cover the interval from workload release until all four validators verified H18. They include consensus traffic for empty finality carriers and QUIC overhead where applicable. Self-addressed sends are counted separately. The measurement excludes IP/UDP headers. Tracing and the short separate workload affect the rates.', '']
         text += table(['Arm', 'Status', 'Window (s)', 'Remote peer bytes', 'Self bytes', 'Remote bytes/nonempty block', 'Remote bytes/s'],
                       ([r.get(k) for k in ('arm','status','window_s','remote_peer_bytes','self_addressed_bytes','remote_peer_bytes_per_nonempty_block','remote_peer_bytes_per_s')] for r in diags if r['case'] == 'bandwidth'))
+    text += ['', 'Vote overlap counts all measured-height dispatch events, including multiple rounds, when that validator’s execution frontier was below the proposed height. The first-dispatch data use the distinct canonical-filtered definition above. The timing files and public witness archives support separate reproduction of event reduction and of protocol proof validation.', '']
     failures = [r for r in trials if r['status'] != 'complete']
     if failures:
         text += ['', '## Incomplete trials', '', *table(['Trial', 'Status', 'Error', 'Cohort observed at quorum', 'Planned cohort'],
@@ -493,6 +494,19 @@ def main():
         summary += f"\nThe independent reduction matched {sum(r['fields_compared'] for r in checks)} fields across {len(checks)} repeat trial records.\n"
     if not a.no_figure:
         summary += '\n![Intact load trials, throughput, latency, backlog and dispatched votes](intact-load.png)\n\n![Within-seed C/B ratios at each offer](paired-effects.png)\n'
+    summary += '''
+## Reproduction
+
+From the repository root, supply the extracted trial directories, the four extracted diagnostic directories under `$DIAGNOSTICS`, and the JSON produced by the independent signed-evidence reduction. The figure renderer requires Matplotlib 3.7 or newer.
+
+```sh
+python3 -B experiments/iteration3/comparison/reduce.py \\
+  --calibration "$CALIBRATION" --primary "$PRIMARY" --repeat "$REPEAT" \\
+  --diagnostic "$DIAGNOSTICS/leader-B" --diagnostic "$DIAGNOSTICS/leader-C" \\
+  --diagnostic "$DIAGNOSTICS/bandwidth-B" --diagnostic "$DIAGNOSTICS/bandwidth-C" \\
+  --independent-metrics "$REPEAT_METRICS" --output "$OUTPUT"
+```
+'''
     (a.output/'summary.md').write_text(summary)
     if not a.no_figure:
         plot(trials, a.output)
