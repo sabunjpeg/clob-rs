@@ -7,7 +7,6 @@ mod provider;
 mod reader;
 mod wal;
 
-use alloy_rlp::Encodable;
 use anyhow::{Context, Result, bail, ensure};
 use application::{App, Chain, Policy, Reader, Revision};
 use monad_consensus::messages::consensus_message::ProtocolMessage;
@@ -58,6 +57,21 @@ pub fn mono_ns() -> u64 {
         0
     );
     ts.tv_sec as u64 * 1_000_000_000 + ts.tv_nsec as u64
+}
+
+fn safety_message(msg: &Outbound) -> Option<(&'static str, u64)> {
+    let Outbound::Consensus(signed) = msg else {
+        return None;
+    };
+    let protocol = &(***signed).message;
+    let kind = match protocol {
+        ProtocolMessage::Vote(_) => "Vote",
+        ProtocolMessage::Proposal(_) => "Proposal",
+        ProtocolMessage::Timeout(_) => "Timeout",
+        ProtocolMessage::NoEndorsement(_) => "NoEndorsement",
+        ProtocolMessage::RoundRecovery(_) | ProtocolMessage::AdvanceRound(_) => return None,
+    };
+    Some((kind, protocol.get_round().0))
 }
 
 struct Host {
@@ -132,6 +146,32 @@ impl Host {
         Ok(())
     }
     fn commands(&mut self, commands: Vec<Cmd>, replay: bool, index: u64) -> Result<()> {
+        if replay && !self.wal.fenced_at(index).is_empty() {
+            let generated: Vec<_> = commands
+                .iter()
+                .filter_map(|cmd| {
+                    let message = match cmd {
+                        Command::RouterCommand(
+                            RouterCommand::Publish { message, .. }
+                            | RouterCommand::PublishWithPriority { message, .. },
+                        ) => message,
+                        _ => return None,
+                    };
+                    let (kind, round) = safety_message(message)?;
+                    let digest: [u8; 32] = Sha256::digest(alloy_rlp::encode(message)).into();
+                    Some((kind, round, digest))
+                })
+                .collect();
+            for sent in self.wal.fenced_at(index) {
+                ensure!(
+                    generated.contains(sent),
+                    "consensus replay did not reproduce persisted {} for round {} after input {}",
+                    sent.0,
+                    sent.1,
+                    index
+                );
+            }
+        }
         for cmd in commands {
             match cmd {
                 Command::RouterCommand(

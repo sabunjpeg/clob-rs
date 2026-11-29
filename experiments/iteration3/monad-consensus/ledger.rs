@@ -1,5 +1,5 @@
 use crate::{Commit, EPT, Event, SCT, ST};
-use alloy_rlp::{Decodable, Encodable};
+use alloy_rlp::Decodable;
 use anyhow::{Context, Result, ensure};
 use monad_blocksync::messages::message::{
     BlockSyncBodyResponse, BlockSyncHeadersResponse, BlockSyncResponseMessage,
