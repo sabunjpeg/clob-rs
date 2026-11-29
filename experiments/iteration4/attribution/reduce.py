@@ -211,6 +211,33 @@ def compare_historical_stocks(rows):
         comparisons.append(comparison)
     return sorted(comparisons,key=lambda r:(r["seed"],r["arm"]))
 
+
+def check_repeat_metrics(rows, path):
+    """Check the repeat analyst's separate event-level reconstruction and signed archive identities."""
+    audit_rows = read(path)["trials"]
+    actual = {r["trial"]:r for r in rows if r["panel"]=="repeat"}
+    check(len(audit_rows)==len(actual)==8 and {a["key"] for a in audit_rows}==set(actual), "Independent repeat keys")
+    checks = []
+    for audit in audit_rows:
+        row = actual[audit["key"]]
+        fields = {k:(row[k],audit[k]) for k in ("panel","arm","seed","rate","status","condition","delta_ms")}
+        if row["status"] == audit["status"] == "complete":
+            check(audit["signature_check"]>0, f"Missing independent signature check for {row['trial']}")
+            keys = {"pace_ms":"vote_pace_ms","roster_sha256":"signed_roster_sha256","manifest":"manifest_sha256",
+                    "driver_sha":"consensus_driver","tail_verified_commands_s":"verified_commands_s","tail_verified_fills_s":"verified_fills_s",
+                    "tail_verified_blocks_s":"steady_verified_blocks_s","release_within_1s":"release_within_one_second",
+                    "pending_q1":"first_pending","pending_q4":"last_pending","finite_window_pass":"passed","drain_ms":"drain_ms",
+                    "admitted_unexecuted_peak":"peak_admitted_pending","votes_before_execution":"early_votes","votes":"votes","window_s":"measured_seconds"}
+            fields.update({k:(row[k],audit[v]) for k,v in keys.items()})
+            for stage, dist in audit["stages"].items():
+                name = "verified_observed" if stage=="observed_verified" else stage
+                fields.update({f"{name}_{q}_ms":(row[f"{name}_{q}_ms"],value) for q,value in dist.items()})
+        for field,(a,b) in fields.items():
+            same = math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-8) if isinstance(a,float) and isinstance(b,(int,float)) else a==b
+            check(same,f"Independent repeat {row['trial']} {field} differs: {a} versus {b}")
+        checks.append(dict(trial=row["trial"],condition=row["condition"],status=row["status"],checked_fields=len(fields)))
+    return checks
+
 def median(rows, field):
     values = [r[field] for r in rows if r.get(field) is not None]
     return statistics.median(values) if values else None
@@ -237,10 +264,10 @@ def report(rows, pairs, probes, historical):
     for r in normal:
         group[r["panel"],r["condition"]].append(r)
     parts = ["# Vote pacing at an offered 4.92 blocks/s",
-             "Each trial used four validators on one cloud host, eight prelude blocks, 60 measured blocks, "
+             "Each 4.92 blocks/s trial used four validators on one cloud host, eight prelude blocks, 60 measured blocks, "
              "32 commands and 16 fills per nonempty block. The 4.92 blocks/s offer releases one block every 203.25 ms. "
              "B-stock and C-stock use their original release binaries. The C parameter controls share an experimental release binary. "
-             "Each condition has two primary seeds and one independent seed.",
+             "Each unprofiled condition at this offer has two primary seeds and one independent seed.",
              "## Verification latency and backlog",
              "The primary columns give the median of each trial-level measure across seeds 911 and 929. "
              "The independent columns give seed 1451. Verified p95 measures elapsed time from scheduled release "
@@ -323,7 +350,9 @@ def report(rows, pairs, probes, historical):
     if len(complete) != len(rows):
         parts.append(table(["Panel","Trial","Status","Error"],([r.get(k) for k in ("panel","trial","status","error")]
                             for r in rows if r["status"] != "complete")))
-    parts += ["![Individual seed latency, backlog and plateau probe observations](pacing-results.png)",
+    parts += ["The matched comparisons cover this host, workload and four-validator deployment. "
+              "The direct timing records and signed-stage reconstruction are needed to distinguish where time accumulated.",
+              "![Individual seed latency, backlog and plateau probe observations](pacing-results.png)",
               "[Same-seed contrasts](contrasts.csv) · [Trial-level data](trials.csv) · [H12–H40 per-height clocks](capacity-heights.csv)"]
     return "\n\n".join(parts) + "\n"
 
@@ -372,6 +401,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw",type=Path,required=True,help="Contains primary, repeat, capacity and profile panels")
     ap.add_argument("--audits",type=Path,help="Independent per-panel, per-trial signed report root")
+    ap.add_argument("--independent-metrics",type=Path,help="Separate eight-condition repeat reconstruction, including signed rosters")
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--no-figures",action="store_true")
     args=ap.parse_args()
@@ -382,7 +412,26 @@ def main():
     for name,data in (("trials",rows),("contrasts",pairs),("capacity",probes),
                       ("capacity-heights",points),("provisional-dispatch",dispatches),("stock-replication",historical)):
         bc["write_csv"](args.out/(name+".csv"),data)
-    (args.out/"summary.md").write_text(report(rows,pairs,probes,historical))
+    summary=report(rows,pairs,probes,historical)
+    if args.independent_metrics:
+        checks=check_repeat_metrics(rows,args.independent_metrics)
+        bc["write_csv"](args.out/"repeat-crosscheck.csv",checks)
+        summary+=f"\nThe separate event-level reduction of the eight repeat trials matched {sum(r['checked_fields'] for r in checks)} timing and provenance fields.\n"
+    summary += """
+## Reproduction
+
+With the raw archives restored under `$RAW`, run from the repository root.
+
+```sh
+python3 -B experiments/iteration4/attribution/reduce.py \\
+  --raw "$RAW" --audits results/iteration4/attribution/audits \\
+  --independent-metrics results/iteration4/attribution/independent/metrics.json \\
+  --out "$OUTPUT"
+```
+
+Matplotlib 3.7 or later renders the figure. Adding `--no-figures` regenerates the same CSVs and Markdown using only the Python standard library.
+"""
+    (args.out/"summary.md").write_text(summary)
     if not args.no_figures:
         plot(rows,probes,args.out)
 
