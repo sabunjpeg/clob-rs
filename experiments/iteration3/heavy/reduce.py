@@ -47,20 +47,28 @@ def chronologies(path, report):
                 seen[k] = e["mono_ns"]
             elif e["kind"] == "vote_dispatch":
                 votes.append((target, e["mono_ns"], e["executed_height"] < e["height"]))
-    service = [seen[i, h, "executed"]-seen[i, h, "admitted"]
-               for i in range(4) for h in range(lo+1, hi+1)]
+    service_by_node = [[seen[i, h, "executed"]-seen[i, h, "admitted"]
+                        for h in range(lo+1, hi+1)] for i in range(4)]
+    service = [ns for row in service_by_node for ns in row]
     bound = 1000*report["worker_delay_us"]
     if min(service) < bound:
         raise ValueError(f"elapsed worker bound {min(service)} below injected delay {bound}")
-    leads = []
+    leads_by_node = [[] for _ in range(4)]
     for (i, h), when, early in votes:
         lead = seen[i, h, "executed"]-when
         if (lead > 0) != early or (early and report["mode"] == "gated"):
             raise ValueError("disagreement between local vote timestamp and recorded execution frontier")
-        leads.append(lead)
+        leads_by_node[i].append(lead)
+    leads = [ns for per_node in leads_by_node for ns in per_node]
+    local = []
+    for i,(durations,offsets) in enumerate(zip(service_by_node,leads_by_node)):
+        local.append(dict(node=i, heights=len(durations), dispatches=len(offsets),
+                          early_fraction=sum(t>0 for t in offsets)/len(offsets),
+                          **{"admit_execute_"+q+"_ms":v for q,v in distribution(x/MILLISECOND for x in durations).items()},
+                          **{"vote_lead_"+q+"_ms":v for q,v in distribution(x/MILLISECOND for x in offsets).items()}))
     return (distribution(x/MILLISECOND for x in service),
             distribution(x/MILLISECOND for x in leads), min(service)/MILLISECOND,
-            sum(lead > 0 for lead in leads), len(leads))
+            sum(lead > 0 for lead in leads), len(leads), local)
 
 
 def reduce_panel(root, audits):
@@ -68,7 +76,7 @@ def reduce_panel(root, audits):
     panel = plan["panel"]
     if plan["trials"] != make_plan(panel):
         raise ValueError("unexpected panel order or membership")
-    rows, failures = [], []
+    rows, failures, nodes = [], [], []
     for trial in plan["trials"]:
         key = trial["key"]
         path = root / key
@@ -97,7 +105,11 @@ def reduce_panel(root, audits):
                 or min(n["commit_height"] for n in audit["nodes"]) < HEIGHTS+3):
             raise ValueError(f"signed/economic audit mismatch: {key}")
         stats = analyze(path)
-        service, lead, service_min, early, votes = chronologies(path, report)
+        service, lead, service_min, early, votes, local = chronologies(path, report)
+        for n in local:
+            backlog = stats["node_ordered_unexecuted"][n["node"]]
+            nodes.append(dict(panel=panel,key=key,seed=trial["seed"],size=trial["batch_size"],sleep_ms=trial["sleep_ms"],
+                              mode=trial["mode"],ordered_pending_mean=backlog["mean"],ordered_pending_peak=backlog["peak"],**n))
         if (early, votes) != (stats["votes_before_current_execution"], stats["votes"]):
             raise ValueError(f"vote counters disagree at {key}")
         lat = stats["scheduled_to_quorum_ms"]
@@ -116,7 +128,7 @@ def reduce_panel(root, audits):
                          **{f"vote_lead_{q}_ms": v for q,v in lead.items()}, early_votes=early,
                          vote_dispatches=votes, early_vote_fraction=early/votes,
                          manifest_sha256=expected["manifest_sha256"]))
-    return rows, failures
+    return rows, failures, nodes
 
 
 def paired(rows):
@@ -207,8 +219,10 @@ def main():
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     data = [reduce_panel(directory,audits) for directory,audits in args.panel]
-    rows = [r for complete,_ in data for r in complete]
-    failures = [r for _,missing in data for r in missing]
+    rows = [r for complete,_,_ in data for r in complete]
+    failures = [r for _,missing,_ in data for r in missing]
+    nodes = [r for _,_,local in data for r in local]
+    save_csv(args.out/"nodes.csv",nodes)
     if failures:
         save_csv(args.out/"failures.csv",failures)
     if len({(r["panel"],r["key"]) for r in rows})!=len(rows):raise ValueError("repeated trial")
