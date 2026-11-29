@@ -1,5 +1,6 @@
 """Audit four genuine Monad validators' public per-node ledgers, signed packets and synced journals."""
 import argparse
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from functools import lru_cache
 from hashlib import sha256
@@ -31,7 +32,7 @@ def roots(rec, expected):
             f"durable execution roots at {expected['height']}")
 
 
-def native_journal(raw, manifest_bytes, chain):
+def native_journal(raw, manifest_bytes, chain, bodies):
     p, assigned, executed = 0, 0, 0
     kinds = Counter()
     branches = {GENESIS:(0,GENESIS)}
@@ -53,6 +54,8 @@ def native_journal(raw, manifest_bytes, chain):
                     and h < len(chain) and bytes(r["id"]).hex()==chain[h]["block_id"], "native admission identity")
             if r["body"] is not None:
                 require(h == assigned+1 and h - executed <= 3, "native execution capacity/admission gap")
+                expected = bodies[h-1] if h <= len(bodies) else b"[]"
+                require(r["body"].encode()==expected, "persisted body differs from frozen workload")
                 assigned = h
             else:
                 require(h <= assigned, "sibling alias lacks canonical body")
@@ -138,6 +141,55 @@ def rows(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 
 
+def check_frontiers(logs, chain, signed_votes):
+    assigned=executed=ordered=maximum=ahead=0
+    restarts=0
+    prev=-1
+    vote_times=[]
+    votes=[]
+    for e in logs:
+        kind,h,t=e["kind"],e["height"],e["mono_ns"]
+        require(t>=prev,"nonmonotonic local event")
+        prev=t
+        if kind=="native_ready":
+            restored=e["replayed_executions"]
+            restored_tip=restored+e["resumed_jobs"]
+            require(assigned<=restored_tip and executed<=e["executed_height"]<=restored_tip and ordered<=h,
+                    "native durable checkpoint regressed")
+            assigned,executed,ordered=restored_tip,e["executed_height"],h
+            restarts+=1
+        elif kind=="admitted":
+            require(h==assigned+1 and e["block_id"]==chain[h]["block_id"] and e["outstanding"]==h-executed,
+                    "admission contradicts local execution frontier")
+            assigned=h
+            require(1<=assigned-executed<=3,"three-height work bound exceeded")
+            maximum=max(maximum,assigned-executed)
+        elif kind=="branch_admitted":
+            require(h<=assigned and e["block_id"]==chain[h]["block_id"],"branch admission changed normalized state")
+        elif kind=="executed":
+            require(h==executed+1 and h<=assigned,"nonconsecutive work completion")
+            executed=h
+        elif kind=="ordered":
+            require(h==ordered+1 and h<=assigned,"nonconsecutive order observation")
+            ordered=h
+        elif kind=="verified":
+            require(h<=executed and h+3<=ordered,"verified result before local execution and final anchor")
+        elif kind=="vote_dispatch":
+            require(h<=assigned and h<=executed+3 and e["executed_height"]==executed,
+                    "vote frontier contradicts native work events")
+            vote_times.append(t)
+            votes.append(bytes.fromhex(e["upstream_id"]))
+            ahead+=h>executed
+    matched=set()
+    for t,up in signed_votes:
+        i=bisect_right(vote_times,t)-1
+        require(i>=0 and i not in matched and votes[i]==up,"signed vote not linked to local native gate")
+        matched.add(i)
+    require(len(matched)>0,"no independently matched signed native vote")
+    return dict(votes=len(votes), matched_fenced_votes=len(matched), votes_before_execution=ahead,
+                max_native_outstanding=maximum, process_starts=restarts)
+
+
 def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs, required):
     member = json.loads(roster_bytes)[index]
     require(member["index"]==index,"physical node/roster mismatch")
@@ -145,7 +197,7 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
     binding = sha256(b"clob-rs/monad-wal/1\0"+index.to_bytes(8,"big")+
                      sha256(roster_bytes).digest()+sha256(manifest_bytes).digest()).digest()
     wal = read_wal((base/"wal.bin").read_bytes(),binding)
-    branches,native_final,native_counts = native_journal((base/"app/native.wal").read_bytes(),manifest_bytes,chain)
+    branches,native_final,native_counts = native_journal((base/"app/native.wal").read_bytes(),manifest_bytes,chain,bodies)
     sources={"header":{}, "qc":{}}
     local_votes=defaultdict(dict)
     frames = [0] + [seq for seq,_ in wal.events]
@@ -158,6 +210,7 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
             require(author==own,"egress author does not match local identity")
             signed[sha256(raw).digest()] = (raw,kind,rd)
     checked_dispatch = Counter()
+    sent_votes=[]
     for e in transcript:
         kind = e["kind"]
         if kind not in ("Proposal","Vote","Timeout","NoEndorsement","RoundRecovery","AdvanceRound"):
@@ -173,7 +226,10 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
             frame, stored = wal.fences[k,rd]
             limit = frames[ordinal+1] if ordinal+1<len(frames) else wal.records+1
             require(stored==digest and frame < limit,"missing pre-send safety fence")
-        evidence_tree(wire(raw),sources,proofs,ordinal)
+        message=wire(raw)
+        if k==2:
+            sent_votes.append((e["mono_ns"],message[2][0][1][2][0][0]))
+        evidence_tree(message,sources,proofs,ordinal)
         checked_dispatch[kind]+=1
     for ordinal, (_,raw) in enumerate(wal.events,1):
         event=wire(raw)
@@ -195,6 +251,9 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
     senders=set()
     for block in local_headers:
         hdr=proofs.headers[block]
+        parent=hdr[2][0][0]
+        require((parent==GENESIS and number(hdr[4])==1) or (parent in proofs.headers and
+                number(proofs.headers[parent][4])+1==number(hdr[4])), "real header height or parent")
         senders.add(check_block(hdr,payloads[hdr[9]],bodies,chain))
     require(len(senders)==1,"carrier account changed in this fixed workload")
     # For each actual finalization boundary, reconstruct prior local certificates
@@ -227,6 +286,7 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
         parent=block
     logs = rows(base/"app/events.jsonl")
     event_summary=check_events(logs,chain,required)
+    frontier=check_frontiers(logs,chain,sent_votes)
     for e in logs:
         kind,h=e["kind"],e["height"]
         if kind in ("ordered","verified"):
@@ -239,7 +299,7 @@ def verify_node(index, base, roster_bytes, manifest_bytes, chain, bodies, proofs
                         "local verified record lacks durable H+3")
     return dict(node=index,input_events=len(wal.events),wal_frames=wal.records,signing_fences=len(wal.fences),
                 fenced_or_authenticated_dispatches=dict(checked_dispatch), final_height=len(markers),native=native_counts,
-                events=event_summary,local_headers=len(local_headers),carrier=next(iter(senders)))
+                events=event_summary,frontiers=frontier,local_headers=len(local_headers),carrier=next(iter(senders)))
 
 
 def main():
