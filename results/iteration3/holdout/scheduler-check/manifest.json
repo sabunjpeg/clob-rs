@@ -1,0 +1,29 @@
+{
+  "source": "0edaa88a863cad3b258c03c1bfbceead604a9b7a",
+  "action": "check",
+  "order": 39729,
+  "binary_sha256": "44fe200dfb3761f8eb2b90cad57982a1485f8b50d0ded889119f5f4a65aa8a0d",
+  "scheduler_source": "39f729d987c9cf33a2eaa114e9e207feeae5f7ba",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "kernel": "6.18.57",
+  "python": "3.12.14",
+  "argv": [
+    "experiments/iteration3/holdout/scheduler.py",
+    "check",
+    "/workspace/dsr2-scheduler/experiments/scheduling/target/release/clob-schedule",
+    "/workspace/scratch/reviewer/dsr3-holdout-check"
+  ],
+  "started": 1795965516.1482837,
+  "qualified_manifest_sha256": null,
+  "expected_rows": 42,
+  "status": "complete",
+  "finished": 1795965518.062794
+}

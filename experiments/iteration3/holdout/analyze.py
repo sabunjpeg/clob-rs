@@ -15,7 +15,7 @@ from scheduler import METHODS, SEEDS, SCENARIOS, fields, hashfile
 
 def save(path, rows):
     with path.open("x",newline="") as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]))
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

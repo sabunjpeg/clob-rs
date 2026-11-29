@@ -61,7 +61,7 @@ def main():
     meta=dict(source=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
               action=a.action,order=ORDER,binary_sha256=hashfile(binary),scheduler_source=historical["source"],
               affinity=sorted(os.sched_getaffinity(0)),cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
-              memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),cpu=historical["cpu_model"],
+              memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),cpu=next(line.split(":",1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name")),
               kernel=platform.release(),python=platform.python_version(),argv=sys.argv,started=time.time(),
               qualified_manifest_sha256=hashfile(a.qualified/"manifest.json") if a.qualified else None,
               expected_rows=len(groups)*len(METHODS),status="incomplete")
