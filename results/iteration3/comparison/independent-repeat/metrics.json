@@ -1,0 +1,384 @@
+{
+  "rows": [
+    {
+      "key": "937-4.92-C",
+      "status": "complete",
+      "arm": "C",
+      "seed": 937,
+      "rate": 4.92,
+      "restart": false,
+      "stages": {
+        "ordered": {
+          "p50": 3796.186011,
+          "p95": 6192.83007,
+          "p99": 6494.850524
+        },
+        "executed": {
+          "p50": 3196.757491,
+          "p95": 5595.129738,
+          "p99": 5898.710891
+        },
+        "verified": {
+          "p50": 4708.045019,
+          "p95": 7104.619922,
+          "p99": 7408.280089
+        },
+        "observed_verified": {
+          "p50": 4708.181104,
+          "p95": 7104.700749,
+          "p99": 7408.871562
+        }
+      },
+      "signed_roster_sha256": "30d1a61a3497670fc158b1fc6d9e20ab0b52e85a643f228bcb631400874c443e",
+      "manifest_sha256": "21913abe1b85edde6856dd1dc86a167d9f6b860a1897d1de7ee2acc370c7c8e4",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 104.95999999328257,
+      "verified_fills_s": 52.47999999664128,
+      "steady_verified_blocks_s": 3.27999999979008,
+      "release_within_one_second": 1.0,
+      "first_pending": 8.38931518292678,
+      "last_pending": 23.26943027335113,
+      "passed": false,
+      "drain_ms": 7205.028057,
+      "peak_admitted_pending": 1,
+      "early_votes": 0,
+      "votes": 399,
+      "measured_seconds": 12.195121951,
+      "recovery": null
+    },
+    {
+      "key": "937-4.92-B",
+      "status": "complete",
+      "arm": "B",
+      "seed": 937,
+      "rate": 4.92,
+      "restart": false,
+      "stages": {
+        "ordered": {
+          "p50": 425.885269,
+          "p95": 433.526721,
+          "p99": 438.723004
+        },
+        "executed": {
+          "p50": 13.222976,
+          "p95": 19.861875,
+          "p99": 24.43544
+        },
+        "verified": {
+          "p50": 1035.650245,
+          "p95": 1043.292012,
+          "p99": 1048.486102
+        },
+        "observed_verified": {
+          "p50": 1036.081041,
+          "p95": 1043.425733,
+          "p99": 1049.307366
+        }
+      },
+      "signed_roster_sha256": "f7ec93fe94c8f72c08c330904012a9ea631b78d4a64e63cbccfd9304d1e35252",
+      "manifest_sha256": "21913abe1b85edde6856dd1dc86a167d9f6b860a1897d1de7ee2acc370c7c8e4",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 174.9333333221376,
+      "verified_fills_s": 87.4666666610688,
+      "steady_verified_blocks_s": 5.4666666663168,
+      "release_within_one_second": 1.0,
+      "first_pending": 5.099425684234248,
+      "last_pending": 4.883460953153234,
+      "passed": true,
+      "drain_ms": 0.0,
+      "peak_admitted_pending": 1,
+      "early_votes": 0,
+      "votes": 240,
+      "measured_seconds": 12.195121951,
+      "recovery": null
+    },
+    {
+      "key": "937-3.28-C",
+      "status": "complete",
+      "arm": "C",
+      "seed": 937,
+      "rate": 3.28,
+      "restart": false,
+      "stages": {
+        "ordered": {
+          "p50": 851.752596,
+          "p95": 888.912941,
+          "p99": 891.891361
+        },
+        "executed": {
+          "p50": 253.237585,
+          "p95": 291.419867,
+          "p99": 301.551229
+        },
+        "verified": {
+          "p50": 1760.225429,
+          "p95": 1801.474143,
+          "p99": 1803.556511
+        },
+        "observed_verified": {
+          "p50": 1760.352954,
+          "p95": 1801.629142,
+          "p99": 1804.717178
+        }
+      },
+      "signed_roster_sha256": "054caa0310e6b3ce83d150148ffcc1042c32c16eba09879a77b5e283fce38598",
+      "manifest_sha256": "36f39317dc7dbe64f7e5e9a9120797323517361bd16c2b453ff199c2f7c0e73c",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 104.95999999328257,
+      "verified_fills_s": 52.47999999664128,
+      "steady_verified_blocks_s": 3.27999999979008,
+      "release_within_one_second": 1.0,
+      "first_pending": 5.915177987361607,
+      "last_pending": 5.7123812049640685,
+      "passed": true,
+      "drain_ms": 1413.865525,
+      "peak_admitted_pending": 1,
+      "early_votes": 0,
+      "votes": 262,
+      "measured_seconds": 12.195121951,
+      "recovery": null
+    },
+    {
+      "key": "937-3.28-B",
+      "status": "complete",
+      "arm": "B",
+      "seed": 937,
+      "rate": 3.28,
+      "restart": false,
+      "stages": {
+        "ordered": {
+          "p50": 632.120785,
+          "p95": 936.147438,
+          "p99": 937.994475
+        },
+        "executed": {
+          "p50": 13.299665,
+          "p95": 20.87128,
+          "p99": 30.995066
+        },
+        "verified": {
+          "p50": 1545.527492,
+          "p95": 1850.791029,
+          "p99": 1852.638636
+        },
+        "observed_verified": {
+          "p50": 1546.152785,
+          "p95": 1851.097559,
+          "p99": 1853.412759
+        }
+      },
+      "signed_roster_sha256": "dfb5d14e39d2a4dac3f7b9dacbd7d5a5663de9843b67eb4bee252121fde16b3e",
+      "manifest_sha256": "36f39317dc7dbe64f7e5e9a9120797323517361bd16c2b453ff199c2f7c0e73c",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 122.45333332549632,
+      "verified_fills_s": 61.22666666274816,
+      "steady_verified_blocks_s": 3.82666666642176,
+      "release_within_one_second": 1.0,
+      "first_pending": 5.466925950907268,
+      "last_pending": 5.18056789471967,
+      "passed": true,
+      "drain_ms": 0.0,
+      "peak_admitted_pending": 1,
+      "early_votes": 0,
+      "votes": 236,
+      "measured_seconds": 12.195121951,
+      "recovery": null
+    },
+    {
+      "key": "947-3.28-C",
+      "status": "complete",
+      "arm": "C",
+      "seed": 947,
+      "rate": 3.28,
+      "restart": true,
+      "stages": {
+        "ordered": {
+          "p50": 1845.904716,
+          "p95": 3879.88303,
+          "p99": 4343.179423
+        },
+        "executed": {
+          "p50": 1160.893623,
+          "p95": 3199.329953,
+          "p99": 3484.431201
+        },
+        "verified": {
+          "p50": 3136.338157,
+          "p95": 5182.977247,
+          "p99": 5485.740489
+        },
+        "observed_verified": {
+          "p50": 3136.763287,
+          "p95": 5183.685195,
+          "p99": 5485.829848
+        }
+      },
+      "signed_roster_sha256": "44077d0619a9dbd7d4dcf92b31d69f44bc69c96001eecc92b7f2c56959a4b17a",
+      "manifest_sha256": "85a17fc911b3d7eb9cd88489e0d277bdbcc87fce7b5b70006924d17e3cd54e8b",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 80.4693333281833,
+      "verified_fills_s": 40.23466666409165,
+      "steady_verified_blocks_s": 2.514666666505728,
+      "release_within_one_second": 1.0,
+      "first_pending": 5.900878250077832,
+      "last_pending": 11.819119671832247,
+      "passed": false,
+      "drain_ms": 4878.099198,
+      "peak_admitted_pending": 2,
+      "early_votes": 0,
+      "votes": 255,
+      "measured_seconds": 12.195121951,
+      "recovery": {
+        "target": 18,
+        "quorum_progress": 2,
+        "ready_ms": 113.148607,
+        "catchup_ms": 313.424002,
+        "already_known": false
+      }
+    },
+    {
+      "key": "947-3.28-B",
+      "status": "complete",
+      "arm": "B",
+      "seed": 947,
+      "rate": 3.28,
+      "restart": true,
+      "stages": {
+        "ordered": {
+          "p50": 794.024516,
+          "p95": 1083.34919,
+          "p99": 1098.886421
+        },
+        "executed": {
+          "p50": 123.639606,
+          "p95": 451.366126,
+          "p99": 470.655334
+        },
+        "verified": {
+          "p50": 1708.660876,
+          "p95": 1997.991728,
+          "p99": 2013.52935
+        },
+        "observed_verified": {
+          "p50": 1708.81622,
+          "p95": 1999.229515,
+          "p99": 2013.681929
+        }
+      },
+      "signed_roster_sha256": "b5b7140af5c0f23286b390b689bfc1fd4695a335b97a6fa9ebfffc0263a1839e",
+      "manifest_sha256": "85a17fc911b3d7eb9cd88489e0d277bdbcc87fce7b5b70006924d17e3cd54e8b",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 104.95999999328257,
+      "verified_fills_s": 52.47999999664128,
+      "steady_verified_blocks_s": 3.27999999979008,
+      "release_within_one_second": 1.0,
+      "first_pending": 5.466204710723078,
+      "last_pending": 5.794756715457816,
+      "passed": false,
+      "drain_ms": 1613.364717,
+      "peak_admitted_pending": 1,
+      "early_votes": 0,
+      "votes": 239,
+      "measured_seconds": 12.195121951,
+      "recovery": {
+        "target": 19,
+        "quorum_progress": 2,
+        "ready_ms": 34.824437,
+        "catchup_ms": 56.045836,
+        "already_known": false
+      }
+    },
+    {
+      "key": "937-1.97-B",
+      "status": "complete",
+      "arm": "B",
+      "seed": 937,
+      "rate": 1.97,
+      "restart": false,
+      "stages": {
+        "ordered": {
+          "p50": 5614.985622,
+          "p95": 11198.693324,
+          "p99": 11706.298984
+        },
+        "executed": {
+          "p50": 11.533469,
+          "p95": 17.51148,
+          "p99": 20.820266
+        },
+        "verified": {
+          "p50": 5615.080794,
+          "p95": 11198.709037,
+          "p99": 11706.319234
+        },
+        "observed_verified": {
+          "p50": 5620.10921,
+          "p95": 11203.777964,
+          "p99": 11711.384795
+        }
+      },
+      "signed_roster_sha256": "357d9a3829bafadace79ae856e43314060dac5bbe11aac349281d80201bcf39d",
+      "manifest_sha256": "51f5ae261c6f6d7458baac8e26cde6a58ef2b1a5039679229506314367de152a",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 98.06222221753703,
+      "verified_fills_s": 49.03111110876851,
+      "steady_verified_blocks_s": 3.064444444298032,
+      "release_within_one_second": 1.0,
+      "first_pending": 7.506150754849546,
+      "last_pending": 21.179360284454393,
+      "passed": false,
+      "drain_ms": 0.0,
+      "peak_admitted_pending": 1,
+      "early_votes": 1,
+      "votes": 196,
+      "measured_seconds": 12.182741117,
+      "recovery": null
+    },
+    {
+      "key": "937-1.97-C",
+      "status": "complete",
+      "arm": "C",
+      "seed": 937,
+      "rate": 1.97,
+      "restart": false,
+      "stages": {
+        "ordered": {
+          "p50": 533.105331,
+          "p95": 677.847332,
+          "p99": 880.076728
+        },
+        "executed": {
+          "p50": 10.276497,
+          "p95": 80.696057,
+          "p99": 286.150657
+        },
+        "verified": {
+          "p50": 2054.530008,
+          "p95": 2065.444488,
+          "p99": 2072.715118
+        },
+        "observed_verified": {
+          "p50": 2054.612657,
+          "p95": 2065.744379,
+          "p99": 2073.312106
+        }
+      },
+      "signed_roster_sha256": "02e6b8d6abcb90faef87c73da30bb9eab3a3a3ea04e7a2127e2a12ecb73114b5",
+      "manifest_sha256": "51f5ae261c6f6d7458baac8e26cde6a58ef2b1a5039679229506314367de152a",
+      "consensus_driver": "e7063e1b7ecc1b28d8e2b73fe29fad71a630f459",
+      "verified_commands_s": 66.54222221904298,
+      "verified_fills_s": 33.27111110952149,
+      "steady_verified_blocks_s": 2.0794444443450932,
+      "release_within_one_second": 1.0,
+      "first_pending": 4.48551799990494,
+      "last_pending": 3.9909207089811067,
+      "passed": true,
+      "drain_ms": 725.838238,
+      "peak_admitted_pending": 1,
+      "early_votes": 0,
+      "votes": 164,
+      "measured_seconds": 12.182741117,
+      "recovery": null
+    }
+  ]
+}
