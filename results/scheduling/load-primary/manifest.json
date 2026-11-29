@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "source_sha": "417ab611f2b397be3f1ab844f512f04e203be35f",
+  "dirty": false,
+  "bounded_sha256": "9897b5249b51a7a8e027e35914ef6fe3586a48ea0011080b8f213d2dbf8fa5fc",
+  "offered_commands_per_s": {
+    "uniform": [
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288,
+      1048576,
+      2097152,
+      4194304,
+      8388608
+    ],
+    "shared": [
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288,
+      1048576,
+      2097152,
+      4194304,
+      8388608
+    ]
+  },
+  "bounded_source_shas": [
+    "b19e9d09f51d6bea9f72f217a48184b8f8f3eb5c"
+  ],
+  "binary_sha256": "4d6355de06a7f96b0c87962383ec89df2ac18d952798e6e284460a7fd0821d53",
+  "kernel": "6.18.57",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "python": "3.12.14",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "clock": "std::time::Instant",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "inherited_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_quota": "400000 100000",
+  "memory_quota": "17179869184",
+  "arguments": [
+    "/tmp/clob-rq2-primary/observations.jsonl",
+    "/tmp/clob-rq2-open-primary"
+  ],
+  "order_seed": 20261130,
+  "planned_rows": 480,
+  "start_utc": "2026-11-29T13:06:46.675771+00:00",
+  "end_utc": "2026-11-29T13:07:14.293095+00:00"
+}
