@@ -42,3 +42,9 @@ python -B "$driver/audit.py" /tmp/dsr4-attribution /tmp/dsr4-inputs /tmp/dsr4-au
 python -B "$driver/evidence.py" pack /tmp/dsr4-attribution /tmp/dsr4-inputs \
   /tmp/dsr4-profiles /tmp/dsr4-audits "$study"
 ```
+
+## Retained collection
+
+The public corpus contains 30 trial bundles, four fixture bundles and two sampler bundles. Together they hold 38,585 files in 33,934,766 compressed bytes. All eight validator sampler streams end on complete records. The raw C300 and C100 runs contain 832 and 516 complete intervals respectively across their four validators. Only whole intervals inside the publisher’s offer window contribute to the separate offered-window profile summaries. [Archive identities](../../../results/iteration4/attribution/raw/inventory.json)
+
+The primary 911 C200/50 node 2 journal ends with the first 49 bytes of frame 1,906. The archived snapshot retains those bytes. The signed-history verifier records the suffix offset, hash and last complete frame digest. It used the preceding 1,905 complete frames for that validator and verified the entire 68-height application workload, 73 quorum certificates and 288 vote signatures for this trial. [Signed report](../../../results/iteration4/attribution/audits/primary/911-C200-d50.json)
