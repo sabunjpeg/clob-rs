@@ -68,7 +68,7 @@ def reduce_panel(root, audits):
     panel = plan["panel"]
     if plan["trials"] != make_plan(panel):
         raise ValueError("unexpected panel order or membership")
-    rows = []
+    rows, failures = [], []
     for trial in plan["trials"]:
         key = trial["key"]
         path = root / key
@@ -80,6 +80,16 @@ def reduce_panel(root, audits):
                 or len(report["affinity"]) != 4):
             raise ValueError(f"trial differs from frozen configuration: {key}")
         audit = json.loads((audits / (key + ".json")).read_bytes())
+        if report["status"] == "failed":
+            if audit.get("original_status") != "failed" or audit["error"] != report["error"]:
+                raise ValueError(f"missing signed failed-prefix audit: {key}")
+            failures.append(dict(panel=panel, key=key, seed=trial["seed"], size=trial["batch_size"],
+                                 sleep_ms=trial["sleep_ms"], mode=trial["mode"], error=report["error"],
+                                 started=audit["measured_window_started"], released=audit["released_nonempty"],
+                                 certified_qcs=audit["distinct_aggregate_signatures_verified"],
+                                 verified_tip_min=min(audit["observed_verified_tip_by_node"]),
+                                 verified_tip_max=max(audit["observed_verified_tip_by_node"])))
+            continue
         if (audit["confirmed_commands"] != HEIGHTS*trial["batch_size"] or
                 2*audit["confirmed_fills"] != audit["confirmed_commands"]
                 or audit["input_sha256"] != expected["manifest_sha256"]
@@ -106,7 +116,7 @@ def reduce_panel(root, audits):
                          **{f"vote_lead_{q}_ms": v for q,v in lead.items()}, early_votes=early,
                          vote_dispatches=votes, early_vote_fraction=early/votes,
                          manifest_sha256=expected["manifest_sha256"]))
-    return rows
+    return rows, failures
 
 
 def paired(rows):
@@ -116,6 +126,8 @@ def paired(rows):
         groups.setdefault(key, {})[row["mode"]] = row
     effects = []
     for (panel, seed, size, delay), modes in sorted(groups.items()):
+        if len(modes) != 2:
+            continue
         a, b = modes["gated"], modes["overlap"]
         if a["manifest_sha256"] != b["manifest_sha256"]:
             raise ValueError("pair workload differs")
@@ -194,7 +206,11 @@ def main():
     parser.add_argument("--native", type=Path,nargs=2,action="append",metavar=("PANEL","NATIVE_DIR"),required=True)
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    rows=[r for directory,audits in args.panel for r in reduce_panel(directory,audits)]
+    data = [reduce_panel(directory,audits) for directory,audits in args.panel]
+    rows = [r for complete,_ in data for r in complete]
+    failures = [r for _,missing in data for r in missing]
+    if failures:
+        save_csv(args.out/"failures.csv",failures)
     if len({(r["panel"],r["key"]) for r in rows})!=len(rows):raise ValueError("repeated trial")
     effects=paired(rows)
     save_csv(args.out/"trials.csv",rows)
