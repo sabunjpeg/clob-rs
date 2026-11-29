@@ -12,12 +12,15 @@ from verify import digest, require, run_case, wire
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--policy", required=True, type=Path)
-    p.add_argument("--oracle", required=True, type=Path)
+    p.add_argument("--policy", type=Path)
+    p.add_argument("--oracle", type=Path)
+    p.add_argument("--observed", type=Path, help="reuse C output previously computed for these exact source bytes")
     p.add_argument("--inputs", required=True, type=Path)
     p.add_argument("--events", type=Path, help="directory containing all four nodeN.jsonl.gz archives")
     p.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
+    if bool(args.policy) != bool(args.oracle) or bool(args.policy) == bool(args.observed):
+        p.error("specify both --policy and --oracle or one retained --observed comparison")
     manifest_bytes = (args.inputs/"manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
     config = json.loads((args.inputs/"config.json").read_bytes())
@@ -31,8 +34,15 @@ def main():
         batches.append(batch)
     trace = dict(version=2, seed=config["seed"], markets=manifest["markets"], funding=manifest["funding"],
                  initial=manifest["initial"], batches=batches)
-    with TemporaryDirectory() as temp:
-        observation = run_case(args, "B-qualification", trace, Path(temp), manifest_bytes)["observation"]
+    if args.observed:
+        previous = json.loads(args.observed.read_bytes())
+        require(previous["B_config"] == config, "retained observation source")
+        observation = previous["observation"]
+    else:
+        with TemporaryDirectory() as temp:
+            observation = run_case(args, "B-qualification", trace, Path(temp), manifest_bytes)["observation"]
+    require(observation["manifest_sha256"] == "0x"+config["manifest_sha256"], "observed manifest")
+    require(len(observation["blocks"]) == len(batches)+3, "complete C block coverage")
     actual = {r["height"]: [r[key][2:] for key in ("block_id","state","ordered_block_receipts")] for r in observation["blocks"]}
     actual[0] = [observation[key][2:] for key in ("genesis_id","genesis_state","empty_receipts")]
     reference = {r["height"]:r for r in json.loads(ref_bytes)}
