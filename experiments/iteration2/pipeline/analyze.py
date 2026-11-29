@@ -4,7 +4,7 @@ import gzip
 import json
 import math
 from pathlib import Path
-from statistics import median
+
 
 
 def quantile(values, probability):
@@ -48,11 +48,15 @@ def analyze(path):
     arrivals = {r["height"]:r for r in get("arrivals.json")}
     observed = {(r["kind"], r["height"]):r["observed_ns"] for r in get("quorum.json")}
     events, vote_counts, max_pending = {}, [0, 0], 0
+    restored_events = []
+    relaunched = run["fault"][1]["mono_ns"] if run["fault"] else None
     with gzip.open(path / "events.jsonl.gz", "rt") as stream:
         for line in stream:
             item = json.loads(line)
             e, node = item["event"], item["node"]
             kind, h = e["kind"], e["height"]
+            if node == 3 and relaunched is not None and e["mono_ns"] >= relaunched:
+                restored_events.append(e)
             if kind in ("ordered", "executed", "verified"):
                 events.setdefault((kind, h), {}).setdefault(node, e["mono_ns"])
             if kind == "admitted":
@@ -90,8 +94,14 @@ def analyze(path):
         restarted = run["fault"][1]["mono_ns"]
         # Time until the returning replica catches up to the quorum height at restart.
         at_restart = max([h for h in range(1,n+1) if quorum["verified",h] <= restarted],default=0)
-        caught = max(restarted, events["verified",at_restart][3]) if at_restart else restarted
-        recovery = {"quorum_verified_h_at_restart":at_restart,
+        known_at_stop = at_restart == 0 or events["verified",at_restart][3] < run["fault"][0]["mono_ns"]
+        ready = next(e["mono_ns"] for e in restored_events if e["kind"] == "ready")
+        matching = next((e["mono_ns"] for e in restored_events
+                         if e["kind"] == "verified" and e["height"] >= at_restart), None)
+        if matching is None:
+            raise ValueError("No post-relaunch observation confirms target")
+        caught = max(ready, matching)
+        recovery = {"height_known_before_stop":known_at_stop, "relaunch_to_ready_ms":(ready-restarted)/1e6,"quorum_verified_h_at_restart":at_restart,
                     "node3_catch_up_ms":(caught-restarted)/1e6,
                     "outage_s":(restarted-run["fault"][0]["mono_ns"])/1e9}
     return dict(mode=run["mode"],seed=run["input"]["seed"],batch_size=size,body_count=len(cohort),

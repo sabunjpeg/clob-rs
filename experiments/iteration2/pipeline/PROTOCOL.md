@@ -27,7 +27,7 @@ an exclusive measurement window and fresh keys, databases and processes per
 trial. Keep a build-qualification result distinct from measured runs.
 
 Calibrate each mode with 48 filled blocks at 64 blocks/s and seed 701. Compute
-its saturated service estimate as 24 divided by the time in seconds between
+its observed service estimate as 24 divided by the time in seconds between
 the third local verified timestamps for heights 16 and 40. Use the smaller
 estimate as a common scale. Round 0.60, 1.0 and 1.50 times this estimate to the
 nearest 0.01 blocks/s with a floor of 0.05. Calibrations are separate from the
@@ -64,7 +64,11 @@ rates and the time to drain. Report separately the peak and time-average
 ordered-but-unexecuted count per node, maximum admitted-but-unexecuted count
 and the share of votes that preceded local execution. For the returning
 validator measure time from relaunch to its locally verified height matching
-the quorum height at relaunch, then check all four reach the final height.
+the quorum height at relaunch. Require a new local verification event after relaunch
+and the post-restore ready event. Record whether it already knew that height
+before the outage, then check all four reach the final height. Saturation in the
+calibration requires observable backlog; label an unclipped rate as an observed
+service bound.
 
 The archive contains each trial's hashes, settings, launches, arrivals,
 event file, third-observation timestamps, four public certificate histories
