@@ -107,7 +107,12 @@ impl Host{
                     self.app.commit(&c)?;
                 }
                 Command::LedgerCommand(cmd)=>self.local.push_back(self.ledger.fetch(cmd)?),
-                Command::TxPoolCommand(cmd @ Tx::CreateProposal{..})=>self.pending=Some(cmd),
+                Command::TxPoolCommand(cmd @ Tx::CreateProposal{..})=>{
+                    if let Tx::CreateProposal{round,..}=&cmd{
+                        if !replay{self.trace("CreateProposal",index,round.0,None)?;}
+                    }
+                    self.pending=Some(cmd);
+                }
                 Command::TxPoolCommand(Tx::BlockCommit(_)|Tx::Reset{..}|Tx::EnterRound{..})=>{},
                 // Fixed roster, no fullnodes and no configuration reload during this finite run.
                 Command::ValSetCommand(_)|Command::ConfigFileCommand(_)|Command::TimestampCommand(_)=>{},
@@ -202,6 +207,7 @@ fn run(root:&Path,index:usize)->Result<()>{
         host.commands(state.update(event),true,i as u64+1)?;
     }
     host.ledger.finish_replay()?;
+    host.app.consensus_ready()?;
     host.trace("ConsensusReady",events.len() as u64,host.round,None)?;
     loop{
         if let Some(event)=host.next()?{
