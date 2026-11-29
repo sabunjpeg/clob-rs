@@ -1,0 +1,54 @@
+{
+  "panel": "capacity",
+  "order_seed": 1723,
+  "trials": [
+    {
+      "key": "1499-C200-d50",
+      "arm": "C",
+      "condition": "C200-d50",
+      "seed": 1499,
+      "rate": 24,
+      "heights": 48,
+      "pace_ms": 200,
+      "delta_ms": 50,
+      "input": "1499-48-32",
+      "restart": false
+    },
+    {
+      "key": "1499-C100-d50",
+      "arm": "C",
+      "condition": "C100-d50",
+      "seed": 1499,
+      "rate": 24,
+      "heights": 48,
+      "pace_ms": 100,
+      "delta_ms": 50,
+      "input": "1499-48-32",
+      "restart": false
+    },
+    {
+      "key": "1499-C400-d50",
+      "arm": "C",
+      "condition": "C400-d50",
+      "seed": 1499,
+      "rate": 24,
+      "heights": 48,
+      "pace_ms": 400,
+      "delta_ms": 50,
+      "input": "1499-48-32",
+      "restart": false
+    },
+    {
+      "key": "1499-C300-d50",
+      "arm": "C",
+      "condition": "C300-d50",
+      "seed": 1499,
+      "rate": 24,
+      "heights": 48,
+      "pace_ms": 300,
+      "delta_ms": 50,
+      "input": "1499-48-32",
+      "restart": false
+    }
+  ]
+}
