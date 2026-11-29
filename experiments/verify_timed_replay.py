@@ -6,13 +6,23 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-BINARY = Path("target/release/clob-rs-bench")
 FIXTURE = Path("crates/clob-rs-workload/tests/fixtures/edge-v1.json")
 
 
-def check(config, expected_error=None):
+def build_binary():
+    build = subprocess.check_output([
+        "cargo", "build", "--release", "--locked", "--message-format=json", "-p", "clob-rs-bench"
+    ], text=True)
+    for event in map(json.loads, build.splitlines()):
+        if event["reason"] == "compiler-artifact" and event["target"]["name"] == "clob-rs-bench":
+            if event["executable"]:
+                return Path(event["executable"])
+    raise RuntimeError("Cargo did not report the benchmark executable")
+
+
+def check(binary, config, expected_error=None):
     call = subprocess.run(
-        [BINARY, "--config", config], capture_output=True, text=True, check=False
+        [binary, "--config", config], capture_output=True, text=True, check=False
     )
     if not call.stdout.startswith("Saved "):
         raise RuntimeError(call.stderr)
@@ -22,11 +32,16 @@ def check(config, expected_error=None):
     assert report["run_id"] == report_path.parent.name
     assert report["config_sha256"] == hashlib.sha256(config.read_bytes()).hexdigest()
     assert report["config"] == json.loads(config.read_bytes())
+    if "trace" in report["config"]:
+        original = (config.parent / report["config"]["trace"]).read_bytes()
+        archived = report["supplied_input"]
+        assert report_path.with_name(archived["trace"]).read_bytes() == original
+        assert archived["trace_sha256"] == hashlib.sha256(original).hexdigest()
     if expected_error is not None:
         assert call.returncode != 0
         assert status["status"] == report["status"] == "failed"
         assert expected_error in report["error"] == status["error"]
-        assert status["seed"] == report["failed_seed"]
+        assert status.get("seed") == report.get("failed_seed")
         print(f"{report_path}: rejected {expected_error}")
         return None
     call.check_returncode()
@@ -41,7 +56,7 @@ def check(config, expected_error=None):
     return seed
 
 
-def check_archives(directory):
+def check_archives(binary, directory):
     for name in ("native-smoke", "cancel-heavy"):
         archived = Path("results/examples") / name
         reference, = json.loads((archived / "run.json").read_bytes())["seeds"]
@@ -50,7 +65,7 @@ def check_archives(directory):
         config = directory / "supplied.json"
         config.write_text(json.dumps({"trace": trace.name, "warmups": 1, "repetitions": 3}))
         for path in (Path("experiments") / (name + ".json"), config):
-            checked = check(path)
+            checked = check(binary, path)
             for key in ("seed", "trace_sha256", "initial_state_sha256", "policy"):
                 assert checked[key] == reference[key], key
             for run in checked["runs"]:
@@ -58,8 +73,8 @@ def check_archives(directory):
                     assert run[key] == reference["runs"][0][key], key
 
 
-def check_edge(directory):
-    checked = check(Path("experiments/edge-replay.json"))
+def check_edge(binary, directory):
+    checked = check(binary, Path("experiments/edge-replay.json"))
     assert checked["trace_sha256"] == hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
     for run in checked["runs"]:
         assert run["counts"]["completed_commands"] == 6
@@ -69,15 +84,17 @@ def check_edge(directory):
     config = directory / "bad-config.json"
     config.write_text(json.dumps({"trace": bad.name, "warmups": 1, "repetitions": 1}))
     bad.write_bytes(FIXTURE.read_bytes() + b"\n")
-    check(config, "canonical trace bytes")
+    check(binary, config, "canonical trace bytes")
     trace = json.loads(FIXTURE.read_bytes())
     trace["initial_state_sha256"] = "0" * 64
     bad.write_text(json.dumps(trace, separators=(",", ":")))
-    check(config, "initial state digest mismatch")
+    check(binary, config, "initial state digest mismatch")
+    bad.write_bytes(FIXTURE.read_bytes()[:-1])
+    check(binary, config, "EOF")
 
 
 if __name__ == "__main__":
-    subprocess.run(["cargo", "build", "--release", "--locked", "-p", "clob-rs-bench"], check=True)
+    binary = build_binary()
     with TemporaryDirectory() as temp:
-        check_archives(Path(temp))
-        check_edge(Path(temp))
+        check_archives(binary, Path(temp))
+        check_edge(binary, Path(temp))

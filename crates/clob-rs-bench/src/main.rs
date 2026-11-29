@@ -59,9 +59,21 @@ fn fingerprints(engine: &Engine, receipts: &[Receipt]) -> (String, String) {
     )
 }
 
-fn measure_trace(config: &Config, trace: &Trace, bytes: &[u8], dir: &Path) -> Result<Value> {
-    let trace_name = format!("trace-{}.json", trace.seed);
-    fs::write(dir.join(&trace_name), bytes)?;
+#[derive(Serialize)]
+struct ArchivedInput {
+    trace: String,
+    trace_sha256: String,
+}
+
+fn archive_input(dir: &Path, trace: String, bytes: &[u8]) -> Result<ArchivedInput> {
+    fs::write(dir.join(&trace), bytes)?;
+    Ok(ArchivedInput {
+        trace,
+        trace_sha256: digest_bytes(bytes),
+    })
+}
+
+fn measure_trace(config: &Config, trace: &Trace, input: &ArchivedInput) -> Result<Value> {
     let setup = Instant::now();
     let initial = trace.initial_engine()?;
     let commands: Vec<_> = trace.commands().collect();
@@ -124,7 +136,7 @@ fn measure_trace(config: &Config, trace: &Trace, bytes: &[u8], dir: &Path) -> Re
         .map(|r| r.counts.successful_commands as u128)
         .sum();
     Ok(json!({
-        "seed": trace.seed, "trace": trace_name, "trace_sha256": digest_bytes(bytes),
+        "seed": trace.seed, "trace": input.trace, "trace_sha256": input.trace_sha256,
         "initialization_ns": setup_ns,
         "initial_state_sha256": trace.initial_state_sha256, "policy": trace.policy,
         "untimed_warmups": config.warmups, "runs": runs,
@@ -138,6 +150,7 @@ fn measure_trace(config: &Config, trace: &Trace, bytes: &[u8], dir: &Path) -> Re
 struct Progress {
     observations: Vec<Value>,
     active_seed: Option<u64>,
+    supplied: Option<ArchivedInput>,
 }
 
 fn run_config(
@@ -168,15 +181,20 @@ fn run_config(
                 if trace.commands().count() != profile.operations {
                     return Err(format!("incomplete generated trace at seed {seed}").into());
                 }
-                let bytes = canonical_bytes(&trace);
+                let input =
+                    archive_input(dir, format!("trace-{seed}.json"), &canonical_bytes(&trace))?;
                 progress
                     .observations
-                    .push(measure_trace(config, &trace, &bytes, dir)?);
+                    .push(measure_trace(config, &trace, &input)?);
             }
         }
         Input::Supplied { trace: path } => {
             let path = config_path.parent().unwrap_or(Path::new(".")).join(path);
             let bytes = fs::read(&path).map_err(|err| format!("{}: {err}", path.display()))?;
+            let input =
+                progress
+                    .supplied
+                    .insert(archive_input(dir, "supplied-input.json".into(), &bytes)?);
             let trace: Trace = serde_json::from_slice(&bytes)?;
             progress.active_seed = Some(trace.seed);
             if bytes != canonical_bytes(&trace) {
@@ -184,7 +202,7 @@ fn run_config(
             }
             progress
                 .observations
-                .push(measure_trace(config, &trace, &bytes, dir)?);
+                .push(measure_trace(config, &trace, input)?);
         }
     }
     Ok(())
@@ -232,6 +250,9 @@ fn benchmark(config_path: &str) -> Result<()> {
     report["status"] = status["status"].clone();
     if let Some(error) = status.get("error") {
         report["error"] = error.clone();
+    }
+    if let Some(input) = progress.supplied {
+        report["supplied_input"] = serde_json::to_value(input)?;
     }
     report["seeds"] = Value::Array(progress.observations);
     fs::write(dir.join("run.json"), serde_json::to_vec_pretty(&report)?)?;
