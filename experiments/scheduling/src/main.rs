@@ -1,3 +1,4 @@
+mod arrival;
 mod schedule;
 use clob_rs_core::market::{MarketCommand, MarketReceipt, MultiMarket};
 use clob_rs_core::{Command, Funding, Outcome, canonical_bytes, digest_bytes};
@@ -102,6 +103,7 @@ fn execute_file(
     method: &str,
     pool: &ThreadPool,
     measure: bool,
+    offered: Option<u64>,
 ) -> Result<serde_json::Value, Box<dyn Error>> {
     let batches = trace.ordered();
     let mut state = trace.prepare()?;
@@ -116,13 +118,33 @@ fn execute_file(
     let mut receipts = Vec::with_capacity(batches.iter().map(Vec::len).sum());
     let mut stats = schedule::Stats::default();
     let mut block_ns = Vec::with_capacity(batches.len());
-    let start = Instant::now();
-    for b in batches.iter() {
-        let t = Instant::now();
-        receipts.extend(schedule::block(&mut state, b, method, pool, &mut stats));
-        block_ns.push(t.elapsed().as_nanos());
-    }
-    let elapsed_ns = start.elapsed().as_nanos();
+    let window = if let Some(rate) = offered {
+        Some(arrival::run(
+            &mut state,
+            &batches,
+            method,
+            pool,
+            rate,
+            &mut stats,
+            &mut receipts,
+        )?)
+    } else {
+        None
+    };
+    let elapsed_ns = if let Some(w) = &window {
+        for event in &w.events {
+            block_ns.push(event.completed_ns - event.service_start_ns);
+        }
+        w.events.last().expect("nonempty trace").completed_ns
+    } else {
+        let start = Instant::now();
+        for b in &batches {
+            let t = Instant::now();
+            receipts.extend(schedule::block(&mut state, b, method, pool, &mut stats));
+            block_ns.push(t.elapsed().as_nanos());
+        }
+        start.elapsed().as_nanos()
+    };
     let snapshot = state.snapshot();
     snapshot.verify()?;
     if !receipts
@@ -140,6 +162,9 @@ fn execute_file(
         "state_sha256":digest_bytes(&canonical_bytes(&snapshot)),"receipts_sha256":digest_bytes(&canonical_bytes(&receipts)),
         "elapsed_ns":elapsed_ns,"block_ns":block_ns,"stats":stats,"counts":counts(&receipts)
     });
+    if let Some(w) = window {
+        result["window"] = serde_json::to_value(w)?;
+    }
     if !measure {
         result["state"] = serde_json::to_value(snapshot)?;
         result["receipts"] = serde_json::to_value(receipts)?;
@@ -149,13 +174,16 @@ fn execute_file(
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() != 5 || !["replay", "measure"].contains(&args[1].as_str()) {
+    let load = args.get(1).is_some_and(|arg| arg == "load");
+    if (load && args.len() != 6)
+        || (!load && (args.len() != 5 || !["replay", "measure"].contains(&args[1].as_str())))
+    {
         return Err(
-            "usage: clob-schedule replay|measure TRACE seq|static|occ|dag|dag-empty-hints WORKERS"
+            "usage: clob-schedule replay|measure|load TRACE METHOD WORKERS [OFFERED_COMMANDS_PER_SECOND]"
                 .into(),
         );
     }
-    if args[1] == "measure" && cfg!(debug_assertions) {
+    if args[1] != "replay" && cfg!(debug_assertions) {
         return Err("measure requires a release build".into());
     }
     let workers: usize = args[4].parse()?;
@@ -168,7 +196,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let trace: Trace = serde_json::from_slice(&raw)?;
     trace.check()?;
     let pool = ThreadPoolBuilder::new().num_threads(workers).build()?;
-    let mut result = execute_file(&trace, &args[3], &pool, args[1] == "measure")?;
+    let offered = if load { Some(args[5].parse()?) } else { None };
+    let mut result = execute_file(&trace, &args[3], &pool, args[1] != "replay", offered)?;
     result["trace_sha256"] = digest_bytes(&raw).into();
     println!("{}", serde_json::to_string(&result)?);
     Ok(())

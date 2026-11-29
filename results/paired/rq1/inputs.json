@@ -1,0 +1,438 @@
+{
+  "generator_sha": "235d02ece9d134df341ee85c6d09d30779dc660d",
+  "matrix_sha256": "91d88a26c7d90bab8ff089b4af0a3074b42f809962564b5cb254ed1c78bf930c",
+  "traces": {
+    "balanced-41.json": {
+      "sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3",
+      "config_sha256": "8a54861f30ae85d2adcc63de2e4595570e1b12d26d0362f3518f295b24955c55",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 256,
+        "mix_percent": {
+          "aggressive": 20,
+          "cancel": 30,
+          "passive": 50
+        },
+        "operations": 10000
+      },
+      "seed": 41,
+      "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+      "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+      "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5"
+    },
+    "balanced-43.json": {
+      "sha256": "0d4bdb5209b639293020356c8d51517ef351569abf8054020ab7f10070cb524f",
+      "config_sha256": "8a54861f30ae85d2adcc63de2e4595570e1b12d26d0362f3518f295b24955c55",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 256,
+        "mix_percent": {
+          "aggressive": 20,
+          "cancel": 30,
+          "passive": 50
+        },
+        "operations": 10000
+      },
+      "seed": 43,
+      "initial_state_sha256": "5083b2b7384e9c97d584cab3fef3a7261629c6526bab84387eb924ab4e63f8a0",
+      "final_state_sha256": "c81f631ecca5a45ff050054f5cf84815a1c84b39606d282246c1634498100b09",
+      "receipts_sha256": "406dce67b595c99ae908ccc2d88a1a2ed027d703fce464f99c9fe3fd240e54a1"
+    },
+    "balanced-47.json": {
+      "sha256": "32d16a15bdc6973d3c8998aef5d8446d0d47b5f3598f76b4d21d3994f4305d96",
+      "config_sha256": "8a54861f30ae85d2adcc63de2e4595570e1b12d26d0362f3518f295b24955c55",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 256,
+        "mix_percent": {
+          "aggressive": 20,
+          "cancel": 30,
+          "passive": 50
+        },
+        "operations": 10000
+      },
+      "seed": 47,
+      "initial_state_sha256": "2d1b3e574aa8c59c5a9f65d3d0d29099bb4ae7c3ae15c5ae950b060c06646cb7",
+      "final_state_sha256": "6d545c8ed4d3025ece6086a59f454293f1e691f9c2a7ce55be1a8260104e236f",
+      "receipts_sha256": "32136346c271218f52e7157f51840ab969da6620ab682f4523d4d1ecb38478cb"
+    },
+    "balanced-53.json": {
+      "sha256": "13f706f0f2020b2def48146c72436a974db781428a2dec293470f2a1f708305e",
+      "config_sha256": "8a54861f30ae85d2adcc63de2e4595570e1b12d26d0362f3518f295b24955c55",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 256,
+        "mix_percent": {
+          "aggressive": 20,
+          "cancel": 30,
+          "passive": 50
+        },
+        "operations": 10000
+      },
+      "seed": 53,
+      "initial_state_sha256": "e132b27902a71898144acb9588c729092f16dc9afc827e49d9f56008529a2f04",
+      "final_state_sha256": "ade2738ebc295a099201bf47b3e3c60727acf3c3e96b74bb853855cd9dd283f2",
+      "receipts_sha256": "6c4630caa71e272296a3211fe4e64326955e36bd921383b1810ec92966576c0c"
+    },
+    "balanced-59.json": {
+      "sha256": "0f1c31a5dc5f076765c86f138d4f37168d2bbc258fac99e2ea0d3c649a064c83",
+      "config_sha256": "8a54861f30ae85d2adcc63de2e4595570e1b12d26d0362f3518f295b24955c55",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 256,
+        "mix_percent": {
+          "aggressive": 20,
+          "cancel": 30,
+          "passive": 50
+        },
+        "operations": 10000
+      },
+      "seed": 59,
+      "initial_state_sha256": "4bdd92a6cb4d920c5c2f98ad1507a32cdca36d4f6674b092d2cc5a67603ded49",
+      "final_state_sha256": "cae05806f50daa73f526b5962d0ad65ec695d934552c7b6606a9112b435efe44",
+      "receipts_sha256": "459a864c7eb50f3480201e636c7d8408bfa747c8761fa71d680fa04b10f141c1"
+    },
+    "balanced-61.json": {
+      "sha256": "316e5f07edd33922f235c0b8e89ccc237e055cccb2dbf599a964238f9cc56cef",
+      "config_sha256": "8a54861f30ae85d2adcc63de2e4595570e1b12d26d0362f3518f295b24955c55",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 256,
+        "mix_percent": {
+          "aggressive": 20,
+          "cancel": 30,
+          "passive": 50
+        },
+        "operations": 10000
+      },
+      "seed": 61,
+      "initial_state_sha256": "129731a914b77d80c9f9b72f264718042d9deadaacb79228c87861ac2a2add19",
+      "final_state_sha256": "9a8afde7200ecab0b7fbf0a7357932c0ee0a82255acafbd2fce2226fd3aa38b4",
+      "receipts_sha256": "9c76a8645005ab45c96ed5fb5e563434e2951394e5d59afdba2bf71005d859f6"
+    },
+    "cancel-heavy-41.json": {
+      "sha256": "b3fd4d69546b107f5d788ce5a252385a821703d798bbb3b83679790418f5a1c1",
+      "config_sha256": "cced435f952406e40ffcc4e8bcb866c174b3bc4f05a55fa433c55691b2247e32",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 60,
+          "passive": 35
+        },
+        "operations": 10000
+      },
+      "seed": 41,
+      "initial_state_sha256": "2d22fd4bad3e7fe55c3e89060f437a3c02b57ff502014db2f74a6cebf3e77c3f",
+      "final_state_sha256": "6fa076cef2c73e4e0c4616518dc1e99581afb65dbc615ccb8e0cb1af43f0569b",
+      "receipts_sha256": "06743482b8db09516fa2a5fdbeab43be3b95944c04d71e41c566e5d0737c5406"
+    },
+    "cancel-heavy-43.json": {
+      "sha256": "232ed5ff1dc6eee662bc530df6ffa72790dd82e0eb761c7d4686ee4ed7867c5e",
+      "config_sha256": "cced435f952406e40ffcc4e8bcb866c174b3bc4f05a55fa433c55691b2247e32",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 60,
+          "passive": 35
+        },
+        "operations": 10000
+      },
+      "seed": 43,
+      "initial_state_sha256": "363ab020614a3f4d97ed758c9defc39ed388948e592a09e2ff0adb3a5bea06a6",
+      "final_state_sha256": "6b1e3e901f88c554317b58c542be634731500ced564de9c82fcc4473590850c4",
+      "receipts_sha256": "a028c52304bde9b2a47c238fd2cb712e6d0b9edfedba8dbc82bd61b958f2ca99"
+    },
+    "cancel-heavy-47.json": {
+      "sha256": "491de67cbc7a09d94725def4d23a077f50ebb585edb864fc74b7572a7343f570",
+      "config_sha256": "cced435f952406e40ffcc4e8bcb866c174b3bc4f05a55fa433c55691b2247e32",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 60,
+          "passive": 35
+        },
+        "operations": 10000
+      },
+      "seed": 47,
+      "initial_state_sha256": "4a9c9081e9ca16cff85cb4fff28a32ffa9aab81c321e615cdbce261f645f2051",
+      "final_state_sha256": "95e78ddc81eb751103d63f7797895a6dd059791a6e4d2514595ceb964f2e08dc",
+      "receipts_sha256": "f97e60fdf6f53a55be213249f0215a9556196e779a9f61b5d0f5251dff606166"
+    },
+    "cancel-heavy-53.json": {
+      "sha256": "50cf08430c2b118336cb5c880eb88a81aa7bf62366fce46c5a468be6714154f7",
+      "config_sha256": "cced435f952406e40ffcc4e8bcb866c174b3bc4f05a55fa433c55691b2247e32",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 60,
+          "passive": 35
+        },
+        "operations": 10000
+      },
+      "seed": 53,
+      "initial_state_sha256": "6cda02c467ba4650af6c7053fbdc9355739c583e0d71158a478301aa23457bac",
+      "final_state_sha256": "c2ec634ad258d63941649a356d722c071d72c795f5354073548555333059d844",
+      "receipts_sha256": "3af66f5b85aa170f3c2b7b0a2c551cb155ba0cb31c6cea056bd720de56f94de5"
+    },
+    "cancel-heavy-59.json": {
+      "sha256": "2ac7db47681b5832ba58bf9e5a5341d38dc5b57bb585c955ba9d52270e11e30c",
+      "config_sha256": "cced435f952406e40ffcc4e8bcb866c174b3bc4f05a55fa433c55691b2247e32",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 60,
+          "passive": 35
+        },
+        "operations": 10000
+      },
+      "seed": 59,
+      "initial_state_sha256": "21a5f0145e309e6d060e594388d38a727865d9ebb631367359c8ab552affead3",
+      "final_state_sha256": "30cdce8646e8ea854f98ff395fe7c2b47b274371a95218c511fbf7a8df983dd0",
+      "receipts_sha256": "0b6b3705cc078be1b92dc7e6d0360bafd9b0e003fc994bacd1ee441e6ac08065"
+    },
+    "cancel-heavy-61.json": {
+      "sha256": "a38b6a88702bb457f4b865b5b6474c7c1fd01d6ea19014bebced846c5be9e102",
+      "config_sha256": "cced435f952406e40ffcc4e8bcb866c174b3bc4f05a55fa433c55691b2247e32",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 60,
+          "passive": 35
+        },
+        "operations": 10000
+      },
+      "seed": 61,
+      "initial_state_sha256": "5da1fee72925556c39eed3aa7e3552b9c98185c05cf454591abbbdbc8feacec6",
+      "final_state_sha256": "bc90b73656b7be732bd8ab0fd9ef6ad1058f61b506cff42db28e7bbb434fc235",
+      "receipts_sha256": "fd78d06c42f822a77fd5765291df4094d4f2d63b99b75d2094ec08a6865584bb"
+    },
+    "aggressive-41.json": {
+      "sha256": "a867f786784de7fab06a79c72bf5518568acdec939d63b50e4ba95bf7094e52e",
+      "config_sha256": "f2bae1977a4d27bfcb8f17917ada351dc39378490e3ca4e2a1f9fd524e045557",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 50,
+          "cancel": 20,
+          "passive": 30
+        },
+        "operations": 10000
+      },
+      "seed": 41,
+      "initial_state_sha256": "2d22fd4bad3e7fe55c3e89060f437a3c02b57ff502014db2f74a6cebf3e77c3f",
+      "final_state_sha256": "16cc17b53d606f0ba7f82d01d108ed1e1ccf85765070fe8af6130b36fae96eed",
+      "receipts_sha256": "f6d2390c5789f5994dec087f3ce6316fe248afd325584a077c18f3f61ad8bfb2"
+    },
+    "aggressive-43.json": {
+      "sha256": "96c98962b972024e9e7173991de1256e959c62c0d3ccda40155c79f052d93958",
+      "config_sha256": "f2bae1977a4d27bfcb8f17917ada351dc39378490e3ca4e2a1f9fd524e045557",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 50,
+          "cancel": 20,
+          "passive": 30
+        },
+        "operations": 10000
+      },
+      "seed": 43,
+      "initial_state_sha256": "363ab020614a3f4d97ed758c9defc39ed388948e592a09e2ff0adb3a5bea06a6",
+      "final_state_sha256": "df02c2bf0a683eb09b4bac02881f9e0e255cdb09a28943c112ed5390b4079d1b",
+      "receipts_sha256": "9b1c7d93144bdc8258546fb76892fc96ec5f9c16c9440b27ab1bab0efb8fc5d9"
+    },
+    "aggressive-47.json": {
+      "sha256": "4e332d79485ab36ca980e8593dc233e5e4774fa11d1cb1ecc6b9638c5ffab746",
+      "config_sha256": "f2bae1977a4d27bfcb8f17917ada351dc39378490e3ca4e2a1f9fd524e045557",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 50,
+          "cancel": 20,
+          "passive": 30
+        },
+        "operations": 10000
+      },
+      "seed": 47,
+      "initial_state_sha256": "4a9c9081e9ca16cff85cb4fff28a32ffa9aab81c321e615cdbce261f645f2051",
+      "final_state_sha256": "e0c31dddeaaa002fc9a28bd996b47dca5f18b78084f5e870200fbb9fda9ac19c",
+      "receipts_sha256": "c712ebb3c56d9ea27b9f2ebebf13edd476076ac4f252d540c73194cc1e9d3be5"
+    },
+    "aggressive-53.json": {
+      "sha256": "f2acf01ab348ff8ef7a750f62065596a574602b3b3acb0fccdbd8a3a74160acf",
+      "config_sha256": "f2bae1977a4d27bfcb8f17917ada351dc39378490e3ca4e2a1f9fd524e045557",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 50,
+          "cancel": 20,
+          "passive": 30
+        },
+        "operations": 10000
+      },
+      "seed": 53,
+      "initial_state_sha256": "6cda02c467ba4650af6c7053fbdc9355739c583e0d71158a478301aa23457bac",
+      "final_state_sha256": "b6f3afd59acda991860fc84699b85aecd3f8257997bc76219cd6ed96123cbce4",
+      "receipts_sha256": "6d539e4a0711bcfb39d50495bb7bd2bcdb7db219b69e521d361af33b293f955b"
+    },
+    "aggressive-59.json": {
+      "sha256": "cf1fbd055d9b5f5511794eabe456e5270698e09366162f6f17608516be7a0afd",
+      "config_sha256": "f2bae1977a4d27bfcb8f17917ada351dc39378490e3ca4e2a1f9fd524e045557",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 50,
+          "cancel": 20,
+          "passive": 30
+        },
+        "operations": 10000
+      },
+      "seed": 59,
+      "initial_state_sha256": "21a5f0145e309e6d060e594388d38a727865d9ebb631367359c8ab552affead3",
+      "final_state_sha256": "7acc263450dc363959505589459adefa724028de140a11e486a65060ac84e6bc",
+      "receipts_sha256": "5ffb97c17120f4345dca8d5504f7fad772a1ad4f350a5c34d1e6d0ddbc51afb9"
+    },
+    "aggressive-61.json": {
+      "sha256": "3fa939bc3d1fc3b228673ac391dc9e3bfb4f80223f525b49ffb6186572789b29",
+      "config_sha256": "f2bae1977a4d27bfcb8f17917ada351dc39378490e3ca4e2a1f9fd524e045557",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 4096,
+        "mix_percent": {
+          "aggressive": 50,
+          "cancel": 20,
+          "passive": 30
+        },
+        "operations": 10000
+      },
+      "seed": 61,
+      "initial_state_sha256": "5da1fee72925556c39eed3aa7e3552b9c98185c05cf454591abbbdbc8feacec6",
+      "final_state_sha256": "4514726b5081497543cf4656b12cb12fc7e4c757cf4c5dcd3b341c99ad84f27e",
+      "receipts_sha256": "cc9e284579fd753902d8ab58901868f839b2bd6c16bfafc8b9b7eeef54ee7c86"
+    },
+    "cancel-surge-41.json": {
+      "sha256": "a78ad5424b455234450a98296ff95b7d880fe708c9cd551e39556e2ce6b02691",
+      "config_sha256": "7f7dea089c56fed26dd0f7768441e5f130a9f98453ed23d16f2a17a79d2ff11f",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 10000,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 85,
+          "passive": 10
+        },
+        "operations": 10000
+      },
+      "seed": 41,
+      "initial_state_sha256": "7ccaeb298a15bb13712cc6bb8222f8ee060e50c88f9052128eb5e858eee133c8",
+      "final_state_sha256": "ac895c4ff6ab3f684eac0520bc8403e28372b05f965f1ca06802dbfc3e2a1df5",
+      "receipts_sha256": "f1bb4fc03fe506d8a09af04e154c6fa2817f2747af868d318467b892ddc7fbb9"
+    },
+    "cancel-surge-43.json": {
+      "sha256": "ea5d089ae9866f1bd1e1b47a6de4dd17c421e2e896f49a12a30d0bad42d592c5",
+      "config_sha256": "7f7dea089c56fed26dd0f7768441e5f130a9f98453ed23d16f2a17a79d2ff11f",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 10000,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 85,
+          "passive": 10
+        },
+        "operations": 10000
+      },
+      "seed": 43,
+      "initial_state_sha256": "ddfeb40d178c0cc4fa072bfda3dca3209e77e0ae7b89fce0083222f09908d840",
+      "final_state_sha256": "121964d50536e8f3e21bfaaef0dd86e3471a13f93fb5fb3946508f4ecb5f50c8",
+      "receipts_sha256": "f83c39faff2c798b90dc12a6bff6714c03e90a561c49b7fb722f0ad6f6dc1e65"
+    },
+    "cancel-surge-47.json": {
+      "sha256": "6a5ebcacbb61a69eb938424476710928d18b74f15a51e11aaca9a01986d682ad",
+      "config_sha256": "7f7dea089c56fed26dd0f7768441e5f130a9f98453ed23d16f2a17a79d2ff11f",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 10000,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 85,
+          "passive": 10
+        },
+        "operations": 10000
+      },
+      "seed": 47,
+      "initial_state_sha256": "26edb96616b58807865b566c0df3e2c24bd9a0cb9a45a5909fbf42748b8ba746",
+      "final_state_sha256": "1077052f29c1ec5bec5fdd29b1f713be120a28762bad2cadaadd64c23977d338",
+      "receipts_sha256": "9fa0e3fc617f49bb44206630c4174aaaa414e3492df0006a95d6f96ed3b32852"
+    },
+    "cancel-surge-53.json": {
+      "sha256": "ad95898b16f321df4dd0d27204be9540d9bdfd355cab8bfc17dcc7a883bc3f5b",
+      "config_sha256": "7f7dea089c56fed26dd0f7768441e5f130a9f98453ed23d16f2a17a79d2ff11f",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 10000,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 85,
+          "passive": 10
+        },
+        "operations": 10000
+      },
+      "seed": 53,
+      "initial_state_sha256": "6be151eddc2ee332bf95d4dc179684e213997d8ed4db17ab9e9c19e558ac07af",
+      "final_state_sha256": "25c7b42ddeb2e9c52f161f27ad6925393154b9d22738560659eeb5e34e3ad2ac",
+      "receipts_sha256": "3bda0defb8006e60c979ff434add1149fac25f3e7786f52664d79bdafab56c8b"
+    },
+    "cancel-surge-59.json": {
+      "sha256": "19ccb310460f91756b30affd9333a4c22debfee16ff9484e8982abf72c8eb928",
+      "config_sha256": "7f7dea089c56fed26dd0f7768441e5f130a9f98453ed23d16f2a17a79d2ff11f",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 10000,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 85,
+          "passive": 10
+        },
+        "operations": 10000
+      },
+      "seed": 59,
+      "initial_state_sha256": "826e6a574022aa47a5cef2f7876c9ea3011b3c35e9b59e610d1bb3868f7e8752",
+      "final_state_sha256": "5b99010b90bd2489a19860d1398df65b9c62ebed8fc5eab954b376900f6c454a",
+      "receipts_sha256": "abfeca92867632b0265b0228f7e9ae9d352e915302918bd57fb6e75f2647cfb5"
+    },
+    "cancel-surge-61.json": {
+      "sha256": "1873ed2e166219a38613baddb5d7e25d42dcd9b7c47f6df4743460a5c39dcb0b",
+      "config_sha256": "7f7dea089c56fed26dd0f7768441e5f130a9f98453ed23d16f2a17a79d2ff11f",
+      "profile": {
+        "batch_size": 64,
+        "initial_book_size": 10000,
+        "mix_percent": {
+          "aggressive": 5,
+          "cancel": 85,
+          "passive": 10
+        },
+        "operations": 10000
+      },
+      "seed": 61,
+      "initial_state_sha256": "8f478a75e887a441edc3be20bb7c96dd40ded755e6b8f5be1aa19a16cb05af02",
+      "final_state_sha256": "8ff6065284e584d8ac6bb62c1e934363ef0ff5d3549dd24a62c6b80ee4a2fbc9",
+      "receipts_sha256": "dd57ea7b71db49012c65f0ffb6056cf53acdfe331d117c57bfaecab9ebfc9d7a"
+    }
+  }
+}

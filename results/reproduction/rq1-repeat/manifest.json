@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "panel": "RQ1 sequential",
+  "issue": 17,
+  "command": [
+    "/workspace/clob-paired/experiments/paired/rq1.py",
+    "measure",
+    "/workspace/scratch/reviewer/evm-checkout",
+    "/workspace/clob-rq1-measure/target/panel-inputs",
+    "/workspace/scratch/reviewer/rq1-repeat"
+  ],
+  "source_sha": "235d02ece9d134df341ee85c6d09d30779dc660d",
+  "source_dirty": "",
+  "runner_sha": "8733a7317d7a18bf9ade68715b956662a933fd40",
+  "matrix": {
+    "seeds": [
+      41,
+      43,
+      47,
+      53,
+      59,
+      61
+    ],
+    "order_seed": 41001,
+    "commands": 10000,
+    "batch_size": 64,
+    "profiles": {
+      "balanced": [
+        256,
+        50,
+        30,
+        20
+      ],
+      "cancel-heavy": [
+        4096,
+        35,
+        60,
+        5
+      ],
+      "aggressive": [
+        4096,
+        30,
+        20,
+        50
+      ],
+      "cancel-surge": [
+        10000,
+        10,
+        85,
+        5
+      ]
+    }
+  },
+  "input_manifest_sha256": "10f23346a9260ff7588bf21488450a8244be1a51121f7534f8cf35b1a316f1fc",
+  "started_utc": "2026-11-29T12:59:23.881868+00:00",
+  "matrix_sha256": "91d88a26c7d90bab8ff089b4af0a3074b42f809962564b5cb254ed1c78bf930c",
+  "compiled_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "binary_sha256": "10688ecb06a5c8bc2b6f2fd5cf929a937fb7e0f850ea0a75c5932c6fc4f50928",
+  "kernel": "6.18.57",
+  "python": "3.12.14",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0
+  ],
+  "limits": {
+    "cpu.max": "400000 100000",
+    "memory.max": "17179869184"
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "finished_utc": "2026-11-29T12:59:55.202857+00:00"
+}

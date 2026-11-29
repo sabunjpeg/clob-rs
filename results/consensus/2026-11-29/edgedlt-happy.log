@@ -1,0 +1,19 @@
+go: downloading go.uber.org/zap v1.27.1
+go: downloading github.com/stretchr/testify v1.10.0
+go: downloading github.com/consensys/gnark-crypto v0.19.2
+go: downloading go.uber.org/multierr v1.10.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading github.com/bits-and-blooms/bitset v1.20.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading golang.org/x/sys v0.30.0
+=== RUN   TestIntegration_FourNodesHappyPath
+    integration_test.go:119: Node 0 committed 54 blocks
+    integration_test.go:121: Node 1 committed 54 blocks
+    integration_test.go:121: Node 2 committed 54 blocks
+    integration_test.go:121: Node 3 committed 55 blocks
+    integration_test.go:135: ✅ All 4 nodes committed at least 54 blocks with matching hashes
+    integration_test.go:136: Total network messages: 223
+--- PASS: TestIntegration_FourNodesHappyPath (0.15s)
+PASS
+ok  	github.com/edgedlt/hotstuff2	0.163s

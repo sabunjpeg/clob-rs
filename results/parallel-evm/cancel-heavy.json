@@ -1,0 +1,32 @@
+{
+  "probe": "E05",
+  "pevm_commit": "e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0",
+  "fork": "Cancun",
+  "workers": 2,
+  "setup_commands": 4128,
+  "commands": 10000,
+  "blocks": 157,
+  "state_getters_per_checkpoint": 16227,
+  "trace_sha256": "b3fd4d69546b107f5d788ce5a252385a821703d798bbb3b83679790418f5a1c1",
+  "runtime_sha256": "be43b7810233f86a19fb09478e0e0ee14679c157e0459d2452bfbbdeb0e85990",
+  "initial_state_sha256": "2d22fd4bad3e7fe55c3e89060f437a3c02b57ff502014db2f74a6cebf3e77c3f",
+  "receipts_sha256": "06743482b8db09516fa2a5fdbeab43be3b95944c04d71e41c566e5d0737c5406",
+  "final_state_sha256": "6fa076cef2c73e4e0c4616518dc1e99581afb65dbc615ccb8e0cb1af43f0569b",
+  "native_counts": {
+    "accepted_placements": 4000,
+    "attempted_commands": 10000,
+    "completed_commands": 10000,
+    "failed_cancellations": 0,
+    "filled_lots": 500,
+    "fills": 500,
+    "rejected_commands": 0,
+    "rejected_placements": 0,
+    "rejections_by_reason": {},
+    "submitted_gtc": 3500,
+    "submitted_ioc": 500,
+    "successful_cancellations": 6000,
+    "successful_commands": 10000
+  },
+  "per_transaction_evm_transitions_checked": 46582,
+  "sequential_fallback": false
+}

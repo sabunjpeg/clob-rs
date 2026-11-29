@@ -1,0 +1,105 @@
+{
+  "status": "complete",
+  "phase": "pilot",
+  "start_utc": "2026-11-29T13:08:08.443736+00:00",
+  "command": [
+    "experiments/parallel-evm/one_book.py",
+    "pilot",
+    "/tmp/clob-pevm-one-book-original",
+    "/workspace/clob-evm/target/evm-tools/compiled.json",
+    "/workspace/clob-replay/target/release/clob-rs-bench",
+    "/workspace/clob-scheduling/experiments/scheduling/target/release/clob-schedule",
+    "/tmp/clob-pevm-build/release/pevm_measure"
+  ],
+  "source_sha": "ce50e6e08f351a77456564cff88900f947dfe9c4",
+  "pevm_source": "e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0",
+  "upstream_lock_sha256": "dd1176f4bb7b5aea60292ce4d0df130f231d563b5c546d8a2b13bc0759b63ceb",
+  "rust_toolchain": "[toolchain]\nchannel = \"1.100.1\"\ncomponents = [\"clippy\", \"rustfmt\"]\nprofile = \"minimal\"\n",
+  "tracked_dirty": false,
+  "binaries_sha256": {
+    "v1": "86b9b1040da595dd46dcb8c98fe7d500cbb36c7f82cbbbac3c7106976bc07280",
+    "schedule": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+    "pevm": "1faa216de19fcd84fde9f93ac20fa94792214f722d4b8a85449c29d38e7d486e"
+  },
+  "solar_artifact_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "runtime_bytecode_sha256": "be43b7810233f86a19fb09478e0e0ee14679c157e0459d2452bfbbdeb0e85990",
+  "profiles": {
+    "native-smoke": {
+      "v1": {
+        "counts": {
+          "accepted_placements": 7000,
+          "attempted_commands": 10000,
+          "completed_commands": 10000,
+          "failed_cancellations": 0,
+          "filled_lots": 2000,
+          "fills": 2000,
+          "rejected_commands": 0,
+          "rejected_placements": 0,
+          "rejections_by_reason": {},
+          "submitted_gtc": 5000,
+          "submitted_ioc": 2000,
+          "successful_cancellations": 3000,
+          "successful_commands": 10000
+        },
+        "final_resting_orders": 1460,
+        "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+        "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+        "invariants_passed": true,
+        "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+        "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3"
+      },
+      "v2": {
+        "initial_state_sha256": "a1f50bbb634a46077a4a7e9b25ce9495ab3da0eb10411da0fe6904d32bff25f6",
+        "state_sha256": "4aa2fb0acd083a1bc0d9f330f6aa632893c03699a243d4e3161858b89c3412f2",
+        "receipts_sha256": "c93c78d6d08776ca706d7b5a3c7f870b91af6acfc8b0aa48d4a428292347ad52"
+      },
+      "v2_trace_sha256": "8b34dba30283983184649b879d717fd8801870787300775186b84948effcf201",
+      "evm_input_sha256": "e3be6f8fd1a68543a14d9f96c6c14f4d139a6641728fd84aa8da7f10a0c6fd06"
+    },
+    "cancel-heavy": {
+      "v1": {
+        "counts": {
+          "accepted_placements": 4000,
+          "attempted_commands": 10000,
+          "completed_commands": 10000,
+          "failed_cancellations": 0,
+          "filled_lots": 500,
+          "fills": 500,
+          "rejected_commands": 0,
+          "rejected_placements": 0,
+          "rejections_by_reason": {},
+          "submitted_gtc": 3500,
+          "submitted_ioc": 500,
+          "successful_cancellations": 6000,
+          "successful_commands": 10000
+        },
+        "final_resting_orders": 1395,
+        "final_state_sha256": "6fa076cef2c73e4e0c4616518dc1e99581afb65dbc615ccb8e0cb1af43f0569b",
+        "initial_state_sha256": "2d22fd4bad3e7fe55c3e89060f437a3c02b57ff502014db2f74a6cebf3e77c3f",
+        "invariants_passed": true,
+        "receipts_sha256": "06743482b8db09516fa2a5fdbeab43be3b95944c04d71e41c566e5d0737c5406",
+        "trace_sha256": "b3fd4d69546b107f5d788ce5a252385a821703d798bbb3b83679790418f5a1c1"
+      },
+      "v2": {
+        "initial_state_sha256": "598ce80f1d30bc85dd520f177075896bbb46bc9360ffb196c819a43c4dd1b0fb",
+        "state_sha256": "03bfc3c2ebadef548451f9238975b3ccfd5c8367c2ef5d36b0f1638178a71f8c",
+        "receipts_sha256": "ac67f142ad95ad933a902a70f5c9cc9e63a26be44c16809c01536be6b5beebd3"
+      },
+      "v2_trace_sha256": "bee51955af879caa0ec6a0ce4a9e419ae7295e859a385c92e65b7c256aa30baf",
+      "evm_input_sha256": "29638c6055ff3956727afc5cff02f30cfa5812c2e2432dddf2ca59614896c8fd"
+    }
+  },
+  "order_seed": 721031,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "end_utc": "2026-11-29T13:08:24.070495+00:00"
+}

@@ -1,0 +1,200 @@
+{
+  "mode": "check",
+  "status": "complete",
+  "source_sha": "b19e9d09f51d6bea9f72f217a48184b8f8f3eb5c",
+  "dirty": false,
+  "dirty_files": "",
+  "binary_sha256": "21b9b2f80d7142609d16315af3ec9a7db8568942d5a9cc42c6e871e705521dfd",
+  "python": "3.12.14",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "kernel": "6.18.57",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "inherited_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "start_utc": "2026-11-29T12:52:23.594647+00:00",
+  "arguments": [
+    "check",
+    "/tmp/clob-rq2-all-check"
+  ],
+  "methods": [
+    [
+      "seq",
+      1
+    ],
+    [
+      "static",
+      1
+    ],
+    [
+      "static",
+      2
+    ],
+    [
+      "static",
+      4
+    ],
+    [
+      "occ",
+      1
+    ],
+    [
+      "occ",
+      2
+    ],
+    [
+      "occ",
+      4
+    ],
+    [
+      "dag",
+      1
+    ],
+    [
+      "dag",
+      2
+    ],
+    [
+      "dag",
+      4
+    ]
+  ],
+  "order_seed": 20261129,
+  "cases": [
+    [
+      53,
+      "small-block"
+    ],
+    [
+      59,
+      "shared"
+    ],
+    [
+      61,
+      "shared"
+    ],
+    [
+      43,
+      "shared"
+    ],
+    [
+      47,
+      "large-block"
+    ],
+    [
+      53,
+      "hot"
+    ],
+    [
+      47,
+      "uniform"
+    ],
+    [
+      47,
+      "hot"
+    ],
+    [
+      53,
+      "large-block"
+    ],
+    [
+      61,
+      "small-block"
+    ],
+    [
+      53,
+      "shared"
+    ],
+    [
+      59,
+      "small-block"
+    ],
+    [
+      43,
+      "small-block"
+    ],
+    [
+      59,
+      "uniform"
+    ],
+    [
+      41,
+      "small-block"
+    ],
+    [
+      59,
+      "large-block"
+    ],
+    [
+      41,
+      "large-block"
+    ],
+    [
+      53,
+      "uniform"
+    ],
+    [
+      41,
+      "shared"
+    ],
+    [
+      61,
+      "large-block"
+    ],
+    [
+      43,
+      "hot"
+    ],
+    [
+      61,
+      "uniform"
+    ],
+    [
+      61,
+      "hot"
+    ],
+    [
+      47,
+      "shared"
+    ],
+    [
+      41,
+      "hot"
+    ],
+    [
+      43,
+      "uniform"
+    ],
+    [
+      43,
+      "large-block"
+    ],
+    [
+      59,
+      "hot"
+    ],
+    [
+      47,
+      "small-block"
+    ],
+    [
+      41,
+      "uniform"
+    ]
+  ],
+  "clock": "std::time::Instant (monotonic)",
+  "end_utc": "2026-11-29T12:52:37.060811+00:00"
+}

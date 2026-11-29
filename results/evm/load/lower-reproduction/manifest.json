@@ -1,0 +1,122 @@
+{
+  "issue": 17,
+  "source": "bfc063eb02627b32244d01ca21ba434be6e7ff8b",
+  "status_before": "",
+  "command": [
+    "experiments/evm/open_loop.py",
+    "collect",
+    "experiments/evm/load-lower-bracket.json",
+    "target/independent-lower-load"
+  ],
+  "binary_sha256": "5004bee6500691c6eecb381379ad7bc63ce8a3231b8e0aa00797aae3b7fc519b",
+  "compiled_artifact_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cpu_quota": "400000 100000",
+  "memory_limit": "17179869184",
+  "clock": "std::time::Instant, same process",
+  "profile": "release",
+  "gas_fork": "Cancun",
+  "producer_threads": 1,
+  "service_threads": 1,
+  "plan": {
+    "phase": "post-sweep lower EVM bracket",
+    "commands": 131072,
+    "calibration_sha256": "ae7fcfbdd8964de877b22a9c8853fed1e372738a1edb8c201ead7420572f889e",
+    "pilot_commands_per_s": {
+      "evm": 45620.10641591498,
+      "native": 2909937.1004059287
+    },
+    "seeds": [
+      7,
+      41,
+      109
+    ],
+    "rate_levels": {
+      "evm": [
+        11400
+      ]
+    },
+    "criteria": {
+      "completion_by_horizon_min": 0.99,
+      "scheduled_p95_ns_max": 20000000,
+      "late_minus_early_mean_backlog_max_commands": 64,
+      "actual_admission_by_horizon_min": 0.99
+    },
+    "cells": [
+      {
+        "seed": 109,
+        "method": "evm",
+        "rate": 11400
+      },
+      {
+        "seed": 41,
+        "method": "evm",
+        "rate": 11400
+      },
+      {
+        "seed": 7,
+        "method": "evm",
+        "rate": 11400
+      }
+    ],
+    "reason": "All three seeds passed at no EVM level in the original sweep. Test one half of the original lowest offer using the same criteria, three seeds and trace generator; retain the original results.",
+    "original_sweep_source": "52b6d81f65ce29fc65cc35a9f4aeb664f893f6ab"
+  },
+  "status": "complete",
+  "runs": [
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 11400,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "evm",
+        "11400"
+      ],
+      "status": "complete",
+      "raw": "00-evm-109-11400.json.gz",
+      "raw_sha256": "fd819fbb833feac9987fa62bb2023027996d095a2fdb21916ef32bb2549b02b3"
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 11400,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "evm",
+        "11400"
+      ],
+      "status": "complete",
+      "raw": "01-evm-41-11400.json.gz",
+      "raw_sha256": "ae76f99e9c8e4307eb5e61c760317bd4508bf1bb58de8088d04441ec95e2d100"
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 11400,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "evm",
+        "11400"
+      ],
+      "status": "complete",
+      "raw": "02-evm-7-11400.json.gz",
+      "raw_sha256": "3ffb07b3e2905ab288f143cfa69e20561f9385a1f490e5880a7285239a96b34d"
+    }
+  ]
+}

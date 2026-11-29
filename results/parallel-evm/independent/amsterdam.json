@@ -1,0 +1,80 @@
+{
+  "probe": "E06",
+  "binary_sha256": "4e3aa95116f3556d6d714c5ec823ea4aa7ab7975b7d01451b6275c6808257a64",
+  "solar_artifact_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "client": [
+    "Reth Version: 2.11.0",
+    "Commit SHA: b9abbcc1b982755baa9021e6874e2e58936ca65f"
+  ],
+  "chain_id": 733177,
+  "genesis_hash": "0x02a7d5210b9cc0c9b7fb4fac01977ab2bc0de3271a7ba6620320812e87e9a4d0",
+  "trace_sha256": "d7f73df56edf51fa41e79fd1a716198fd4ddf4958d6d4e61535c4e8564597180",
+  "runtime_sha256": "be43b7810233f86a19fb09478e0e0ee14679c157e0459d2452bfbbdeb0e85990",
+  "setup_commands": 4,
+  "replay_commands": 6,
+  "transactions": [
+    "0x9ce9684a793851c676f4720b00f581d9a67aa19a8401050eaca97b9527b3c24d",
+    "0x1739dd565f8e00d1874bb3deeb1eebde60d40e7da56185cd86e4b1f96f592b36",
+    "0x9e24c9a5d7685a307f7ff668320c9e3ddb2149943103c840a9d16a6a2b4f4cb9",
+    "0xc379082df1655baa4c338212cc5b8f621c4ff6d80a28fcbc7051caa9c7105379",
+    "0x3960567561a1746e42e6e99f9f91a702859a9d1104319f1b436de6139855a2d2",
+    "0xf2230f5ed17d1125f92fa78ec14c83938f393ee696da16253f722984429127fb",
+    "0xe20bda614dbdad006ab0f04657862a6ebdc8250d6dfa04d4c566592f004e885f",
+    "0xd3290a9fc70e5e93816cdf5a372502cd6bb9040d59c2ab5be4b30b58ef80e900",
+    "0x2bf3a5f1be205cb175cad163c785412f2b223899b2067b5cfdbcd680119a2a94",
+    "0x17746c05f183e5f25831757da33063e2e831f449768b2962385c667bac40b821"
+  ],
+  "bal_bytes": 1443,
+  "bal_sha256": "3b35aa19e6a187f9d7911283c501949ce31586d97425f0978933f6bd2f431bc5",
+  "payload": "0x94de479b4f4269b13f285b9a977d7b2c1e47213ac22b8e1a2b51bea24e10168e",
+  "receivers": [
+    {
+      "path": "receiver_parallel",
+      "status": {
+        "status": "VALID",
+        "latestValidHash": "0x94de479b4f4269b13f285b9a977d7b2c1e47213ac22b8e1a2b51bea24e10168e",
+        "validationError": null
+      },
+      "state_root": "0x5c2fb2f934e4fd5999beeebab40505ba871b304b08ef4fc51f1bb08e037a9d78",
+      "receipts_root": "0x1611e238572f048078e93fb82b3d95600cf0e32d36f34628fa5a1574aa1c74bb",
+      "block_access_list_hash": "0xf7fab7ec680ab3477a153440787f3d41da813ecfc0939a909332a13fd5bc534e",
+      "receipt_statuses": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "logs": 1
+    },
+    {
+      "path": "receiver_serial",
+      "status": {
+        "status": "VALID",
+        "latestValidHash": "0x94de479b4f4269b13f285b9a977d7b2c1e47213ac22b8e1a2b51bea24e10168e",
+        "validationError": null
+      },
+      "state_root": "0x5c2fb2f934e4fd5999beeebab40505ba871b304b08ef4fc51f1bb08e037a9d78",
+      "receipts_root": "0x1611e238572f048078e93fb82b3d95600cf0e32d36f34628fa5a1574aa1c74bb",
+      "block_access_list_hash": "0xf7fab7ec680ab3477a153440787f3d41da813ecfc0939a909332a13fd5bc534e",
+      "receipt_statuses": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "logs": 1
+    }
+  ]
+}

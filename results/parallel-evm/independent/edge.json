@@ -1,0 +1,39 @@
+{
+  "probe": "E05",
+  "expected_pevm_commit": "e94b0e3df9c0c1b983ed3e4d78b3aefb0b5b7cc0",
+  "binary_sha256": "42a8ba3d11372419148c4805c221b345566c6e4df2b991e961b0d7ce0eb1f2c4",
+  "native_sha256": "42f157e1780df49474243fb4fbf370823c21a8a4c5b83582c3abf128f3a71e8d",
+  "solar_artifact_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "fork": "Cancun",
+  "workers": 4,
+  "setup_commands": 4,
+  "commands": 6,
+  "blocks": 3,
+  "state_getters_per_checkpoint": 11,
+  "trace_sha256": "d7f73df56edf51fa41e79fd1a716198fd4ddf4958d6d4e61535c4e8564597180",
+  "runtime_sha256": "be43b7810233f86a19fb09478e0e0ee14679c157e0459d2452bfbbdeb0e85990",
+  "initial_state_sha256": "f39fa96d3a90bff7fc9fa654a9eeb4e1cdc23ab90f7889daf0a5d17996ca9995",
+  "receipts_sha256": "7bd8048ce10076267f3ba39400a57f92cfd51f8ea5dd36ee9fd0f0a7bcdeebf1",
+  "final_state_sha256": "8d502c9ebd387b4d0ba1d243ab100666055f67534021581ef73e4eaab6fa8cda",
+  "native_counts": {
+    "accepted_placements": 1,
+    "attempted_commands": 6,
+    "completed_commands": 6,
+    "failed_cancellations": 2,
+    "filled_lots": 2,
+    "fills": 1,
+    "rejected_commands": 4,
+    "rejected_placements": 2,
+    "rejections_by_reason": {
+      "DuplicateId": 1,
+      "SelfTrade": 1,
+      "UnknownOrder": 2
+    },
+    "submitted_gtc": 2,
+    "submitted_ioc": 1,
+    "successful_cancellations": 1,
+    "successful_commands": 2
+  },
+  "per_transaction_evm_transitions_checked": 32,
+  "sequential_fallback": false
+}

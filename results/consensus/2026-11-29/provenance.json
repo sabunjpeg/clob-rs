@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "go": {
+      "commit": "3befaaf5238063e03a22cb0719b64cb929289383",
+      "toolchain": "Go 1.24.10",
+      "lock_sha256": "1ec89e412f970b09ce1028610d47f1ccef743e8ab233540065637f7cbc62f190"
+    },
+    "quic": {
+      "commit": "9c0694bae302c062609e425436fad4cf710b7fd7",
+      "toolchain": "Rust 1.79.0",
+      "lock_sha256": "928bab21c2153da32161985f65730e8623e8e1a1634ab69badab4714e07eb29c",
+      "instrumented_driver_sha256": "ef455c89a717cec9c7d23098267a69f1a3e5bb85f1864e8ef488880e0e44fecc",
+      "stock_driver_sha256": "e18d82a04a545e2a854aee55f19428321e539588ddacd8b010f40814979d9151",
+      "modified_paths_for_observer_binary": [
+        "example/src/protocol.rs"
+      ]
+    },
+    "native": {
+      "commit": "10f0676aef7ade54572cefff4443b9f21e08af7c",
+      "toolchain": "Rust 1.100.1",
+      "lock_sha256": "62cac853b7b61c32f08faa71c94694f3b3a7c2fc2a3ea96ee14b9347084f6490"
+    },
+    "monad": {
+      "commit": "4d03eac861510cb0c09f80221e55b5ac430d09d0",
+      "toolchain": "Rust 1.97.1",
+      "lock_sha256": "59c5144a7d8fcd1615aa4162e380f3c818b130e4632d652a5b77629edb13b9e5"
+    }
+  },
+  "retained_build_sha256": {
+    "quic_stock": "505026d3bb795e68b3a8215f24c22ca798f2529d25efe0679c67e20c2361e077",
+    "quic_trace_id": "24e2ae979bef0de4c55f5e540b3b7e3806274bcb07ad529500d68e3c423e7c9e",
+    "native_observer": "42f157e1780df49474243fb4fbf370823c21a8a4c5b83582c3abf128f3a71e8d"
+  }
+}
