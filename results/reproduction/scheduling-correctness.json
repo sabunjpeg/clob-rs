@@ -1,0 +1,927 @@
+{
+  "revision": "b19e9d0",
+  "exe_sha256": "3e49bf77e4542ab8c2dde74d3120ad6e72805a1d47c1c511b25a4419381a9972",
+  "rows": [
+    {
+      "method": "seq",
+      "workers": 1,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 1,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 132150,
+        "projection_worker_ns": [
+          29095
+        ],
+        "projection_worker_tasks": [
+          6
+        ],
+        "projections": 6,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 2,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 133288,
+        "projection_worker_ns": [
+          9915,
+          14081
+        ],
+        "projection_worker_tasks": [
+          2,
+          4
+        ],
+        "projections": 6,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 4,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 139099,
+        "projection_worker_ns": [
+          6760,
+          6860,
+          0,
+          11337
+        ],
+        "projection_worker_tasks": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "projections": 6,
+        "retries": 0
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 1,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          709830
+        ],
+        "projection_worker_tasks": [
+          374
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 2,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          559898,
+          261711
+        ],
+        "projection_worker_tasks": [
+          269,
+          105
+        ],
+        "projections": 386,
+        "retries": 12
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 4,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          167693,
+          301402,
+          164539,
+          40632
+        ],
+        "projection_worker_tasks": [
+          125,
+          111,
+          124,
+          14
+        ],
+        "projections": 396,
+        "retries": 22
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 1,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 253,
+        "planning_ns": 260375,
+        "projection_worker_ns": [
+          802813
+        ],
+        "projection_worker_tasks": [
+          374
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 2,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 253,
+        "planning_ns": 270474,
+        "projection_worker_ns": [
+          631895,
+          265748
+        ],
+        "projection_worker_tasks": [
+          287,
+          87
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 4,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 253,
+        "planning_ns": 248804,
+        "projection_worker_ns": [
+          215485,
+          303805,
+          77404,
+          300604
+        ],
+        "projection_worker_tasks": [
+          69,
+          124,
+          43,
+          138
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 1,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 85949,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 2,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 66801,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 4,
+      "seed": 241,
+      "trace": "57aa1b030423f4025e18f362ba065ecad270659d12edfb46972bc62a7573f346",
+      "state": "58945e3fe515628de43272accbe510d2ee953cdf486d744a16cd4089f1dcf306",
+      "receipts": "a42170e6085e9b9d48177958b3b784387db64e9ffa863c6442d3c059f1b9990a",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 66289,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "seq",
+      "workers": 1,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 1,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 120079,
+        "projection_worker_ns": [
+          57898
+        ],
+        "projection_worker_tasks": [
+          5
+        ],
+        "projections": 5,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 2,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 132366,
+        "projection_worker_ns": [
+          18838,
+          4907
+        ],
+        "projection_worker_tasks": [
+          4,
+          1
+        ],
+        "projections": 5,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 4,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 119353,
+        "projection_worker_ns": [
+          8702,
+          14472,
+          0,
+          9344
+        ],
+        "projection_worker_tasks": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "projections": 5,
+        "retries": 0
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 1,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          647608
+        ],
+        "projection_worker_tasks": [
+          374
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 2,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          263594,
+          282900
+        ],
+        "projection_worker_tasks": [
+          139,
+          235
+        ],
+        "projections": 386,
+        "retries": 12
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 4,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          240229,
+          196069,
+          429454,
+          119905
+        ],
+        "projection_worker_tasks": [
+          100,
+          81,
+          121,
+          72
+        ],
+        "projections": 392,
+        "retries": 18
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 1,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 235,
+        "planning_ns": 256457,
+        "projection_worker_ns": [
+          852024
+        ],
+        "projection_worker_tasks": [
+          374
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 2,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 235,
+        "planning_ns": 186217,
+        "projection_worker_ns": [
+          317905,
+          217445
+        ],
+        "projection_worker_tasks": [
+          274,
+          100
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 4,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 235,
+        "planning_ns": 242556,
+        "projection_worker_ns": [
+          262628,
+          251127,
+          11417,
+          272669
+        ],
+        "projection_worker_tasks": [
+          109,
+          124,
+          5,
+          136
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 1,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 56194,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 2,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 73140,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 4,
+      "seed": 9907,
+      "trace": "2c67df84e87191e1358b0e7efdeadf246c6a07de117ce4b2bdda4237f655c878",
+      "state": "d467c8570628d4c792ecdf97728b5aa28e023f44fd652fa7db8d07ae15313eb2",
+      "receipts": "e69e01ebd419ba2d8c9572e42c48b40d1374cfc2f397b5a71db9f51f58acb435",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 84587,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "seq",
+      "workers": 1,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 1,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 121191,
+        "projection_worker_ns": [
+          54313
+        ],
+        "projection_worker_tasks": [
+          7
+        ],
+        "projections": 7,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 2,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 128663,
+        "projection_worker_ns": [
+          21042,
+          6189
+        ],
+        "projection_worker_tasks": [
+          6,
+          1
+        ],
+        "projections": 7,
+        "retries": 0
+      }
+    },
+    {
+      "method": "static",
+      "workers": 4,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 356,
+        "graph_levels": 0,
+        "planning_ns": 121092,
+        "projection_worker_ns": [
+          10786,
+          21673,
+          0,
+          0
+        ],
+        "projection_worker_tasks": [
+          2,
+          5,
+          0,
+          0
+        ],
+        "projections": 7,
+        "retries": 0
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 1,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          598076
+        ],
+        "projection_worker_tasks": [
+          374
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 2,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          608595,
+          41021
+        ],
+        "projection_worker_tasks": [
+          358,
+          16
+        ],
+        "projections": 382,
+        "retries": 8
+      }
+    },
+    {
+      "method": "occ",
+      "workers": 4,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 0,
+        "graph_levels": 0,
+        "planning_ns": 0,
+        "projection_worker_ns": [
+          231238,
+          185379,
+          34750,
+          160253
+        ],
+        "projection_worker_tasks": [
+          185,
+          90,
+          18,
+          81
+        ],
+        "projections": 389,
+        "retries": 15
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 1,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 218,
+        "planning_ns": 232524,
+        "projection_worker_ns": [
+          817161
+        ],
+        "projection_worker_tasks": [
+          374
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 2,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 218,
+        "planning_ns": 221344,
+        "projection_worker_ns": [
+          639536,
+          277863
+        ],
+        "projection_worker_tasks": [
+          254,
+          120
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag",
+      "workers": 4,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 7,
+        "fallback_commands": 0,
+        "graph_levels": 218,
+        "planning_ns": 221673,
+        "projection_worker_ns": [
+          413658,
+          80801,
+          318835,
+          337344
+        ],
+        "projection_worker_tasks": [
+          115,
+          32,
+          74,
+          153
+        ],
+        "projections": 374,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 1,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 55242,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 2,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 69962,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    },
+    {
+      "method": "dag-empty-hints",
+      "workers": 4,
+      "seed": 95811,
+      "trace": "4e21afd55b9d2b2ccb6ab3c27138802059b1b9c865f4cd56dd37ee0779c7aacb",
+      "state": "3bf5dd8424a7e60973c2bbe07954fdea09e14ecb5af0287267675d626ed0794b",
+      "receipts": "35b377057e8a9473b930ab198c446bd0e377ba88fa8bd2af980ed9e0bcc00cb7",
+      "n": 374,
+      "stats": {
+        "critical_path_max": 0,
+        "fallback_commands": 374,
+        "graph_levels": 0,
+        "planning_ns": 55637,
+        "projection_worker_ns": [],
+        "projection_worker_tasks": [],
+        "projections": 0,
+        "retries": 0
+      }
+    }
+  ]
+}
