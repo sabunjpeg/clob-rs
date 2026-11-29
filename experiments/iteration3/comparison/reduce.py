@@ -34,17 +34,60 @@ def write_csv(path, rows):
 
 def stage_events(path):
     events = defaultdict(dict)
+    votes = defaultdict(list)
+    verified_ids = defaultdict(dict)
     with gzip.open(path / "events.jsonl.gz", "rt") as stream:
         for line in stream:
             item = json.loads(line)
             node, event = item["node"], item["event"]
+            if event["kind"] == "vote_dispatch":
+                votes[event["height"]].append((event["mono_ns"], node, event["block_id"], event.get("upstream_id")))
+            if event["kind"] == "verified":
+                verified_ids[event["height"]][node] = (event["block_id"], event.get("upstream_id"))
             if event["kind"] in STAGES:
                 key = (event["kind"], event["height"])
                 events[key].setdefault(node, event["mono_ns"])
-    return events
+    return events, votes, verified_ids
 
 
-def summarize_trial(root, panel, plan):
+def provisional_dispatch(path, row, votes, verified_ids, output):
+    arrivals = {r['height']:r['scheduled_ns'] for r in read(path/'arrivals.json')}
+    delays = []
+    for h in range(row['prelude'] + 1, row['planned_heights'] + 1):
+        ids = verified_ids[h]
+        if len(set(ids.values())) > 1:
+            raise ValueError(f'Disagreeing canonical execution IDs at {path}, height {h}')
+        app_id = upstream = None
+        if len(ids) >= 3:
+            app_id, upstream = next(iter(ids.values()))
+            if row['arm'] == 'C':
+                marker = path/'certificates/node0/ledger/finalized'/f'{h}.json'
+                if marker.exists():
+                    final = read(marker)
+                    if final['height'] != h or final['block_id'] != upstream:
+                        raise ValueError(f'Durable marker disagrees with verified upstream ID at {path}, height {h}')
+                elif row['status'] == 'complete':
+                    raise ValueError(f'Missing durable canonical marker at {path}, height {h}')
+                else:
+                    app_id = upstream = None
+        candidates = [v for v in votes[h] if app_id is not None and (v[2],v[3]) == (app_id,upstream)]
+        record = dict(panel=row['panel'], trial=row['trial'], seed=row['seed'], rate=row['rate'], arm=row['arm'],
+                      height=h, app_id=app_id, upstream_id=upstream, confirmed_nodes=len(ids),
+                      scheduled_ns=arrivals.get(h), matching_dispatches=len(candidates))
+        if candidates and h in arrivals:
+            time, node, _, _ = min(candidates)
+            latency = (time - arrivals[h]) / 1e6
+            if latency < 0:
+                raise ValueError(f'Canonical vote preceded scheduled request at {path}, height {h}')
+            record.update(first_node=node,first_vote_ns=time,latency_ms=latency)
+            delays.append(latency)
+        output.append(record)
+    row['first_vote_covered_heights'] = len(delays)
+    if delays:
+        row.update({f'first_vote_{q}_ms': v for q,v in distribution(delays).items()})
+
+
+def summarize_trial(root, panel, plan, dispatches):
     path = root / plan["key"]
     row = dict(panel=panel, case="node3_outage" if plan["restart"] else panel if panel == "calibration" else "intact",
                seed=plan["seed"], arm=plan["arm"], rate=plan["rate"], trial=plan["key"], planned_heights=plan["heights"])
@@ -66,7 +109,9 @@ def summarize_trial(root, panel, plan):
         if run["status"] == "complete":
             raise ValueError(f"Missing events in complete trial {path}")
         return row
-    events = stage_events(path)
+    events, votes, verified_ids = stage_events(path)
+    if (path/'arrivals.json').exists():
+        provisional_dispatch(path, row, votes, verified_ids, dispatches)
     thirds = {key: sorted(nodes.values())[2] for key, nodes in events.items() if len(nodes) >= 3}
     warm, n = row["prelude"], plan["heights"]
     row["offered_blocks"] = n - warm
@@ -74,11 +119,15 @@ def summarize_trial(root, panel, plan):
     row["quorum_verified_cohort"] = sum(h > warm for h in verified)
     row["all_four_verified_cohort"] = sum(len(events["verified", h]) == 4 for h in range(warm + 1, n + 1))
     start, end = run.get("start_ns"), run.get("horizon_ns")
-    if start is not None and end is not None and run["end_ns"] >= end:
+    # After the full finite cohort drains, no further cohort completions are possible.
+    if start is not None and end is not None and (run["status"] == "complete" or run["end_ns"] >= end):
         steady = start + (end - start) // 4
         row["window_s"] = (end - start) / 1e9
-        row["tail_verified_blocks"] = sum(steady <= t < end for t in verified.values())
-        row["tail_verified_blocks_s"] = row["tail_verified_blocks"] * 1e9 / (end - steady)
+        for stage in STAGES:
+            count = sum(kind == stage and 1 <= h <= n and steady <= t < end for (kind, h), t in thirds.items())
+            row[f"tail_{stage}_blocks"] = count
+            row[f"tail_{stage}_blocks_s"] = count * 1e9 / (end - steady)
+        row["tail_verified_commands_s"] = row["tail_verified_blocks_s"] * row["size"]
         row["tail_verified_fills_s"] = row["tail_verified_blocks_s"] * row["size"] / 2
         row["tail_service_fraction"] = row["tail_verified_blocks_s"] / row["rate"]
         row["tail_rate_pass"] = row["tail_service_fraction"] >= .95
@@ -181,8 +230,10 @@ def fmt(value):
         return '—'
     if isinstance(value, bool):
         return 'pass' if value else 'fail'
+    if isinstance(value, int):
+        return f'{value:,}'
     if isinstance(value, float):
-        return f'{value:,.3g}'
+        return f'{value:,.0f}' if abs(value) >= 1000 else f'{value:.3g}'
     return str(value)
 
 
@@ -213,6 +264,18 @@ def report(trials, pairs, diags):
                   ([panel, rate, arm, f"{sum(r['status']=='complete' for r in rows)}/{len(rows)}", f"{sum(r.get('finite_window_pass') is True for r in rows)}/{len(rows)}",
                     *(mid(rows, k) for k in ('tail_verified_fills_s', 'ordered_p95_ms', 'executed_p95_ms', 'verified_p95_ms', 'pending_growth')),
                     f"{sum(r.get('votes_before_execution',0) for r in rows)}/{sum(r.get('votes',0) for r in rows)}"] for (panel, rate, arm), rows in sorted(cells.items())))
+    text.append('')
+    for arm in ARMS:
+        offers = sorted({r['rate'] for r in intact if r['arm'] == arm})
+        consistent = []
+        for rate in offers:
+            rows = [r for r in intact if r['arm'] == arm and r['rate'] == rate]
+            if len(rows) == 4 and all(r.get('finite_window_pass') is True for r in rows):
+                consistent.append(rate)
+        if consistent:
+            text.append(f"Arm {arm} passed on all three primary seeds and the independent seed at {', '.join(str(v) for v in consistent)} blocks/s.")
+        else:
+            text.append(f"Arm {arm} had no tested offer that passed on all three primary seeds and the independent seed.")
     text += ['', 'A finite pass requires at least 99% of offered bodies delivered to all four nodes within one second of schedule, final-three-quarter verified service at least 95% of offered rate, and Q4 minus Q1 mean pending no greater than max(3 blocks, 2% of cohort). Each trial tests a bounded window on one host.', '',
              '## Matched seeds', '', 'Ratios divide C by B within the same seed and offer. A ratio above one denotes higher C throughput or longer C latency, depending on the column. The raw arm values are retained when a zero denominator makes a quotient undefined.', '']
     index = {(r['panel'],r['seed'],r['rate'],r['arm']):r for r in intact}
@@ -220,6 +283,11 @@ def report(trials, pairs, diags):
         return ' / '.join(fmt(index[p['panel'], p['seed'], p['rate'], arm].get('finite_window_pass')) for arm in ARMS)
     text += table(['Panel', 'Seed', 'Blocks/s', 'B fills/s', 'C fills/s', 'C/B fills/s', 'C/B verified p95', 'B / C finite test', 'B / C status'],
                   ([p['panel'], p['seed'], p['rate'], *(p[k] for k in ('B_tail_verified_fills_s','C_tail_verified_fills_s','C_over_B_tail_verified_fills_s','C_over_B_verified_p95_ms')), pass_pair(p), f"{p['B_status']} / {p['C_status']}"] for p in pairs if p['case'] == 'intact'))
+    text += ['', '## Descriptive pre-finality signal', '',
+             'For each measured height we took the first local vote dispatch for the eventual canonical block across the four nodes. B uses the finalized application ID. C also requires the upstream block ID in the durable height marker. A single local dispatch provides an early timing signal. Quorum ordering and verified fills are measured separately. This post hoc measure conditions on the branch that eventually finalized.', '']
+    text += table(['Panel','Offered blocks/s','Arm','Covered / offered heights','First vote p50 (ms)','First vote p95 (ms)','Third ordered p95 (ms)','Third verified p95 (ms)'],
+                  ([panel, rate, arm, f"{sum(r.get('first_vote_covered_heights',0) for r in rows)}/{sum(r.get('offered_blocks',0) for r in rows)}",
+                    *(mid(rows, k) for k in ('first_vote_p50_ms','first_vote_p95_ms','ordered_p95_ms','verified_p95_ms'))] for (panel, rate, arm), rows in sorted(cells.items())))
     text += ['', '## Replication by offered load', '',
              'Each primary value is the median of the three within-seed C/B ratios with their full range. The independent ratio uses a fresh fourth seed. Undefined ratios retain the reason in the seed table.', '']
     def ratio_range(group, metric):
@@ -252,7 +320,7 @@ def report(trials, pairs, diags):
     if failures:
         text += ['', '## Incomplete trials', '', *table(['Trial', 'Status', 'Error', 'Cohort observed at quorum', 'Planned cohort'],
                 ([r['trial'],r['status'],r.get('error'),r.get('quorum_verified_cohort'),r.get('offered_blocks')] for r in failures))]
-    text += ['', 'The trial CSV retains scheduled-to-third-local and scheduled-to-third-controller-observed p50/p95/p99 for each stage, exact release and backlog gates, worker backlog, dispatch counts, and drain duration. Paired ratios use the measured rates without a continuity correction. The diagnostics CSV preserves per-peer traffic.', '']
+    text += ['', 'The trial CSV retains scheduled-to-third-local and scheduled-to-third-controller-observed p50/p95/p99 for each stage, each stage’s tail completion rate, exact release and backlog gates, worker backlog, dispatch counts, and drain duration. Paired ratios use the measured rates without a continuity correction. The diagnostics CSV preserves per-peer traffic.', '']
     return '\n'.join(text)
 
 
@@ -261,7 +329,7 @@ def plot(trials, output):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    from matplotlib.ticker import MaxNLocator
+    from matplotlib.ticker import MaxNLocator, PercentFormatter
 
     primary = [r for r in trials if r['case'] == 'intact' and r['panel'] == 'primary']
     repeat = [r for r in trials if r['case'] == 'intact' and r['panel'] == 'repeat']
@@ -272,7 +340,7 @@ def plot(trials, output):
     panels = [('tail_verified_fills_s', 'Verified throughput', 'Verified fills/s'),
               ('verified_p95_ms', 'Verification latency', 'Scheduled to third verifier, p95 (ms)'),
               ('pending_growth', 'Backlog change', 'Q4 minus Q1 mean pending blocks'),
-              ('vote_overlap_fraction', 'Voting before current execution', 'Fraction of dispatched votes')]
+              ('vote_overlap_fraction', 'Voting before current execution', 'Share of dispatched votes')]
     for ax, (metric, title, ylabel) in zip(axes.flat, panels):
         for arm, offset in (('B', -.10), ('C', .10)):
             centers, vals = [], []
@@ -298,7 +366,10 @@ def plot(trials, output):
             bounds=[next((r['pending_bound'] for r in primary+repeat if r['rate']==rate and 'pending_bound' in r), None) for rate in rates]
             ax.plot(range(len(rates)),bounds,ls=':',lw=1.2,color='0.35')
         elif metric=='vote_overlap_fraction':
-            ax.set_ylim(-.035,1.04)
+            high = max([r[metric] for r in primary+repeat if r.get(metric) is not None] or [0.0])
+            limit = min(1.01,max(.01,high*1.2))
+            ax.set_ylim(-.04*limit,limit)
+            ax.yaxis.set_major_formatter(PercentFormatter(xmax=1,decimals=1))
             ax.yaxis.set_major_locator(MaxNLocator(5))
         else:
             ax.set_ylim(bottom=0)
@@ -344,7 +415,9 @@ def plot_pairs(pairs, output):
     handles=[Line2D([],[],marker='o',color='#34556a',ls='none',label='Primary seed'),
              Line2D([],[],marker='D',mfc='none',color='#34556a',ls='none',label='Independent seed'),
              Line2D([],[],marker='x',color='0.4',ls='none',label='Undefined / unavailable')]
-    fig.legend(handles=handles,loc='outside lower center',ncol=3,frameon=False)
+    if all(isinstance(p[f'C_over_B_{metric}'],(int,float)) for p in data for metric in ('tail_verified_fills_s','verified_p95_ms')):
+        handles.pop()
+    fig.legend(handles=handles,loc='outside lower center',ncol=len(handles),frameon=False)
     fig.suptitle('Matched effects within individual workload seeds',fontweight='bold')
     fig.savefig(output/'paired-effects.png',dpi=180)
     plt.close(fig)
@@ -361,7 +434,7 @@ def crosscheck(trials, independently_reduced):
         fields = {'status': (actual['status'], audit['status'])}
         if audit['status'] == 'complete':
             mapping = {'arm':'arm', 'seed':'seed', 'rate':'rate', 'manifest':'manifest_sha256',
-                       'tail_verified_blocks_s':'steady_verified_blocks_s', 'tail_verified_fills_s':'verified_fills_s',
+                       'tail_verified_blocks_s':'steady_verified_blocks_s', 'tail_verified_commands_s':'verified_commands_s', 'tail_verified_fills_s':'verified_fills_s',
                        'release_within_1s':'release_within_one_second', 'pending_q1':'first_pending',
                        'pending_q4':'last_pending', 'admitted_unexecuted_peak':'peak_admitted_pending',
                        'votes_before_execution':'early_votes', 'votes':'votes', 'drain_ms':'drain_ms', 'window_s':'measured_seconds'}
@@ -395,17 +468,18 @@ def main():
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--no-figure', action='store_true')
     a = ap.parse_args()
-    trials = []
+    trials, dispatches = [], []
     for panel in ('calibration','primary','repeat'):
         root = getattr(a,panel)
         plan = read(root/'plan.json')
         if plan['panel'] != panel:
             raise ValueError(f'Wrong plan in {root}')
-        trials.extend(summarize_trial(root,panel,t) for t in plan['trials'])
+        trials.extend(summarize_trial(root,panel,t,dispatches) for t in plan['trials'])
     pairs = compare(trials)
     diags = [diagnostic(path) for path in a.diagnostic]
     a.output.mkdir(parents=True,exist_ok=True)
     write_csv(a.output/'trials.csv', trials)
+    write_csv(a.output/'first-dispatch.csv',dispatches)
     write_csv(a.output/'pairs.csv', pairs)
     if diags:
         write_csv(a.output/'diagnostics.csv', diags)
@@ -414,6 +488,8 @@ def main():
         checks = crosscheck(trials, a.independent_metrics)
         write_csv(a.output/'reduction-check.csv', checks)
         summary += f"\nThe independent reduction matched {sum(r['fields_compared'] for r in checks)} fields across {len(checks)} repeat trial records.\n"
+    if not a.no_figure:
+        summary += '\n![Intact load trials, throughput, latency, backlog and dispatched votes](intact-load.png)\n\n![Within-seed C/B ratios at each offer](paired-effects.png)\n'
     (a.output/'summary.md').write_text(summary)
     if not a.no_figure:
         plot(trials, a.output)
