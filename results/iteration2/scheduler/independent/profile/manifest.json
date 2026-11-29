@@ -1,0 +1,27 @@
+{
+  "source": "b10a0c59441ee04fb7ab83698fc517287556ef43",
+  "dirty": false,
+  "host": "6.18.57",
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "started_unix_s": 1795960761.508778,
+  "args": [
+    "experiments/scheduling/iteration2/profile.py",
+    "run",
+    "/workspace/scratch/reviewer/dsr2-profile-repeat"
+  ],
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "binaries": {
+    "profile": "e5619a53097628e14ef2dc5b764afc179573b1f9caa01d92d33c164662861404",
+    "allocation-profile": "3b34effc33cc4f7d33e7f0e875be67626a383008788e3e81127afb20a75c911d"
+  },
+  "status": "complete",
+  "ended_unix_s": 1795960771.1306698
+}

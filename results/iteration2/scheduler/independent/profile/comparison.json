@@ -1,0 +1,932 @@
+{
+  "source": "b10a0c59441ee04fb7ab83698fc517287556ef43",
+  "rows_verified_per_pass": 126,
+  "primary": [
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "median_instrumented_trace_ns": 549110,
+      "median_allocation_sample": {
+        "calls": 963,
+        "requested_bytes": 280080
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 1,
+      "median_instrumented_trace_ns": 5709179,
+      "median_allocation_sample": {
+        "calls": 10129,
+        "requested_bytes": 2952888
+      },
+      "median_profile_counters": {
+        "clone_ns": 855548,
+        "ledger_preparation_ns": 435036,
+        "execution_and_reads_ns": 1017348,
+        "delta_extraction_ns": 20079,
+        "dispatches": 24,
+        "live_orders_cloned": 4888,
+        "consumed_ids_cloned": 15683,
+        "pool_wall_ns": 3140503,
+        "publication_wall_ns": 1152069,
+        "busiest_worker_ns": 2382362
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "median_instrumented_trace_ns": 4317959,
+      "median_allocation_sample": {
+        "calls": 10129,
+        "requested_bytes": 2954040
+      },
+      "median_profile_counters": {
+        "clone_ns": 518130,
+        "ledger_preparation_ns": 318885,
+        "execution_and_reads_ns": 893213,
+        "delta_extraction_ns": 20784,
+        "dispatches": 24,
+        "live_orders_cloned": 4888,
+        "consumed_ids_cloned": 15683,
+        "pool_wall_ns": 2154248,
+        "publication_wall_ns": 917408,
+        "busiest_worker_ns": 758585
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 1,
+      "median_instrumented_trace_ns": 30535676,
+      "median_allocation_sample": {
+        "calls": 95020,
+        "requested_bytes": 24663144
+      },
+      "median_profile_counters": {
+        "clone_ns": 3365999,
+        "ledger_preparation_ns": 2379834,
+        "execution_and_reads_ns": 850649,
+        "delta_extraction_ns": 354238,
+        "dispatches": 1536,
+        "live_orders_cloned": 79416,
+        "consumed_ids_cloned": 260254,
+        "pool_wall_ns": 26505807,
+        "publication_wall_ns": 3607300,
+        "busiest_worker_ns": 7368264
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "median_instrumented_trace_ns": 26440119,
+      "median_allocation_sample": {
+        "calls": 116425,
+        "requested_bytes": 28928264
+      },
+      "median_profile_counters": {
+        "clone_ns": 6306231,
+        "ledger_preparation_ns": 4180377,
+        "execution_and_reads_ns": 1360264,
+        "delta_extraction_ns": 576251,
+        "dispatches": 384,
+        "live_orders_cloned": 103387,
+        "consumed_ids_cloned": 338192,
+        "pool_wall_ns": 19984691,
+        "publication_wall_ns": 6075413,
+        "busiest_worker_ns": 4682708
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 1,
+      "median_instrumented_trace_ns": 44579182,
+      "median_allocation_sample": {
+        "calls": 93271,
+        "requested_bytes": 23376480
+      },
+      "median_profile_counters": {
+        "clone_ns": 10431486,
+        "ledger_preparation_ns": 4498694,
+        "execution_and_reads_ns": 1250397,
+        "delta_extraction_ns": 412039,
+        "dispatches": 483,
+        "live_orders_cloned": 79416,
+        "consumed_ids_cloned": 260254,
+        "pool_wall_ns": 32697639,
+        "publication_wall_ns": 9715243,
+        "busiest_worker_ns": 17224107
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "median_instrumented_trace_ns": 33995142,
+      "median_allocation_sample": {
+        "calls": 93271,
+        "requested_bytes": 23399232
+      },
+      "median_profile_counters": {
+        "clone_ns": 8065899,
+        "ledger_preparation_ns": 4101166,
+        "execution_and_reads_ns": 1279786,
+        "delta_extraction_ns": 533079,
+        "dispatches": 483,
+        "live_orders_cloned": 79416,
+        "consumed_ids_cloned": 260254,
+        "pool_wall_ns": 26146613,
+        "publication_wall_ns": 5933731,
+        "busiest_worker_ns": 7176020
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "median_instrumented_trace_ns": 530852,
+      "median_allocation_sample": {
+        "calls": 1014,
+        "requested_bytes": 292064
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 1,
+      "median_instrumented_trace_ns": 1502149,
+      "median_allocation_sample": {
+        "calls": 4214,
+        "requested_bytes": 1306816
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "median_instrumented_trace_ns": 1416916,
+      "median_allocation_sample": {
+        "calls": 4214,
+        "requested_bytes": 1306816
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 1,
+      "median_instrumented_trace_ns": 32185843,
+      "median_allocation_sample": {
+        "calls": 96512,
+        "requested_bytes": 25043472
+      },
+      "median_profile_counters": {
+        "clone_ns": 3825899,
+        "ledger_preparation_ns": 2940246,
+        "execution_and_reads_ns": 993963,
+        "delta_extraction_ns": 592349,
+        "dispatches": 1536,
+        "live_orders_cloned": 75707,
+        "consumed_ids_cloned": 266120,
+        "pool_wall_ns": 27971842,
+        "publication_wall_ns": 3902016,
+        "busiest_worker_ns": 8803434
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "median_instrumented_trace_ns": 37121107,
+      "median_allocation_sample": {
+        "calls": 124829,
+        "requested_bytes": 31012008
+      },
+      "median_profile_counters": {
+        "clone_ns": 12265006,
+        "ledger_preparation_ns": 6334402,
+        "execution_and_reads_ns": 1720841,
+        "delta_extraction_ns": 1013423,
+        "dispatches": 384,
+        "live_orders_cloned": 104066,
+        "consumed_ids_cloned": 365454,
+        "pool_wall_ns": 25171377,
+        "publication_wall_ns": 11624342,
+        "busiest_worker_ns": 7337186
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 1,
+      "median_instrumented_trace_ns": 53982914,
+      "median_allocation_sample": {
+        "calls": 96609,
+        "requested_bytes": 24570648
+      },
+      "median_profile_counters": {
+        "clone_ns": 10574685,
+        "ledger_preparation_ns": 4882484,
+        "execution_and_reads_ns": 1280637,
+        "delta_extraction_ns": 586796,
+        "dispatches": 825,
+        "live_orders_cloned": 75707,
+        "consumed_ids_cloned": 266120,
+        "pool_wall_ns": 40461761,
+        "publication_wall_ns": 10676951,
+        "busiest_worker_ns": 18121195
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "median_instrumented_trace_ns": 28914616,
+      "median_allocation_sample": {
+        "calls": 96609,
+        "requested_bytes": 24609960
+      },
+      "median_profile_counters": {
+        "clone_ns": 4251199,
+        "ledger_preparation_ns": 3193282,
+        "execution_and_reads_ns": 1227233,
+        "delta_extraction_ns": 724445,
+        "dispatches": 825,
+        "live_orders_cloned": 75707,
+        "consumed_ids_cloned": 266120,
+        "pool_wall_ns": 23432355,
+        "publication_wall_ns": 3398366,
+        "busiest_worker_ns": 6509135
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "seq",
+      "workers": 1,
+      "median_instrumented_trace_ns": 552155,
+      "median_allocation_sample": {
+        "calls": 1005,
+        "requested_bytes": 285688
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 1,
+      "median_instrumented_trace_ns": 5006413,
+      "median_allocation_sample": {
+        "calls": 9404,
+        "requested_bytes": 2821760
+      },
+      "median_profile_counters": {
+        "clone_ns": 771835,
+        "ledger_preparation_ns": 307885,
+        "execution_and_reads_ns": 992104,
+        "delta_extraction_ns": 23717,
+        "dispatches": 24,
+        "live_orders_cloned": 4440,
+        "consumed_ids_cloned": 15346,
+        "pool_wall_ns": 3132984,
+        "publication_wall_ns": 861397,
+        "busiest_worker_ns": 2147507
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 4,
+      "median_instrumented_trace_ns": 3626721,
+      "median_allocation_sample": {
+        "calls": 9404,
+        "requested_bytes": 2822912
+      },
+      "median_profile_counters": {
+        "clone_ns": 349453,
+        "ledger_preparation_ns": 248968,
+        "execution_and_reads_ns": 932995,
+        "delta_extraction_ns": 32107,
+        "dispatches": 24,
+        "live_orders_cloned": 4440,
+        "consumed_ids_cloned": 15346,
+        "pool_wall_ns": 2244489,
+        "publication_wall_ns": 477234,
+        "busiest_worker_ns": 1220367
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 1,
+      "median_instrumented_trace_ns": 109411883,
+      "median_allocation_sample": {
+        "calls": 207738,
+        "requested_bytes": 48102640
+      },
+      "median_profile_counters": {
+        "clone_ns": 25689980,
+        "ledger_preparation_ns": 6631007,
+        "execution_and_reads_ns": 1318794,
+        "delta_extraction_ns": 351098,
+        "dispatches": 1536,
+        "live_orders_cloned": 156206,
+        "consumed_ids_cloned": 752370,
+        "pool_wall_ns": 82280602,
+        "publication_wall_ns": 26082485,
+        "busiest_worker_ns": 35049748
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 4,
+      "median_instrumented_trace_ns": 76275645,
+      "median_allocation_sample": {
+        "calls": 341029,
+        "requested_bytes": 76763280
+      },
+      "median_profile_counters": {
+        "clone_ns": 36848071,
+        "ledger_preparation_ns": 11253221,
+        "execution_and_reads_ns": 2044945,
+        "delta_extraction_ns": 804613,
+        "dispatches": 384,
+        "live_orders_cloned": 263325,
+        "consumed_ids_cloned": 1278825,
+        "pool_wall_ns": 40008759,
+        "publication_wall_ns": 35857608,
+        "busiest_worker_ns": 14683199
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 1,
+      "median_instrumented_trace_ns": 45397731,
+      "median_allocation_sample": {
+        "calls": 209465,
+        "requested_bytes": 48601664
+      },
+      "median_profile_counters": {
+        "clone_ns": 8649750,
+        "ledger_preparation_ns": 3739473,
+        "execution_and_reads_ns": 972520,
+        "delta_extraction_ns": 329948,
+        "dispatches": 1378,
+        "live_orders_cloned": 156206,
+        "consumed_ids_cloned": 752370,
+        "pool_wall_ns": 36512024,
+        "publication_wall_ns": 7328786,
+        "busiest_worker_ns": 14298916
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 4,
+      "median_instrumented_trace_ns": 86414054,
+      "median_allocation_sample": {
+        "calls": 209465,
+        "requested_bytes": 48667520
+      },
+      "median_profile_counters": {
+        "clone_ns": 17866952,
+        "ledger_preparation_ns": 5464446,
+        "execution_and_reads_ns": 1202696,
+        "delta_extraction_ns": 409719,
+        "dispatches": 1378,
+        "live_orders_cloned": 156206,
+        "consumed_ids_cloned": 752370,
+        "pool_wall_ns": 69283234,
+        "publication_wall_ns": 14792830,
+        "busiest_worker_ns": 24627835
+      }
+    }
+  ],
+  "replication": [
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "median_instrumented_trace_ns": 612126,
+      "median_allocation_sample": {
+        "calls": 963,
+        "requested_bytes": 280080
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 1,
+      "median_instrumented_trace_ns": 5477408,
+      "median_allocation_sample": {
+        "calls": 10129,
+        "requested_bytes": 2952888
+      },
+      "median_profile_counters": {
+        "clone_ns": 862049,
+        "ledger_preparation_ns": 438873,
+        "execution_and_reads_ns": 1028591,
+        "delta_extraction_ns": 21988,
+        "dispatches": 24,
+        "live_orders_cloned": 4888,
+        "consumed_ids_cloned": 15683,
+        "pool_wall_ns": 3187031,
+        "publication_wall_ns": 1062028,
+        "busiest_worker_ns": 2408706
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "median_instrumented_trace_ns": 3807807,
+      "median_allocation_sample": {
+        "calls": 10129,
+        "requested_bytes": 2954040
+      },
+      "median_profile_counters": {
+        "clone_ns": 626468,
+        "ledger_preparation_ns": 434211,
+        "execution_and_reads_ns": 1124973,
+        "delta_extraction_ns": 21043,
+        "dispatches": 24,
+        "live_orders_cloned": 4888,
+        "consumed_ids_cloned": 15683,
+        "pool_wall_ns": 2131331,
+        "publication_wall_ns": 686218,
+        "busiest_worker_ns": 1045830
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 1,
+      "median_instrumented_trace_ns": 34212060,
+      "median_allocation_sample": {
+        "calls": 95020,
+        "requested_bytes": 24663144
+      },
+      "median_profile_counters": {
+        "clone_ns": 3852385,
+        "ledger_preparation_ns": 2612961,
+        "execution_and_reads_ns": 935644,
+        "delta_extraction_ns": 449692,
+        "dispatches": 1536,
+        "live_orders_cloned": 79416,
+        "consumed_ids_cloned": 260254,
+        "pool_wall_ns": 30028210,
+        "publication_wall_ns": 4112496,
+        "busiest_worker_ns": 8582315
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "median_instrumented_trace_ns": 36999166,
+      "median_allocation_sample": {
+        "calls": 116425,
+        "requested_bytes": 28928264
+      },
+      "median_profile_counters": {
+        "clone_ns": 11655745,
+        "ledger_preparation_ns": 5636299,
+        "execution_and_reads_ns": 1623427,
+        "delta_extraction_ns": 620556,
+        "dispatches": 384,
+        "live_orders_cloned": 103387,
+        "consumed_ids_cloned": 338192,
+        "pool_wall_ns": 25652609,
+        "publication_wall_ns": 10995161,
+        "busiest_worker_ns": 7497345
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 1,
+      "median_instrumented_trace_ns": 46225383,
+      "median_allocation_sample": {
+        "calls": 93271,
+        "requested_bytes": 23376480
+      },
+      "median_profile_counters": {
+        "clone_ns": 10535504,
+        "ledger_preparation_ns": 4655146,
+        "execution_and_reads_ns": 1262346,
+        "delta_extraction_ns": 432615,
+        "dispatches": 483,
+        "live_orders_cloned": 79416,
+        "consumed_ids_cloned": 260254,
+        "pool_wall_ns": 33680313,
+        "publication_wall_ns": 10269704,
+        "busiest_worker_ns": 17546196
+      }
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "median_instrumented_trace_ns": 47238192,
+      "median_allocation_sample": {
+        "calls": 93271,
+        "requested_bytes": 23399232
+      },
+      "median_profile_counters": {
+        "clone_ns": 13217275,
+        "ledger_preparation_ns": 5733912,
+        "execution_and_reads_ns": 1537570,
+        "delta_extraction_ns": 519054,
+        "dispatches": 483,
+        "live_orders_cloned": 79416,
+        "consumed_ids_cloned": 260254,
+        "pool_wall_ns": 33287616,
+        "publication_wall_ns": 10820730,
+        "busiest_worker_ns": 9902504
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "median_instrumented_trace_ns": 632598,
+      "median_allocation_sample": {
+        "calls": 1014,
+        "requested_bytes": 292064
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 1,
+      "median_instrumented_trace_ns": 1598459,
+      "median_allocation_sample": {
+        "calls": 4214,
+        "requested_bytes": 1306816
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "median_instrumented_trace_ns": 1397187,
+      "median_allocation_sample": {
+        "calls": 4214,
+        "requested_bytes": 1306816
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 1,
+      "median_instrumented_trace_ns": 31637070,
+      "median_allocation_sample": {
+        "calls": 96512,
+        "requested_bytes": 25043472
+      },
+      "median_profile_counters": {
+        "clone_ns": 3515753,
+        "ledger_preparation_ns": 2760796,
+        "execution_and_reads_ns": 918551,
+        "delta_extraction_ns": 580277,
+        "dispatches": 1536,
+        "live_orders_cloned": 75707,
+        "consumed_ids_cloned": 266120,
+        "pool_wall_ns": 27608465,
+        "publication_wall_ns": 3619228,
+        "busiest_worker_ns": 8154078
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "median_instrumented_trace_ns": 39008188,
+      "median_allocation_sample": {
+        "calls": 124829,
+        "requested_bytes": 31012008
+      },
+      "median_profile_counters": {
+        "clone_ns": 12099592,
+        "ledger_preparation_ns": 6465552,
+        "execution_and_reads_ns": 1729678,
+        "delta_extraction_ns": 940187,
+        "dispatches": 384,
+        "live_orders_cloned": 104066,
+        "consumed_ids_cloned": 365454,
+        "pool_wall_ns": 26691586,
+        "publication_wall_ns": 12005771,
+        "busiest_worker_ns": 7434472
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 1,
+      "median_instrumented_trace_ns": 54928880,
+      "median_allocation_sample": {
+        "calls": 96609,
+        "requested_bytes": 24570648
+      },
+      "median_profile_counters": {
+        "clone_ns": 10914945,
+        "ledger_preparation_ns": 4978923,
+        "execution_and_reads_ns": 1329191,
+        "delta_extraction_ns": 619086,
+        "dispatches": 825,
+        "live_orders_cloned": 75707,
+        "consumed_ids_cloned": 266120,
+        "pool_wall_ns": 41347983,
+        "publication_wall_ns": 10407874,
+        "busiest_worker_ns": 18416624
+      }
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "median_instrumented_trace_ns": 52448649,
+      "median_allocation_sample": {
+        "calls": 96609,
+        "requested_bytes": 24609960
+      },
+      "median_profile_counters": {
+        "clone_ns": 11008573,
+        "ledger_preparation_ns": 5674085,
+        "execution_and_reads_ns": 1444556,
+        "delta_extraction_ns": 786141,
+        "dispatches": 825,
+        "live_orders_cloned": 75707,
+        "consumed_ids_cloned": 266120,
+        "pool_wall_ns": 42294383,
+        "publication_wall_ns": 7814217,
+        "busiest_worker_ns": 12345825
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "seq",
+      "workers": 1,
+      "median_instrumented_trace_ns": 541328,
+      "median_allocation_sample": {
+        "calls": 1005,
+        "requested_bytes": 285688
+      },
+      "median_profile_counters": {
+        "clone_ns": 0,
+        "ledger_preparation_ns": 0,
+        "execution_and_reads_ns": 0,
+        "delta_extraction_ns": 0,
+        "dispatches": 0,
+        "live_orders_cloned": 0,
+        "consumed_ids_cloned": 0,
+        "pool_wall_ns": 0,
+        "publication_wall_ns": 0,
+        "busiest_worker_ns": 0
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 1,
+      "median_instrumented_trace_ns": 5072271,
+      "median_allocation_sample": {
+        "calls": 9404,
+        "requested_bytes": 2821760
+      },
+      "median_profile_counters": {
+        "clone_ns": 728555,
+        "ledger_preparation_ns": 306142,
+        "execution_and_reads_ns": 1004212,
+        "delta_extraction_ns": 27019,
+        "dispatches": 24,
+        "live_orders_cloned": 4440,
+        "consumed_ids_cloned": 15346,
+        "pool_wall_ns": 2936295,
+        "publication_wall_ns": 886421,
+        "busiest_worker_ns": 2117415
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 4,
+      "median_instrumented_trace_ns": 4844522,
+      "median_allocation_sample": {
+        "calls": 9404,
+        "requested_bytes": 2822912
+      },
+      "median_profile_counters": {
+        "clone_ns": 787936,
+        "ledger_preparation_ns": 319589,
+        "execution_and_reads_ns": 965868,
+        "delta_extraction_ns": 24092,
+        "dispatches": 24,
+        "live_orders_cloned": 4440,
+        "consumed_ids_cloned": 15346,
+        "pool_wall_ns": 2894130,
+        "publication_wall_ns": 806757,
+        "busiest_worker_ns": 1632658
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 1,
+      "median_instrumented_trace_ns": 47214717,
+      "median_allocation_sample": {
+        "calls": 207738,
+        "requested_bytes": 48102640
+      },
+      "median_profile_counters": {
+        "clone_ns": 8677648,
+        "ledger_preparation_ns": 3865255,
+        "execution_and_reads_ns": 967122,
+        "delta_extraction_ns": 367251,
+        "dispatches": 1536,
+        "live_orders_cloned": 156206,
+        "consumed_ids_cloned": 752370,
+        "pool_wall_ns": 39528656,
+        "publication_wall_ns": 7245334,
+        "busiest_worker_ns": 14507332
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 4,
+      "median_instrumented_trace_ns": 79989293,
+      "median_allocation_sample": {
+        "calls": 341029,
+        "requested_bytes": 76763280
+      },
+      "median_profile_counters": {
+        "clone_ns": 42046318,
+        "ledger_preparation_ns": 12304730,
+        "execution_and_reads_ns": 2110863,
+        "delta_extraction_ns": 665232,
+        "dispatches": 384,
+        "live_orders_cloned": 263325,
+        "consumed_ids_cloned": 1278825,
+        "pool_wall_ns": 40974394,
+        "publication_wall_ns": 38981448,
+        "busiest_worker_ns": 15519254
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 1,
+      "median_instrumented_trace_ns": 101873824,
+      "median_allocation_sample": {
+        "calls": 209465,
+        "requested_bytes": 48601664
+      },
+      "median_profile_counters": {
+        "clone_ns": 22433916,
+        "ledger_preparation_ns": 6134267,
+        "execution_and_reads_ns": 1364506,
+        "delta_extraction_ns": 367909,
+        "dispatches": 1378,
+        "live_orders_cloned": 156206,
+        "consumed_ids_cloned": 752370,
+        "pool_wall_ns": 74614074,
+        "publication_wall_ns": 24652458,
+        "busiest_worker_ns": 31169468
+      }
+    },
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 4,
+      "median_instrumented_trace_ns": 62671617,
+      "median_allocation_sample": {
+        "calls": 209465,
+        "requested_bytes": 48667520
+      },
+      "median_profile_counters": {
+        "clone_ns": 10389406,
+        "ledger_preparation_ns": 4332316,
+        "execution_and_reads_ns": 1081766,
+        "delta_extraction_ns": 429575,
+        "dispatches": 1378,
+        "live_orders_cloned": 156206,
+        "consumed_ids_cloned": 752370,
+        "pool_wall_ns": 53581525,
+        "publication_wall_ns": 7313792,
+        "busiest_worker_ns": 15963178
+      }
+    }
+  ]
+}
