@@ -14,12 +14,22 @@ cargo build --manifest-path experiments/consensus/native-evaluator/Cargo.toml --
 export LIBRARY_PATH="$(realpath experiments/consensus/native-evaluator/target/release)"
 export LD_LIBRARY_PATH="$LIBRARY_PATH"
 cd /tmp/monad-pinned
-cargo +1.97.1 build --locked --offline -j1 -p clob-monad-harness
+cargo +1.97.1 build --offline --locked --release -j2 -p clob-monad-harness
 ```
 
 Staging applies the frozen harness-only addition to the upstream Cargo lock. Record the exact dynamic library and binary hashes. Set `CARGO_TARGET_DIR` to reuse a dependency cache. The cloud qualification and optimized run records state the actual profile and flags. When dependencies are not cached, provision the packages in the upstream lock before using the offline build command.
 
 The external controller allocates four endpoints and writes `peers.json`, an array of four IPv4-loopback address/port strings. Run `clob-monad keygen CLUSTER` once. The command creates `roster.json` and four local seed files under `nodeN/identity`. The public-keys document is index ordered. Each node validates its own keys against its listed member. Each native application requires its own manifest and `inbox/`, under `nodeN/app/`. Start each actor with `clob-monad run CLUSTER INDEX`. Set `CLOB_MONAD_DELTA_MS` to the experimental pacemaker parameter (default 50 ms). The executor uses a real-time timestamp update every ten milliseconds and upstream-generated vote and pacemaker timers.
+
+## Four-process qualification
+
+The exact original release command uses the shared controller from the comparison worktree. On an integrated checkout the local controller is selected by default. Before integration, use the controller checkout containing `experiments/iteration3/comparison/cluster_c.py` (tested revision `46d1196`). The 18-height input is committed under `results/iteration2/consensus/qualification/inputs`. Provide a fresh output path.
+
+```sh
+python3 -B experiments/iteration3/monad-consensus/qualify.py /tmp/monad-pinned/target/release/clob-monad \
+  "$LIBRARY_PATH/libclob_pipeline_eval.so" results/iteration2/consensus/qualification/inputs /tmp/monad-qualification \
+  --controller /tmp/clob-controller/experiments/iteration3/comparison/cluster_c.py
+```
 
 ## Evidence boundaries
 
