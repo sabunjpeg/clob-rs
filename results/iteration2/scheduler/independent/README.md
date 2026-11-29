@@ -15,3 +15,19 @@ python3 -B experiments/scheduling/review/profile_comparison.py results/iteration
 ```
 
 [Raw profile observations](profile/observations.jsonl.gz) · [Run manifest](profile/manifest.json) · [Paired diagnostic summary](profile/comparison.json)
+
+## Semantic qualification of the redesigned schedulers
+
+All 840 combinations of five workloads, six seeds and 28 method/worker settings matched the sequential full state and each ordered receipt. The sequential state, receipts, initial state, realized counts and input bytes matched the original archived observations.
+
+The independent model tracks total wealth and subtracts each account's resting-order pledges to compute available funds. Four more inputs exercised nine rejection reasons, partial fills, cancelled and reused IDs, and cross-market use of newly credited funds. In the 2,048-command input, two of its four blocks had disjoint mutable books and collateral. At two and four workers the adaptive method took ownership of the two disjoint blocks and routed both conflicting blocks to sequential execution, covering 1,024 commands in each path. At one worker it selected sequential execution for all four blocks. The 112 method/worker/input combinations matched the model's final state and every receipt.
+
+```sh
+git worktree add --detach /tmp/dsr2-ablation 39f729d987c9cf33a2eaa114e9e207feeae5f7ba
+python3 -B experiments/scheduling/iteration2/postalloc.py build /tmp/dsr2-ablation
+(cd /tmp/dsr2-ablation && python3 -B experiments/scheduling/iteration2/ablate.py build)
+python3 -B experiments/scheduling/review/verify_optimized.py /tmp/dsr2-ablation /tmp/dsr2-oracle.json seq static occ dag static-coarse static-move occ-sparse dag-sparse dag-inline adaptive
+(cd /tmp/dsr2-ablation && python3 -B experiments/scheduling/iteration2/ablate.py check /tmp/dsr2-check)
+```
+
+[Independent reference observations](qualification/independent-oracle.json.gz) · [Archived workload observations](qualification/archived-matrix.jsonl.gz) · [Qualification manifest](qualification/archived-matrix-manifest.json)
