@@ -32,7 +32,7 @@ def main():
     (crate/"src").mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE/"Cargo.toml",crate/"Cargo.toml")
     for directory,names in [(HERE,("main","identity","ledger")),(args.wal,("wal",)),
-                            (args.provider,("provider","reader")),(args.policy,("application",)),(args.transport,("network",))]:
+                            (args.provider,("provider","reader")),(args.policy,("application","application_tests")),(args.transport,("network",))]:
         for name in names:
             shutil.copyfile(directory/(name+".rs"),crate/"src"/(name+".rs"))
 
