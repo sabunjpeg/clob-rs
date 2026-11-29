@@ -37,7 +37,7 @@ def main():
     crate=source/"monad-clob-harness"
     (crate/"src").mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE/"Cargo.toml",crate/"Cargo.toml")
-    for directory,names in [(HERE,("main","identity","ledger")),(args.wal,("wal",)),
+    for directory,names in [(HERE,("main","identity","ledger","profile")),(args.wal,("wal",)),
                             (args.provider,("provider","reader")),(args.policy,("application","application_tests")),(args.transport,("network",))]:
         for name in names:
             shutil.copyfile(directory/(name+".rs"),crate/"src"/(name+".rs"))

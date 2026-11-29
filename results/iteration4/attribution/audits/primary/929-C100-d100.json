@@ -1,0 +1,223 @@
+{
+  "roster_sha256": "312ba4010dde2821404e8c34b6d06a1f8741d3fc7471c673c51e4a7f11d80c5e",
+  "manifest_sha256": "abe70f0d179b12897e6789dc27d7e7e5a6ec15818b8c6e6eb544a972cb457932",
+  "measurement": {
+    "status": "complete",
+    "metrics": {
+      "ordered": {
+        "on_time_heights": 60,
+        "scheduled_p50_ms": 226.423919,
+        "scheduled_p95_ms": 231.485925,
+        "scheduled_p99_ms": 281.197803
+      },
+      "executed": {
+        "on_time_heights": 60,
+        "scheduled_p50_ms": 10.718635,
+        "scheduled_p95_ms": 13.888182,
+        "scheduled_p99_ms": 84.555842
+      },
+      "verified": {
+        "on_time_heights": 57,
+        "scheduled_p50_ms": 836.011503,
+        "scheduled_p95_ms": 840.153536,
+        "scheduled_p99_ms": 850.111743
+      },
+      "local_quorum_ms": {
+        "ordered": {
+          "p50": 226.141329,
+          "p95": 230.841901,
+          "p99": 280.787827
+        },
+        "executed": {
+          "p50": 10.154747,
+          "p95": 13.543206,
+          "p99": 84.015627
+        },
+        "verified": {
+          "p50": 835.762112,
+          "p95": 839.559962,
+          "p99": 849.48045
+        }
+      },
+      "local_quorum_service": {
+        "steady_heights": 46,
+        "blocks_per_second": 5.029333333011456,
+        "first_quarter_mean_backlog": 4.210716589711629,
+        "last_quarter_mean_backlog": 4.087583396423122,
+        "arrival_punctual_fraction": 1.0,
+        "finite_window_pass": true
+      },
+      "on_time_verified_fills": 912,
+      "scheduled_offer_heights": 60,
+      "horizon_seconds": 12.195121951,
+      "confirmed_tail_after_horizon_ms": 227.340318
+    }
+  },
+  "required": 68,
+  "signatures": {
+    "round": 73,
+    "vote": 288,
+    "qc": 73,
+    "timeout": 4,
+    "tc_group": 1
+  },
+  "nodes": [
+    {
+      "node": 0,
+      "unique_fenced_vote_rounds": 72,
+      "input_events": 1673,
+      "wal_frames": 1767,
+      "signing_fences": 94,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Vote": 124,
+        "Proposal": 21,
+        "AdvanceRound": 56
+      },
+      "final_height": 71,
+      "native": {
+        "Genesis": 1,
+        "Admission": 72,
+        "Execution": 72,
+        "Finalization": 71
+      },
+      "events": {
+        "ordered": 71,
+        "executed": 72,
+        "verified": 68
+      },
+      "frontiers": {
+        "votes": 124,
+        "matched_fenced_votes": 124,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 72,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 1,
+      "unique_fenced_vote_rounds": 72,
+      "input_events": 1652,
+      "wal_frames": 1743,
+      "signing_fences": 91,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Vote": 124,
+        "AdvanceRound": 57,
+        "Proposal": 18
+      },
+      "final_height": 71,
+      "native": {
+        "Genesis": 1,
+        "Admission": 72,
+        "Execution": 72,
+        "Finalization": 71
+      },
+      "events": {
+        "ordered": 71,
+        "executed": 72,
+        "verified": 68
+      },
+      "frontiers": {
+        "votes": 124,
+        "matched_fenced_votes": 124,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 72,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 2,
+      "unique_fenced_vote_rounds": 72,
+      "input_events": 1642,
+      "wal_frames": 1732,
+      "signing_fences": 90,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Vote": 124,
+        "AdvanceRound": 60,
+        "Proposal": 17
+      },
+      "final_height": 71,
+      "native": {
+        "Genesis": 1,
+        "Admission": 72,
+        "Execution": 72,
+        "Finalization": 71
+      },
+      "events": {
+        "ordered": 71,
+        "executed": 72,
+        "verified": 68
+      },
+      "frontiers": {
+        "votes": 124,
+        "matched_fenced_votes": 124,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 72,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 3,
+      "unique_fenced_vote_rounds": 72,
+      "input_events": 1640,
+      "wal_frames": 1730,
+      "signing_fences": 90,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Proposal": 17,
+        "Vote": 124,
+        "AdvanceRound": 58
+      },
+      "final_height": 71,
+      "native": {
+        "Genesis": 1,
+        "Admission": 72,
+        "Execution": 72,
+        "Finalization": 71
+      },
+      "events": {
+        "ordered": 71,
+        "executed": 72,
+        "verified": 68
+      },
+      "frontiers": {
+        "votes": 124,
+        "matched_fenced_votes": 124,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 72,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    }
+  ],
+  "qualification": null
+}
