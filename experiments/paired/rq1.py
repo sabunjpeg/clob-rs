@@ -32,6 +32,7 @@ def git(repo, *args):
 
 def prepare(repo, out, matrix):
     binary = repo / "target/release/clob-rs-bench"
+    traces = {}
     for profile, (depth, passive, cancel, aggressive) in matrix["profiles"].items():
         config = out / f"{profile}.json"
         save(config, dict(seeds=matrix["seeds"], warmups=1, repetitions=1, profile=dict(
@@ -51,16 +52,28 @@ def prepare(repo, out, matrix):
                 example = repo / "results/examples" / archived / "trace-41.json.gz"
                 if raw != gzip.decompress(example.read_bytes()):
                     raise ValueError("Regenerated trace differs from v1 archive")
-            (out / f"{profile}-{seed['seed']}.json").write_bytes(raw)
+            filename = f"{profile}-{seed['seed']}.json"
+            (out / filename).write_bytes(raw)
+            traces[filename] = {"sha256": seed["trace_sha256"], "config_sha256": digest(config),
+                                "profile": report["config"]["profile"], "seed": seed["seed"],
+                                "initial_state_sha256": seed["initial_state_sha256"],
+                                "final_state_sha256": seed["runs"][0]["final_state_sha256"],
+                                "receipts_sha256": seed["runs"][0]["receipts_sha256"]}
+    save(out / "inputs.json", dict(generator_sha=git(repo, "rev-parse", "HEAD"),
+                                   matrix_sha256=digest(MATRIX), traces=traces))
 
 
 def experiment(repo, inputs, out, matrix):
+    input_manifest = json.loads((inputs / "inputs.json").read_bytes())
+    if input_manifest["matrix_sha256"] != digest(MATRIX):
+        raise ValueError("Input matrix differs from the frozen panel")
     binary = repo / "target/evm-build/release/clob-evm"
     compiled = repo / "target/evm-tools/compiled.json"
     revision = git(repo, "rev-parse", "HEAD")
     manifest = dict(status="incomplete", panel="RQ1 sequential", issue=17,
                     command=sys.argv, source_sha=revision, source_dirty=git(repo, "status", "--porcelain"),
                     runner_sha=git(MATRIX.parent, "rev-parse", "HEAD"), matrix=matrix,
+                    input_manifest_sha256=digest(inputs / "inputs.json"),
                     started_utc=datetime.now(timezone.utc).isoformat(), matrix_sha256=digest(MATRIX),
                     compiled_sha256=digest(compiled), binary_sha256=digest(binary),
                     kernel=platform.release(), python=platform.python_version(),
@@ -80,6 +93,16 @@ def experiment(repo, inputs, out, matrix):
             for index, (profile, seed) in enumerate(pairs):
                 file = inputs / f"{profile}-{seed}.json"
                 expected_sha = digest(file)
+                pinned = input_manifest["traces"][file.name]
+                config_file = inputs / f"{profile}.json"
+                depth, passive, cancel, aggressive = matrix["profiles"][profile]
+                expected_profile = dict(operations=matrix["commands"], batch_size=matrix["batch_size"],
+                                        initial_book_size=depth,
+                                        mix_percent=dict(passive=passive, cancel=cancel, aggressive=aggressive))
+                if (pinned["sha256"] != expected_sha or pinned["seed"] != seed
+                        or pinned["profile"] != expected_profile
+                        or pinned["config_sha256"] != digest(config_file)):
+                    raise ValueError(f"Input differs from its frozen profile: {file}")
                 order = ["native","evm"]
                 rng.shuffle(order)
                 reference = None
@@ -101,6 +124,9 @@ def experiment(repo, inputs, out, matrix):
                     call.check_returncode()
                     if not obs or obs["trace_sha256"] != expected_sha or obs["seed"] != seed:
                         raise ValueError("Input or seed mismatch")
+                    if obs["commands"] != matrix["commands"] or any(
+                            obs[k] != pinned[k] for k in ("initial_state_sha256","final_state_sha256","receipts_sha256")):
+                        raise ValueError("Run or replay disagrees with frozen generator evidence")
                     if method == "verify":
                         reference = obs
                     else:
