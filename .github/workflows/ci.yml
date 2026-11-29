@@ -31,6 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: cargo fmt --manifest-path experiments/evm/Cargo.toml -- --check
-      - run: experiments/evm/build.sh
+      - run: experiments/evm/markets/build.sh
       - name: Compare actual deployed bytecode with the v1 reference
         run: python3 experiments/evm/verify.py "${{ runner.temp }}/evm-verification.json"
+      - name: Compare shared-ledger Solidity and native multi-book replay
+        run: python3 -B experiments/evm/markets/verify.py "${{ runner.temp }}/evm-multibook-verification.json"
