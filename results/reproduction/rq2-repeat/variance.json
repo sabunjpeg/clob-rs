@@ -1,0 +1,726 @@
+{
+  "panel": "rq2",
+  "matched_observations": 300,
+  "effects": [
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.012670816418513416,
+      "median_replication": 0.00825593476295369,
+      "original_seed_range": [
+        0.005087533972402186,
+        0.026131831402416397
+      ],
+      "replication_seed_range": [
+        0.004976144500712303,
+        0.012684292733742471
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.0073408543935918535,
+      "median_replication": 0.008154649206345144,
+      "original_seed_range": [
+        0.005014558152359844,
+        0.011148661043348908
+      ],
+      "replication_seed_range": [
+        0.005020708972327789,
+        0.011203263769035084
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "dag",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.00653795572089919,
+      "median_replication": 0.007840874635449245,
+      "original_seed_range": [
+        0.004782303064350867,
+        0.011032291151435744
+      ],
+      "replication_seed_range": [
+        0.006727043916873862,
+        0.009385304051715785
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.005555667960590385,
+      "median_replication": 0.005243288320679943,
+      "original_seed_range": [
+        0.004810904805501826,
+        0.016380482188088137
+      ],
+      "replication_seed_range": [
+        0.004755961721559184,
+        0.010741310995130017
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.007440730548604786,
+      "median_replication": 0.008038199691719424,
+      "original_seed_range": [
+        0.005572145979764263,
+        0.012679907756500804
+      ],
+      "replication_seed_range": [
+        0.005259846185076844,
+        0.012949541443698727
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "occ",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.008491634732081461,
+      "median_replication": 0.006840956443411234,
+      "original_seed_range": [
+        0.0059849274571652745,
+        0.013627064253173457
+      ],
+      "replication_seed_range": [
+        0.004878967465076852,
+        0.012691916065195315
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.13898243584303296,
+      "median_replication": 0.10935828596043215,
+      "original_seed_range": [
+        0.0939877128453883,
+        0.2722497721780918
+      ],
+      "replication_seed_range": [
+        0.09601812359367065,
+        0.19030010288715102
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.178282337843355,
+      "median_replication": 0.12671487966916478,
+      "original_seed_range": [
+        0.11640393651919496,
+        0.2709470253576651
+      ],
+      "replication_seed_range": [
+        0.10214176384894552,
+        0.18037938848663856
+      ]
+    },
+    {
+      "scenario": "hot",
+      "method": "static",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.13259236049419998,
+      "median_replication": 0.11581718423886664,
+      "original_seed_range": [
+        0.10874696071825408,
+        0.1761408547188702
+      ],
+      "replication_seed_range": [
+        0.10331768267280468,
+        0.17262041833652308
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "dag",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.0276576785366329,
+      "median_replication": 0.021203813523650514,
+      "original_seed_range": [
+        0.01302248332777197,
+        0.04763845211986396
+      ],
+      "replication_seed_range": [
+        0.012726952240698608,
+        0.030810017586774027
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "dag",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.026358899843573095,
+      "median_replication": 0.016331098963411006,
+      "original_seed_range": [
+        0.01382601911634599,
+        0.044855971082396945
+      ],
+      "replication_seed_range": [
+        0.014157183411229046,
+        0.02721011910636253
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "dag",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.02285600643654502,
+      "median_replication": 0.012159150470117376,
+      "original_seed_range": [
+        0.013807952918033467,
+        0.0506230555663704
+      ],
+      "replication_seed_range": [
+        0.01027600781550608,
+        0.026444609387663125
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "occ",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.021520026361526938,
+      "median_replication": 0.018909103013003598,
+      "original_seed_range": [
+        0.01461190713994526,
+        0.03744887209574728
+      ],
+      "replication_seed_range": [
+        0.007857138383591927,
+        0.02006462452042289
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "occ",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.01630696793044594,
+      "median_replication": 0.010969764504238429,
+      "original_seed_range": [
+        0.011213306040626097,
+        0.04318822888506787
+      ],
+      "replication_seed_range": [
+        0.00998904948404074,
+        0.013149233516725591
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "occ",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.025681940669200008,
+      "median_replication": 0.014754574714086567,
+      "original_seed_range": [
+        0.011421852064695195,
+        0.04049794551366762
+      ],
+      "replication_seed_range": [
+        0.011562438987764862,
+        0.015878564358537385
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "static",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.30655131248540957,
+      "median_replication": 0.21861398425320183,
+      "original_seed_range": [
+        0.08049902128295533,
+        0.445816790963923
+      ],
+      "replication_seed_range": [
+        0.18040870267327216,
+        0.2846469105166037
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "static",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.2964715299512175,
+      "median_replication": 0.2362858155018479,
+      "original_seed_range": [
+        0.171420683864353,
+        0.5313363859315859
+      ],
+      "replication_seed_range": [
+        0.21430930970295992,
+        0.2771938665515428
+      ]
+    },
+    {
+      "scenario": "large-block",
+      "method": "static",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.3346039790765024,
+      "median_replication": 0.2559933272330136,
+      "original_seed_range": [
+        0.26182345272809654,
+        0.5846151655180926
+      ],
+      "replication_seed_range": [
+        0.05517182434745905,
+        0.32087410361036056
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.020421903170657583,
+      "median_replication": 0.021571018797254003,
+      "original_seed_range": [
+        0.011256585186858297,
+        0.02563109546901354
+      ],
+      "replication_seed_range": [
+        0.00869911444361242,
+        0.024336487810867537
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.01879668188599847,
+      "median_replication": 0.012117738090691561,
+      "original_seed_range": [
+        0.010769735235478979,
+        0.024426981321925886
+      ],
+      "replication_seed_range": [
+        0.010256781254180673,
+        0.020675911186491838
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.016828485182569464,
+      "median_replication": 0.012422198027019072,
+      "original_seed_range": [
+        0.010269667063306192,
+        0.019558853807493268
+      ],
+      "replication_seed_range": [
+        0.007939999433176219,
+        0.020845841308872067
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.016868825488350815,
+      "median_replication": 0.015311025900350168,
+      "original_seed_range": [
+        0.008902837192469319,
+        0.02175272338432664
+      ],
+      "replication_seed_range": [
+        0.00829373775412721,
+        0.019327430033221786
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.01978494447360733,
+      "median_replication": 0.02003022318984557,
+      "original_seed_range": [
+        0.010878868738884813,
+        0.02426058671594945
+      ],
+      "replication_seed_range": [
+        0.01090689944754098,
+        0.021636782964039092
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.015739051278537596,
+      "median_replication": 0.01664857337547923,
+      "original_seed_range": [
+        0.012823543570443668,
+        0.02695413701401092
+      ],
+      "replication_seed_range": [
+        0.0105745404666007,
+        0.01993069683796639
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.4086621727107944,
+      "median_replication": 0.39125674793637866,
+      "original_seed_range": [
+        0.36728581469355176,
+        0.46431665374409675
+      ],
+      "replication_seed_range": [
+        0.3713865202978686,
+        0.40836681614282533
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.4133004303814728,
+      "median_replication": 0.388239242916976,
+      "original_seed_range": [
+        0.3728972311152421,
+        0.4537296055423598
+      ],
+      "replication_seed_range": [
+        0.32452008731048315,
+        0.4101099314810632
+      ]
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.4184066160155159,
+      "median_replication": 0.3768206239380401,
+      "original_seed_range": [
+        0.36889594952524446,
+        0.4593674104239708
+      ],
+      "replication_seed_range": [
+        0.37351789747450553,
+        0.40301899200041846
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "dag",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.011465967154449395,
+      "median_replication": 0.016278804142299454,
+      "original_seed_range": [
+        0.010300905247179777,
+        0.0239593572076492
+      ],
+      "replication_seed_range": [
+        0.007678902535114916,
+        0.039223409788301515
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "dag",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.011447286883394261,
+      "median_replication": 0.014354070082417963,
+      "original_seed_range": [
+        0.007509233626350959,
+        0.02398892050556803
+      ],
+      "replication_seed_range": [
+        0.01182006777000527,
+        0.03881434648975318
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "dag",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.010484634641372371,
+      "median_replication": 0.013031940400472005,
+      "original_seed_range": [
+        0.009033514077325422,
+        0.02022141044681293
+      ],
+      "replication_seed_range": [
+        0.009700515213044963,
+        0.03499453219546805
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "occ",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.013631975900024535,
+      "median_replication": 0.008580932308320969,
+      "original_seed_range": [
+        0.006420055116226644,
+        0.020068431274869663
+      ],
+      "replication_seed_range": [
+        0.007940499067515346,
+        0.032726883476814184
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "occ",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.011509367064915912,
+      "median_replication": 0.010427831239792653,
+      "original_seed_range": [
+        0.010202184638005202,
+        0.02015870690364524
+      ],
+      "replication_seed_range": [
+        0.010050852757236788,
+        0.031083510608907062
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "occ",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.012554738602272679,
+      "median_replication": 0.013551681470449122,
+      "original_seed_range": [
+        0.006390850151551241,
+        0.02332468510049615
+      ],
+      "replication_seed_range": [
+        0.010655891112417106,
+        0.03862469697829899
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "static",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.054617127785579034,
+      "median_replication": 0.061613884133405614,
+      "original_seed_range": [
+        0.03586116781556753,
+        0.07843717734826736
+      ],
+      "replication_seed_range": [
+        0.03293444007590704,
+        0.12200002846417479
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "static",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.04645765882411037,
+      "median_replication": 0.05442091781137205,
+      "original_seed_range": [
+        0.04083727679231089,
+        0.07708144178836504
+      ],
+      "replication_seed_range": [
+        0.03962403220634006,
+        0.133995022075231
+      ]
+    },
+    {
+      "scenario": "small-block",
+      "method": "static",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.051193956822442876,
+      "median_replication": 0.04237971040879486,
+      "original_seed_range": [
+        0.036148711509216024,
+        0.07780044910266158
+      ],
+      "replication_seed_range": [
+        0.03995664564253484,
+        0.11500921206821185
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.0202114172437218,
+      "median_replication": 0.02760568583458513,
+      "original_seed_range": [
+        0.012025488499215205,
+        0.046204448031354456
+      ],
+      "replication_seed_range": [
+        0.013337728166376265,
+        0.030555327504678497
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.014593538211323101,
+      "median_replication": 0.015447802382947594,
+      "original_seed_range": [
+        0.01205635822025961,
+        0.028359723845992453
+      ],
+      "replication_seed_range": [
+        0.013528966752591298,
+        0.028859565481720393
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.013880296128920687,
+      "median_replication": 0.01650239961812605,
+      "original_seed_range": [
+        0.011148079717861175,
+        0.023243049707799668
+      ],
+      "replication_seed_range": [
+        0.01176716824820782,
+        0.02536507639043597
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.008273831063625448,
+      "median_replication": 0.009078909000512867,
+      "original_seed_range": [
+        0.00792771809806861,
+        0.033954074246499315
+      ],
+      "replication_seed_range": [
+        0.008181971933277386,
+        0.01937379104292682
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.014824243287072318,
+      "median_replication": 0.01589863155437727,
+      "original_seed_range": [
+        0.008349546473095914,
+        0.021606307974018916
+      ],
+      "replication_seed_range": [
+        0.011504131334350408,
+        0.02151207029376298
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.014632543018389276,
+      "median_replication": 0.01396932124958565,
+      "original_seed_range": [
+        0.010969815655485618,
+        0.024270426473960202
+      ],
+      "replication_seed_range": [
+        0.011506335016900947,
+        0.022383187771774383
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 0.1440618473073158,
+      "median_replication": 0.17368411408530438,
+      "original_seed_range": [
+        0.10244640761814573,
+        0.3045497684415374
+      ],
+      "replication_seed_range": [
+        0.11610849563399817,
+        0.1929863647164498
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 2,
+      "seeds": 6,
+      "median_original": 0.1767265564371213,
+      "median_replication": 0.14413133010672682,
+      "original_seed_range": [
+        0.11978074953852406,
+        0.20058594740261232
+      ],
+      "replication_seed_range": [
+        0.11846211059056869,
+        0.20925848176233358
+      ]
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "seeds": 6,
+      "median_original": 0.13990680389876387,
+      "median_replication": 0.14245837385433388,
+      "original_seed_range": [
+        0.10477792198251586,
+        0.19099033759514467
+      ],
+      "replication_seed_range": [
+        0.11794328797636836,
+        0.1896289514951415
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "panel": "rq1",
+  "matched_observations": 48,
+  "effects": [
+    {
+      "scenario": "aggressive",
+      "method": "native",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 84.70120639684353,
+      "median_replication": 82.47852071955822,
+      "original_seed_range": [
+        82.06998739002125,
+        93.30588991423524
+      ],
+      "replication_seed_range": [
+        76.28750519542179,
+        89.12886089077637
+      ]
+    },
+    {
+      "scenario": "balanced",
+      "method": "native",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 75.09094375869105,
+      "median_replication": 72.76868392365932,
+      "original_seed_range": [
+        70.26167638800916,
+        75.92103839273335
+      ],
+      "replication_seed_range": [
+        71.36938464230744,
+        75.73424721426255
+      ]
+    },
+    {
+      "scenario": "cancel-heavy",
+      "method": "native",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 69.8442014419509,
+      "median_replication": 69.43388694663423,
+      "original_seed_range": [
+        64.44377999445658,
+        70.74363616908043
+      ],
+      "replication_seed_range": [
+        69.1123006637237,
+        72.80936301905253
+      ]
+    },
+    {
+      "scenario": "cancel-surge",
+      "method": "native",
+      "workers": 1,
+      "seeds": 6,
+      "median_original": 68.99444901479643,
+      "median_replication": 67.34946147901843,
+      "original_seed_range": [
+        60.46921667650644,
+        72.8333664095944
+      ],
+      "replication_seed_range": [
+        65.46616058108194,
+        79.32127923101483
+      ]
+    }
+  ]
+}

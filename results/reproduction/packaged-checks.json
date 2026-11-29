@@ -1,0 +1,16 @@
+[
+  {
+    "panel": "evm",
+    "status": "complete",
+    "measured_revision": "235d02ece9d134df341ee85c6d09d30779dc660d",
+    "binary_sha256": "10688ecb06a5c8bc2b6f2fd5cf929a937fb7e0f850ea0a75c5932c6fc4f50928",
+    "rows": 6
+  },
+  {
+    "panel": "scheduling",
+    "status": "complete",
+    "measured_revision": "b19e9d09f51d6bea9f72f217a48184b8f8f3eb5c",
+    "binary_sha256": "3e49bf77e4542ab8c2dde74d3120ad6e72805a1d47c1c511b25a4419381a9972",
+    "rows": 39
+  }
+]

@@ -31,3 +31,25 @@ python3 -B experiments/independent/oracle.py "$review_dir/frozen"
 ```
 
 The generator's input and expected snapshot/receipts JSON files preserve exact bytes for independent inspection. Check ordering and state equality across all methods. Timing fields in correctness mode serve internal diagnostics only.
+
+## Paired timing replication
+
+The reviewer repeated the complete bounded RQ1 and RQ2 panels in an exclusive measurement slot, one panel at a time. The RQ1 replication used independently built adapter and Solar artifacts and the original frozen input manifest. The RQ2 replication independently regenerated the inputs from the pinned generator. Both used the same seed sets, method order and host budgets as the original collections. Paired seed-level median estimates and each replication range are reported separately.
+
+The following commands show the independent invocations with portable paths. Supply the original RQ1 prepared directory containing `inputs.json`, profile configs and exact traces. To regenerate those inputs, use `prepare` as documented under `experiments/paired/` at the runner revision. The compare command requires complete original and reproduction artifacts.
+
+```bash
+git worktree add --detach "$review_dir/paired" 8733a7317d7a18bf9ade68715b956662a933fd40
+cpu=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+taskset -c "$cpu" python3 "$review_dir/paired/experiments/paired/rq1.py" measure "$review_dir/evm" "$original_inputs" "$review_dir/rq1-repeat"
+python3 -B "$review_dir/scheduling/experiments/scheduling/pilot.py" measure "$review_dir/rq2-repeat"
+python3 -B experiments/independent/compare.py rq1 "$original_rq1" "$review_dir/rq1-repeat"
+python3 -B experiments/independent/compare.py rq2 "$original_rq2" "$review_dir/rq2-repeat"
+```
+
+| Pilot | Reproduction | Agreement and timing variance |
+| --- | --- | --- |
+| RQ1 sequential, four profiles × six seeds × two methods | [Run manifest](rq1-repeat/manifest.json) · [120 phase records](rq1-repeat/raw.jsonl.gz) · [Paired effects](rq1-repeat/variance.json) | All 48 measured rows matched the original digests, business outcomes, filled lots and gas. The original and reproduction median EVM/native time ratios were 84.70 and 82.48 for aggressive, 75.09 and 72.77 for balanced, 69.84 and 69.43 for cancellation-heavy, and 68.99 and 67.35 for cancellation-surge. |
+| RQ2 bounded, five scenarios × six seeds × ten methods/worker combinations | [Run manifest](rq2-repeat/manifest.json) · [300 observations](rq2-repeat/observations.jsonl.gz) · [Paired effects](rq2-repeat/variance.json) | All 300 original and reproduced observations matched trace, genesis, final-state and receipt hashes and business counts. All four-worker median speedups stayed below one. For four-worker static partitioning, the uniform scenario gave 0.140× originally and 0.143× on repetition. The shared-account scenario gave 0.418× and 0.377×. |
+
+These medium-to-short component runs share the host and synthetic traces. Reproduction measures run-to-run variation on those inputs. New machines, workloads and implementations require their own measurements. The [packaged verification rerun](packaged-checks.json) records the full source and binary hashes for the independent EVM and scheduling correctness entry points.
