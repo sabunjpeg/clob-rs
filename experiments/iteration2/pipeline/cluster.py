@@ -8,6 +8,9 @@ from pathlib import Path
 import platform
 import signal
 import socket
+import sqlite3
+import shutil
+from contextlib import closing
 import subprocess
 import tempfile
 import threading
@@ -120,6 +123,8 @@ class Observer:
                     kind,h=row["kind"],row.get("height")
                     if kind not in ("ordered","executed","verified"):
                         continue
+                    if type(h) is not int or not 0 <= h < len(self.expected):
+                        raise ValueError("Unexpected telemetry height")
                     target=self.expected[h]
                     if row["block_id"] != target["block_id"]:
                         raise ValueError(f"Unexpected {kind} block at {h} on validator {i}")
@@ -134,6 +139,22 @@ class Observer:
                     by_node.setdefault(i,row["mono_ns"])
                     if len(by_node)>=QUORUM:
                         self.quorum.setdefault((kind,h),observed)
+
+
+def archive_certificates(nodes, out):
+    """Keep only public verification material. Backup also includes committed WAL pages."""
+    out.mkdir()
+    shutil.copyfile(nodes.root / "public_keys", out / "public_keys")
+    for i in range(4):
+        original = nodes.root / f"node{i}" / "history.db"
+        if not original.is_file():
+            continue
+        snapshot = nodes.root / f"snapshot-{i}.sqlite"
+        with closing(sqlite3.connect(original.as_uri()+"?mode=ro",uri=True)) as source:
+            with closing(sqlite3.connect(snapshot)) as dest:
+                source.backup(dest)
+        with snapshot.open("rb") as inp, gzip.open(out / f"node{i}.sqlite.gz","wb") as packed:
+            shutil.copyfileobj(inp,packed)
 
 
 def run(args,root,out,report):
@@ -214,6 +235,10 @@ def run(args,root,out,report):
             if now>horizon+int(args.timeout*1e9):
                 raise TimeoutError("Final workload height did not obtain four validated executions by drain deadline")
             time.sleep(.0005)
+        for h in range(1,n+1):
+            for kind in ("ordered","executed","verified"):
+                if len(obs.seen.get((kind,h),{}))!=4:
+                    raise ValueError(f"Incomplete replica event set at {kind} height {h}")
         report["status"]="complete"
     finally:
         stop.set()
@@ -225,6 +250,7 @@ def run(args,root,out,report):
             for item in obs.rows:
                 log.write(json.dumps(item,separators=(",",":"))+"\n")
         write(out/"quorum.json",[{ "kind":k,"height":h,"observed_ns":v} for (k,h),v in obs.quorum.items()])
+        archive_certificates(nodes,out/"certificates")
         if report["status"]!="complete":
             for i in range(4):
                 p=root/f"node{i}.log"
