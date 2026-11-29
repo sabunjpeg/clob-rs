@@ -213,6 +213,18 @@ def report(trials, pairs, diags):
                   ([panel, rate, arm, f"{sum(r['status']=='complete' for r in rows)}/{len(rows)}", f"{sum(r.get('finite_window_pass') is True for r in rows)}/{len(rows)}",
                     *(mid(rows, k) for k in ('tail_verified_fills_s', 'ordered_p95_ms', 'executed_p95_ms', 'verified_p95_ms', 'pending_growth')),
                     f"{sum(r.get('votes_before_execution',0) for r in rows)}/{sum(r.get('votes',0) for r in rows)}"] for (panel, rate, arm), rows in sorted(cells.items())))
+    text.append('')
+    for arm in ARMS:
+        offers = sorted({r['rate'] for r in intact if r['arm'] == arm})
+        consistent = []
+        for rate in offers:
+            rows = [r for r in intact if r['arm'] == arm and r['rate'] == rate]
+            if len(rows) == 4 and all(r.get('finite_window_pass') is True for r in rows):
+                consistent.append(rate)
+        if consistent:
+            text.append(f"Arm {arm} passed on all three primary seeds and the independent seed at {', '.join(str(v) for v in consistent)} blocks/s.")
+        else:
+            text.append(f"Arm {arm} had no tested offer that passed on all three primary seeds and the independent seed.")
     text += ['', 'A finite pass requires at least 99% of offered bodies delivered to all four nodes within one second of schedule, final-three-quarter verified service at least 95% of offered rate, and Q4 minus Q1 mean pending no greater than max(3 blocks, 2% of cohort). Each trial tests a bounded window on one host.', '',
              '## Matched seeds', '', 'Ratios divide C by B within the same seed and offer. A ratio above one denotes higher C throughput or longer C latency, depending on the column. The raw arm values are retained when a zero denominator makes a quotient undefined.', '']
     index = {(r['panel'],r['seed'],r['rate'],r['arm']):r for r in intact}
