@@ -1,6 +1,5 @@
 """Reduce the 30 paired propagation and vote-pacing trials from issue 95."""
 import argparse
-import csv
 import gzip
 import hashlib
 import json
@@ -69,6 +68,7 @@ def verify_audit(directory, trial, row, run):
         heights, final_key = proof["required"], "final_height"
         measurements = proof["measurement"]["metrics"]
         check(proof["measurement"]["status"] == "complete", f"Incomplete C proof for {key}")
+        check(proof["signatures"]["qc"] > 0 and proof["signatures"]["vote"] > 0, f"No C signed votes or QCs in {key}")
     check(roster == run["public_keys_sha256"] and manifest == row["manifest"], f"Audit binding in {key}")
     check(heights == trial["heights"] and len(proof["nodes"]) == 4 and
           min(n[final_key] for n in proof["nodes"]) >= heights + 3, f"Final prefix in {key}")
@@ -263,6 +263,18 @@ def report(rows, pairs, probes):
               "Wall-clock latency includes waiting. The separate profiler files decompose the measured boundaries.",
               table(["Profile condition","Status","Verified p95 (ms)","Tail blocks/s","Child user CPU (s)","Child system CPU (s)"],
                     ([r.get(k) for k in ("condition","status","verified_p95_ms","tail_verified_blocks_s","child_user_cpu_s","child_system_cpu_s")] for r in profiles))]
+    stages = []
+    for condition in ("B-stock","C-stock","C300-d50","C100-d50","C100-d100"):
+        for panel in ("primary","repeat"):
+            subset = group[panel,condition]
+            stages.append([condition,panel,*(median(subset,k) for k in ("first_vote_p95_ms","executed_p95_ms","ordered_p95_ms","verified_p95_ms"))])
+    parts += ["## Timing by stage",
+              "Each column uses the trial’s own 95th-percentile height for that stage. "
+              "The first local vote dispatch is filtered to the eventual canonical block. The other columns use the third local replica. "
+              "Differences between these marginal quantiles need not describe a single height’s timeline. "
+              "The independent timing reconstruction follows the same verified-p95 height through all stages.",
+              table(["Condition","Panel","First canonical dispatch p95 (ms)","Third executed p95 (ms)",
+                     "Third ordered p95 (ms)","Third verified p95 (ms)"],stages)]
     complete = [r for r in rows if r["status"] == "complete"]
     parts += ["## Coverage",
               f"{len(complete)} of {len(rows)} planned trials completed. The CSVs retain every planned trial and paired contrast. "
