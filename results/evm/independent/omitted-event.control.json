@@ -1,0 +1,11 @@
+{
+  "source_sha256": "27c18476fe37b014ebc95fe60e5845f61b280826699a6c92d343fbedc478e722",
+  "command": [
+    "target/evm-build/release/clob-evm",
+    "verify",
+    "/workspace/scratch/rq1-review/omitted-event.bytecode.json",
+    "crates/clob-rs-workload/tests/fixtures/edge-v1.json"
+  ],
+  "exit_code": 1,
+  "stderr": "Error: \"receipt mismatch at 3 for Place(Place { id: 3, owner: 2, side: Buy, price: 10, quantity: 3, tif: Ioc }): native Receipt { position: 3, id: 3, outcome: Placed { fills: [Fill { maker: 1, price: 7, quantity: 2 }], rested: 0, expired: 1 } } evm Receipt { position: 3, id: 3, outcome: Placed { fills: [], rested: 0, expired: 1 } }\"\n"
+}
