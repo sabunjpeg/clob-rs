@@ -25,7 +25,7 @@ def main():
     if plan["panel"]!="repeat" or len(plan["trials"])!=8:raise ValueError("repeat plan expected")
     report={"source":revision(Path(__file__).resolve()),"b_script_sha256":digest(a.b_script),"b_source":revision(a.b_script),
             "b_checker_sha256":digest(a.b_checker),"c_script_sha256":digest(a.c_script),"c_source":revision(a.c_script),
-            "c_checker_sha256":digest(a.c_checker),"requested":8,"verified":[],"censored":[],"status":"started"}
+            "c_checker_sha256":digest(a.c_checker),"requested":8,"verified":[],"censored":[],"audit_failures":[],"status":"started"}
     try:
         for t in plan["trials"]:
             key=t["key"];raw=a.raw/key;inputs=a.inputs/t["input"]
@@ -38,10 +38,14 @@ def main():
             proc=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             if proc.returncode:
                 (a.out/(key+".stderr")).write_bytes(proc.stderr)
-                raise RuntimeError((key,proc.returncode))
+                report["audit_failures"].append({"key":key,"exit":proc.returncode})
+                continue
             json.loads(proc.stdout)
             (a.out/(key+".json")).write_bytes(proc.stdout)
             report["verified"].append(key)
+        if report["audit_failures"]:
+            report["status"]="failed"
+            raise ValueError(report["audit_failures"])
         report["status"]="complete"
     finally:
         (a.out/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
