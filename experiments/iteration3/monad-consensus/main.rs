@@ -3,6 +3,7 @@ mod application;
 mod identity;
 mod ledger;
 mod network;
+mod profile;
 mod provider;
 mod reader;
 mod wal;
@@ -75,6 +76,7 @@ fn safety_message(msg: &Outbound) -> Option<(&'static str, u64)> {
 }
 
 struct Host {
+    profile: profile::Profile,
     app: App,
     wal: wal::Wal,
     ledger: ledger::Ledger,
@@ -104,6 +106,7 @@ impl Host {
         Ok(())
     }
     fn publish(&mut self, target: RouterTarget<PubKey>, msg: Outbound, index: u64) -> Result<()> {
+        let begin = self.profile.start();
         let bytes = alloy_rlp::encode(&msg);
         if let Outbound::Consensus(signed) = &msg {
             let protocol = &(***signed).message;
@@ -117,15 +120,20 @@ impl Host {
                 ProtocolMessage::AdvanceRound(_) => ("AdvanceRound", false),
             };
             let digest = hex::encode(Sha256::digest(&bytes));
+            let t = self.profile.start();
             ledger::store(&self.wire_dir, &digest, &bytes)?;
+            self.profile.finish("signed_wire_store", t);
             if fence {
+                let t = self.profile.start();
                 self.wal.fence(kind, round, &bytes)?;
+                self.profile.finish("wal_fence", t);
             }
             if let ProtocolMessage::Vote(v) = protocol {
                 self.app.vote_dispatch(v.vote.id.0.0)?;
             }
             self.trace(kind, index, round, Some((&digest, bytes.len())))?;
         }
+        let sending = self.profile.start();
         match target {
             RouterTarget::Broadcast(_) | RouterTarget::Raptorcast { .. } => {
                 for i in 0..self.peers.len() {
@@ -143,6 +151,8 @@ impl Host {
                 self.network.send(i, &bytes)?;
             }
         }
+        self.profile.finish("udp_send", sending);
+        self.profile.finish("publish", begin);
         Ok(())
     }
     fn commands(&mut self, commands: Vec<Cmd>, replay: bool, index: u64) -> Result<()> {
@@ -210,21 +220,32 @@ impl Host {
                 }) => {
                     self.timers
                         .insert(variant, (Instant::now() + duration, on_timeout));
+                    self.profile.scheduled(variant, duration);
                 }
                 Command::TimerCommand(TimerCommand::ScheduleReset(variant)) => {
                     self.timers.remove(&variant);
+                    self.profile.count("timer_reset");
                 }
                 Command::LedgerCommand(LedgerCommand::LedgerCommit(c)) => {
+                    let t = self.profile.start();
                     self.ledger.commit(&c, index)?;
+                    self.profile.finish("ledger_commit", t);
+                    let t = self.profile.start();
                     self.app.commit(&c)?;
+                    self.profile.finish("application_commit", t);
                 }
-                Command::LedgerCommand(cmd) => self.local.push_back(self.ledger.fetch(cmd)?),
+                Command::LedgerCommand(cmd) => {
+                    let t = self.profile.start();
+                    self.local.push_back(self.ledger.fetch(cmd)?);
+                    self.profile.finish("ledger_fetch", t);
+                }
                 Command::TxPoolCommand(cmd @ Tx::CreateProposal { .. }) => {
                     if let Tx::CreateProposal { round, .. } = &cmd {
                         if !replay {
                             self.trace("CreateProposal", index, round.0, None)?;
                         }
                     }
+                    self.profile.count("proposal_requested");
                     self.pending = Some(cmd);
                 }
                 Command::TxPoolCommand(
@@ -286,14 +307,30 @@ impl Host {
             .min_by_key(|(_, (t, _))| *t)
             .map(|(k, _)| *k)
         {
-            return Ok(self.timers.remove(&key).map(|(_, e)| e));
+            return Ok(self.timers.remove(&key).map(|(deadline, e)| {
+                self.profile.fired(key, now.duration_since(deadline));
+                e
+            }));
         }
-        if let Some((sender, bytes)) = self.network.try_recv()? {
+        let receive = self.profile.start();
+        let datagram = self.network.try_recv()?;
+        self.profile.finish("udp_poll", receive);
+        if let Some((sender, bytes)) = datagram {
             let msg: Wire = ledger::decode(&bytes)?;
             return Ok(Some(msg.event(self.peers[sender])));
         }
         if let Some(cmd) = &self.pending {
-            if let Some(event) = self.app.proposal(cmd)? {
+            let t = self.profile.start();
+            let proposed = self.app.proposal(cmd)?;
+            self.profile.finish(
+                if proposed.is_some() {
+                    "prepare_proposal"
+                } else {
+                    "proposal_unavailable"
+                },
+                t,
+            );
+            if let Some(event) = proposed {
                 self.pending = None;
                 return Ok(Some(event));
             }
@@ -365,6 +402,7 @@ fn run(root: &Path, index: usize) -> Result<()> {
     let wire_dir = node.join("wire");
     fs::create_dir_all(&wire_dir)?;
     let mut host = Host {
+        profile: profile::Profile::open(index)?,
         app,
         wal,
         ledger: ledger::Ledger::open(&node.join("ledger"))?,
@@ -391,12 +429,38 @@ fn run(root: &Path, index: usize) -> Result<()> {
     host.app.consensus_ready()?;
     host.trace("ConsensusReady", events.len() as u64, host.round, None)?;
     loop {
+        host.profile.sample(state.metrics(), host.round)?;
         if let Some(event) = host.next()? {
-            let i = host.wal.append_event(&alloy_rlp::encode(&event))?;
+            let t = host.profile.start();
+            let bytes = alloy_rlp::encode(&event);
+            host.profile.finish("encode_wal_input", t);
+            let t = host.profile.start();
+            let i = host.wal.append_event(&bytes)?;
+            host.profile.finish("wal_input", t);
             host.account_input(&event, false);
-            host.commands(state.update(event), false, i)?;
+            let t = host.profile.start();
+            let kind = t.map(|_| profile::input_type(&event));
+            let commands = state.update(event);
+            if let Some(label) = kind {
+                host.profile.finish(label, t);
+            }
+            host.commands(commands, false, i)?;
         } else {
+            let t = host.profile.start();
+            let waiting_for_vote =
+                t.is_some() && host.timers.contains_key(&TimeoutVariant::SendVote);
             std::thread::sleep(Duration::from_micros(250));
+            host.profile.finish(
+                if host.pending.is_some() {
+                    "idle_pending_proposal"
+                } else {
+                    "idle_no_proposal"
+                },
+                t,
+            );
+            if waiting_for_vote {
+                host.profile.finish("idle_with_vote_timer", t);
+            }
         }
     }
 }
