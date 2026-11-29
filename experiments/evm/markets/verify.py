@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -61,7 +63,13 @@ def main():
     raw = {
         "status": "incomplete", "issues": [14, 15, 17], "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "git_status": subprocess.check_output(["git", "status", "--porcelain"], text=True).strip(),
-        "command": sys.argv, "fork": "Cancun", "runtime_sha256": hashlib.sha256(bytes.fromhex(contract["bin-runtime"])).hexdigest(),
+        "command": sys.argv, "fork": "Cancun", "revm": "19.7.0",
+        "platform": platform.platform(), "python": platform.python_version(), "affinity": sorted(os.sched_getaffinity(0)),
+        "rustc": subprocess.check_output(["rustc", "-Vv"], text=True).strip(),
+        "solar": subprocess.check_output([ROOT / "target/evm-tools/solar-x86_64-unknown-linux-gnu/solar", "--version"], text=True).strip(),
+        "cpu_quota": Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
+        "memory_limit_bytes": Path("/sys/fs/cgroup/memory.max").read_text().strip(),
+        "init_code_sha256": hashlib.sha256(bytes.fromhex(contract["bin"])).hexdigest(), "runtime_sha256": hashlib.sha256(bytes.fromhex(contract["bin-runtime"])).hexdigest(),
         "vm_binary_sha256": hashlib.sha256(VM.read_bytes()).hexdigest(),
         "oracle_binary_sha256": hashlib.sha256(ORACLE.read_bytes()).hexdigest(), "observations": [],
     }
