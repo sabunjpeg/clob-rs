@@ -1,0 +1,17 @@
+{
+  "policy_source": "51321900cf453a6af3c86044f44474e532da64fc",
+  "worker_source": "1f669af1a21dd80cb4554a5d008b19ee8b641954",
+  "upstream_commit": "4d03eac861510cb0c09f80221e55b5ac430d09d0",
+  "execution_submodule": "833104bca023e02e7fa6fce0a47626c5b91c3372",
+  "profile": "upstream optimized dev, CARGO_PROFILE_DEV_DEBUG=0, CARGO_PROFILE_TEST_DEBUG=0, one cargo job",
+  "rust": "1.97.1",
+  "patched_cargo_lock_sha256": "680bbdebe89f010abd36137f364489a4d289c7dedbb30315a1817faf57abc82f",
+  "initial_transaction_asset": "signed EIP1559 synthetic carrier; each business command remains in the bound payload",
+  "canonical_header_count": 112,
+  "alternative_headers": 5,
+  "workload_commands": 4765,
+  "durable_result_reads": 418,
+  "sigkill_before_publish_cases": 5,
+  "startup": "fresh process for each canonical proposal, branch result, voted head replay, staged interruption and cold recovery",
+  "proof_boundary": "deterministic sole-driver notifications, genuine production-format signatures and ledger, no validator swarm"
+}
