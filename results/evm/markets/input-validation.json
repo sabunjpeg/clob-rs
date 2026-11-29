@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "revision": "d266f99a8f24f3be0196754cb74f984f341a171f",
+  "git_status": "",
+  "vm_binary_sha256": "7d9aa53bb15d7b046e1cdb2b72006e7a308e162f2cf9a7b219cc5edcef357df8",
+  "oracle_binary_sha256": "ae61a3ca131faacb45c0de0fd592146626e2a669c36c78af514f76878bc25ccb",
+  "command": [
+    "experiments/evm/markets/verify.py",
+    "target/evm-tools/v2/verification-typed.json"
+  ],
+  "rejected_boolean_fields": [
+    [
+      "seed"
+    ],
+    [
+      "version"
+    ],
+    [
+      "markets"
+    ],
+    [
+      "funding",
+      0,
+      "owner"
+    ],
+    [
+      "funding",
+      0,
+      "base"
+    ],
+    [
+      "funding",
+      0,
+      "quote"
+    ],
+    [
+      "initial",
+      0,
+      "market"
+    ],
+    [
+      "initial",
+      0,
+      "command",
+      "Place",
+      "id"
+    ],
+    [
+      "initial",
+      0,
+      "command",
+      "Place",
+      "owner"
+    ],
+    [
+      "initial",
+      0,
+      "command",
+      "Place",
+      "price"
+    ],
+    [
+      "initial",
+      0,
+      "command",
+      "Place",
+      "quantity"
+    ],
+    [
+      "batches",
+      0,
+      1,
+      "command",
+      "Cancel",
+      "id"
+    ]
+  ],
+  "stable_observations": 37,
+  "previous_report": "verification.json"
+}
