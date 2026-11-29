@@ -1,0 +1,827 @@
+{
+  "cluster_cpu_cores": 0.25329371505500803,
+  "complete_intervals": 328,
+  "end_ns": null,
+  "exclusive_node_wall_fraction": {
+    "idle_sleep": 0.9047612282367966,
+    "ledger": 0.009640973597683419,
+    "native_commit": 0.0008435063410451234,
+    "other": 0.0030146128021703005,
+    "proposal": 8.441051023180292e-05,
+    "publish": 0.009203743767086896,
+    "state_update": 0.022289033728784314,
+    "udp_poll": 0.0014653260612941276,
+    "wal_encoding": 0.0010465263725213398,
+    "wal_input": 0.04765063858238607
+  },
+  "idle_with_vote_timer_node_wall_fraction": 0.19661296796931482,
+  "incomplete_final_bytes_by_file": {
+    "node0-283754.jsonl": 0,
+    "node1-283755.jsonl": 0,
+    "node2-283756.jsonl": 0,
+    "node3-283757.jsonl": 0,
+    "node3-283801.jsonl": 0
+  },
+  "node_wall_ns": 32907939928,
+  "nodes": [
+    {
+      "covered_ns": 9222968612,
+      "cpu_cores": 0.06115712475331581,
+      "cpu_ns": 564050242,
+      "first_ns": 23758619940498,
+      "intervals": 92,
+      "last_ns": 23767842909110,
+      "last_ready_after_timer_start_ms": {
+        "p50": 13,
+        "p90": 24,
+        "p99": 26
+      },
+      "last_round": 35,
+      "node": 0,
+      "operations": {
+        "application_commit": {
+          "count": 88,
+          "max_ns": 961732,
+          "total_ns": 6451217
+        },
+        "encode_wal_input": {
+          "count": 1091,
+          "max_ns": 234101,
+          "total_ns": 8712407
+        },
+        "idle_no_proposal": {
+          "count": 26100,
+          "max_ns": 2443225,
+          "total_ns": 8383501240
+        },
+        "idle_with_vote_timer": {
+          "count": 5700,
+          "max_ns": 1440970,
+          "total_ns": 1837737879
+        },
+        "ledger_commit": {
+          "count": 88,
+          "max_ns": 4870922,
+          "total_ns": 80949299
+        },
+        "ledger_fetch": {
+          "count": 3,
+          "max_ns": 397997,
+          "total_ns": 497857
+        },
+        "prepare_proposal": {
+          "count": 7,
+          "max_ns": 154462,
+          "total_ns": 676874
+        },
+        "proposal_requested": {
+          "count": 7,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "publish": {
+          "count": 78,
+          "max_ns": 2623253,
+          "total_ns": 79425675
+        },
+        "signed_wire_store": {
+          "count": 74,
+          "max_ns": 2302001,
+          "total_ns": 60019069
+        },
+        "timer_reset": {
+          "count": 12,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "udp_poll": {
+          "count": 26262,
+          "max_ns": 100391,
+          "total_ns": 13130803
+        },
+        "udp_send": {
+          "count": 78,
+          "max_ns": 97707,
+          "total_ns": 1372892
+        },
+        "update_block_sync": {
+          "count": 7,
+          "max_ns": 30846,
+          "total_ns": 78207
+        },
+        "update_consensus_message": {
+          "count": 127,
+          "max_ns": 2649423,
+          "total_ns": 77367068
+        },
+        "update_mempool": {
+          "count": 7,
+          "max_ns": 199049,
+          "total_ns": 834051
+        },
+        "update_pacemaker_timeout": {
+          "count": 10,
+          "max_ns": 858678,
+          "total_ns": 5884504
+        },
+        "update_proposal_message": {
+          "count": 24,
+          "max_ns": 8613128,
+          "total_ns": 103164468
+        },
+        "update_send_vote_timer": {
+          "count": 21,
+          "max_ns": 638878,
+          "total_ns": 5634396
+        },
+        "update_timestamp": {
+          "count": 895,
+          "max_ns": 15954,
+          "total_ns": 639443
+        },
+        "wal_fence": {
+          "count": 58,
+          "max_ns": 910665,
+          "total_ns": 13059469
+        },
+        "wal_input": {
+          "count": 1091,
+          "max_ns": 7336955,
+          "total_ns": 435671707
+        }
+      },
+      "pids": [
+        283754
+      ],
+      "timer_fire_lateness": {
+        "pacemaker": {
+          "count": 10,
+          "max_ns": 309376,
+          "total_ns": 1526484
+        },
+        "send_vote": {
+          "count": 21,
+          "max_ns": 290197,
+          "total_ns": 3151854
+        }
+      },
+      "timer_scheduled_delay": {
+        "pacemaker": {
+          "count": 46,
+          "max_ns": 700000000,
+          "total_ns": 32200000000
+        },
+        "send_vote": {
+          "count": 22,
+          "max_ns": 100000000,
+          "total_ns": 2200000000
+        }
+      }
+    },
+    {
+      "covered_ns": 9227033107,
+      "cpu_cores": 0.059518277287134914,
+      "cpu_ns": 549177115,
+      "first_ns": 23758620365755,
+      "intervals": 92,
+      "last_ns": 23767847398862,
+      "last_ready_after_timer_start_ms": {
+        "p50": 16,
+        "p90": 27,
+        "p99": 27
+      },
+      "last_round": 35,
+      "node": 1,
+      "operations": {
+        "application_commit": {
+          "count": 88,
+          "max_ns": 989985,
+          "total_ns": 7393442
+        },
+        "encode_wal_input": {
+          "count": 1056,
+          "max_ns": 2463073,
+          "total_ns": 12443019
+        },
+        "idle_no_proposal": {
+          "count": 25857,
+          "max_ns": 3653620,
+          "total_ns": 8342261258
+        },
+        "idle_pending_proposal": {
+          "count": 20,
+          "max_ns": 321943,
+          "total_ns": 6376848
+        },
+        "idle_with_vote_timer": {
+          "count": 5657,
+          "max_ns": 1975573,
+          "total_ns": 1834254131
+        },
+        "ledger_commit": {
+          "count": 88,
+          "max_ns": 4916685,
+          "total_ns": 81670072
+        },
+        "ledger_fetch": {
+          "count": 2,
+          "max_ns": 21973,
+          "total_ns": 39650
+        },
+        "prepare_proposal": {
+          "count": 7,
+          "max_ns": 218768,
+          "total_ns": 882584
+        },
+        "proposal_requested": {
+          "count": 7,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "proposal_unavailable": {
+          "count": 20,
+          "max_ns": 21512,
+          "total_ns": 115864
+        },
+        "publish": {
+          "count": 80,
+          "max_ns": 6469594,
+          "total_ns": 87880650
+        },
+        "signed_wire_store": {
+          "count": 77,
+          "max_ns": 2586650,
+          "total_ns": 65188064
+        },
+        "timer_reset": {
+          "count": 12,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "udp_poll": {
+          "count": 26007,
+          "max_ns": 737956,
+          "total_ns": 14862408
+        },
+        "udp_send": {
+          "count": 80,
+          "max_ns": 50005,
+          "total_ns": 1118887
+        },
+        "update_block_sync": {
+          "count": 5,
+          "max_ns": 13290,
+          "total_ns": 31747
+        },
+        "update_consensus_message": {
+          "count": 96,
+          "max_ns": 3179446,
+          "total_ns": 79534743
+        },
+        "update_mempool": {
+          "count": 7,
+          "max_ns": 234592,
+          "total_ns": 1049424
+        },
+        "update_pacemaker_timeout": {
+          "count": 11,
+          "max_ns": 665448,
+          "total_ns": 5698664
+        },
+        "update_proposal_message": {
+          "count": 24,
+          "max_ns": 7382307,
+          "total_ns": 106681024
+        },
+        "update_send_vote_timer": {
+          "count": 21,
+          "max_ns": 820050,
+          "total_ns": 6130739
+        },
+        "update_timestamp": {
+          "count": 892,
+          "max_ns": 89855,
+          "total_ns": 749033
+        },
+        "wal_fence": {
+          "count": 58,
+          "max_ns": 3721392,
+          "total_ns": 16453376
+        },
+        "wal_input": {
+          "count": 1056,
+          "max_ns": 14100408,
+          "total_ns": 452764070
+        }
+      },
+      "pids": [
+        283755
+      ],
+      "timer_fire_lateness": {
+        "pacemaker": {
+          "count": 11,
+          "max_ns": 324748,
+          "total_ns": 1802823
+        },
+        "send_vote": {
+          "count": 21,
+          "max_ns": 314806,
+          "total_ns": 3504711
+        }
+      },
+      "timer_scheduled_delay": {
+        "pacemaker": {
+          "count": 46,
+          "max_ns": 700000000,
+          "total_ns": 32200000000
+        },
+        "send_vote": {
+          "count": 22,
+          "max_ns": 100000000,
+          "total_ns": 2200000000
+        }
+      }
+    },
+    {
+      "covered_ns": 9230878812,
+      "cpu_cores": 0.06297250715114253,
+      "cpu_ns": 581291582,
+      "first_ns": 23758619409561,
+      "intervals": 92,
+      "last_ns": 23767850288373,
+      "last_ready_after_timer_start_ms": {
+        "p50": 15,
+        "p90": 27,
+        "p99": 31
+      },
+      "last_round": 35,
+      "node": 2,
+      "operations": {
+        "application_commit": {
+          "count": 88,
+          "max_ns": 541723,
+          "total_ns": 5631867
+        },
+        "encode_wal_input": {
+          "count": 1075,
+          "max_ns": 262824,
+          "total_ns": 8432298
+        },
+        "idle_no_proposal": {
+          "count": 26183,
+          "max_ns": 3095242,
+          "total_ns": 8393448166
+        },
+        "idle_with_vote_timer": {
+          "count": 5720,
+          "max_ns": 1726288,
+          "total_ns": 1843064699
+        },
+        "ledger_commit": {
+          "count": 88,
+          "max_ns": 5088208,
+          "total_ns": 74445772
+        },
+        "ledger_fetch": {
+          "count": 2,
+          "max_ns": 42724,
+          "total_ns": 61572
+        },
+        "prepare_proposal": {
+          "count": 7,
+          "max_ns": 132850,
+          "total_ns": 823035
+        },
+        "proposal_requested": {
+          "count": 7,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "publish": {
+          "count": 77,
+          "max_ns": 4663942,
+          "total_ns": 85919006
+        },
+        "signed_wire_store": {
+          "count": 75,
+          "max_ns": 4614408,
+          "total_ns": 67906877
+        },
+        "timer_reset": {
+          "count": 12,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "udp_poll": {
+          "count": 26329,
+          "max_ns": 68442,
+          "total_ns": 13136949
+        },
+        "udp_send": {
+          "count": 77,
+          "max_ns": 47190,
+          "total_ns": 1106502
+        },
+        "update_block_sync": {
+          "count": 4,
+          "max_ns": 27371,
+          "total_ns": 42053
+        },
+        "update_consensus_message": {
+          "count": 113,
+          "max_ns": 4292759,
+          "total_ns": 85115908
+        },
+        "update_mempool": {
+          "count": 7,
+          "max_ns": 355423,
+          "total_ns": 1121110
+        },
+        "update_pacemaker_timeout": {
+          "count": 10,
+          "max_ns": 1177164,
+          "total_ns": 5833667
+        },
+        "update_proposal_message": {
+          "count": 24,
+          "max_ns": 7287780,
+          "total_ns": 106633545
+        },
+        "update_send_vote_timer": {
+          "count": 21,
+          "max_ns": 782053,
+          "total_ns": 6180868
+        },
+        "update_timestamp": {
+          "count": 896,
+          "max_ns": 24637,
+          "total_ns": 623726
+        },
+        "wal_fence": {
+          "count": 58,
+          "max_ns": 999229,
+          "total_ns": 12807271
+        },
+        "wal_input": {
+          "count": 1075,
+          "max_ns": 10454721,
+          "total_ns": 423645571
+        }
+      },
+      "pids": [
+        283756
+      ],
+      "timer_fire_lateness": {
+        "pacemaker": {
+          "count": 10,
+          "max_ns": 907963,
+          "total_ns": 3271519
+        },
+        "send_vote": {
+          "count": 21,
+          "max_ns": 316226,
+          "total_ns": 3281234
+        }
+      },
+      "timer_scheduled_delay": {
+        "pacemaker": {
+          "count": 46,
+          "max_ns": 700000000,
+          "total_ns": 32200000000
+        },
+        "send_vote": {
+          "count": 22,
+          "max_ns": 100000000,
+          "total_ns": 2200000000
+        }
+      }
+    },
+    {
+      "covered_ns": 5227059397,
+      "cpu_cores": 0.06964580586341479,
+      "cpu_ns": 364042764,
+      "first_ns": 23758622993919,
+      "intervals": 52,
+      "last_ns": 23767876231568,
+      "last_ready_after_timer_start_ms": {
+        "p50": 12,
+        "p90": 19,
+        "p99": 19
+      },
+      "last_round": 35,
+      "node": 3,
+      "operations": {
+        "application_commit": {
+          "count": 98,
+          "max_ns": 1640670,
+          "total_ns": 8281530
+        },
+        "encode_wal_input": {
+          "count": 617,
+          "max_ns": 237186,
+          "total_ns": 4851303
+        },
+        "idle_no_proposal": {
+          "count": 14459,
+          "max_ns": 2523904,
+          "total_ns": 4648240636
+        },
+        "idle_with_vote_timer": {
+          "count": 2985,
+          "max_ns": 901572,
+          "total_ns": 955071030
+        },
+        "ledger_commit": {
+          "count": 98,
+          "max_ns": 4610332,
+          "total_ns": 79583674
+        },
+        "ledger_fetch": {
+          "count": 9,
+          "max_ns": 5128,
+          "total_ns": 16684
+        },
+        "prepare_proposal": {
+          "count": 3,
+          "max_ns": 112499,
+          "total_ns": 279419
+        },
+        "proposal_requested": {
+          "count": 5,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "publish": {
+          "count": 48,
+          "max_ns": 4001529,
+          "total_ns": 49650916
+        },
+        "signed_wire_store": {
+          "count": 39,
+          "max_ns": 3698053,
+          "total_ns": 40808944
+        },
+        "timer_reset": {
+          "count": 17,
+          "max_ns": 0,
+          "total_ns": 0
+        },
+        "udp_poll": {
+          "count": 14546,
+          "max_ns": 68242,
+          "total_ns": 7090702
+        },
+        "udp_send": {
+          "count": 48,
+          "max_ns": 35483,
+          "total_ns": 501692
+        },
+        "update_block_sync": {
+          "count": 20,
+          "max_ns": 38037,
+          "total_ns": 151680
+        },
+        "update_consensus_block_sync": {
+          "count": 2,
+          "max_ns": 11433172,
+          "total_ns": 12810278
+        },
+        "update_consensus_message": {
+          "count": 59,
+          "max_ns": 4871819,
+          "total_ns": 50537584
+        },
+        "update_mempool": {
+          "count": 3,
+          "max_ns": 131767,
+          "total_ns": 333279
+        },
+        "update_pacemaker_timeout": {
+          "count": 5,
+          "max_ns": 776865,
+          "total_ns": 2695392
+        },
+        "update_proposal_message": {
+          "count": 16,
+          "max_ns": 8833914,
+          "total_ns": 64642093
+        },
+        "update_send_vote_timer": {
+          "count": 10,
+          "max_ns": 592819,
+          "total_ns": 2928792
+        },
+        "update_timestamp": {
+          "count": 502,
+          "max_ns": 20070,
+          "total_ns": 358697
+        },
+        "wal_fence": {
+          "count": 29,
+          "max_ns": 732649,
+          "total_ns": 6113067
+        },
+        "wal_input": {
+          "count": 617,
+          "max_ns": 10246989,
+          "total_ns": 256003004
+        }
+      },
+      "pids": [
+        283757,
+        283801
+      ],
+      "timer_fire_lateness": {
+        "pacemaker": {
+          "count": 5,
+          "max_ns": 14411270,
+          "total_ns": 21172101
+        },
+        "send_vote": {
+          "count": 10,
+          "max_ns": 1305885,
+          "total_ns": 3024372
+        }
+      },
+      "timer_scheduled_delay": {
+        "block_sync": {
+          "count": 9,
+          "max_ns": 1050000000,
+          "total_ns": 9450000000
+        },
+        "pacemaker": {
+          "count": 36,
+          "max_ns": 700000000,
+          "total_ns": 25200000000
+        },
+        "send_vote": {
+          "count": 17,
+          "max_ns": 100000000,
+          "total_ns": 1700000000
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "start_ns": null,
+  "totals": {
+    "operations": {
+      "application_commit": {
+        "count": 362,
+        "max_ns": 1640670,
+        "total_ns": 27758056
+      },
+      "encode_wal_input": {
+        "count": 3839,
+        "max_ns": 2463073,
+        "total_ns": 34439027
+      },
+      "idle_no_proposal": {
+        "count": 92599,
+        "max_ns": 3653620,
+        "total_ns": 29767451300
+      },
+      "idle_pending_proposal": {
+        "count": 20,
+        "max_ns": 321943,
+        "total_ns": 6376848
+      },
+      "idle_with_vote_timer": {
+        "count": 20062,
+        "max_ns": 1975573,
+        "total_ns": 6470127739
+      },
+      "ledger_commit": {
+        "count": 362,
+        "max_ns": 5088208,
+        "total_ns": 316648817
+      },
+      "ledger_fetch": {
+        "count": 16,
+        "max_ns": 397997,
+        "total_ns": 615763
+      },
+      "prepare_proposal": {
+        "count": 24,
+        "max_ns": 218768,
+        "total_ns": 2661912
+      },
+      "proposal_requested": {
+        "count": 26,
+        "max_ns": 0,
+        "total_ns": 0
+      },
+      "proposal_unavailable": {
+        "count": 20,
+        "max_ns": 21512,
+        "total_ns": 115864
+      },
+      "publish": {
+        "count": 283,
+        "max_ns": 6469594,
+        "total_ns": 302876247
+      },
+      "signed_wire_store": {
+        "count": 265,
+        "max_ns": 4614408,
+        "total_ns": 233922954
+      },
+      "timer_reset": {
+        "count": 53,
+        "max_ns": 0,
+        "total_ns": 0
+      },
+      "udp_poll": {
+        "count": 93144,
+        "max_ns": 737956,
+        "total_ns": 48220862
+      },
+      "udp_send": {
+        "count": 283,
+        "max_ns": 97707,
+        "total_ns": 4099973
+      },
+      "update_block_sync": {
+        "count": 36,
+        "max_ns": 38037,
+        "total_ns": 303687
+      },
+      "update_consensus_block_sync": {
+        "count": 2,
+        "max_ns": 11433172,
+        "total_ns": 12810278
+      },
+      "update_consensus_message": {
+        "count": 395,
+        "max_ns": 4871819,
+        "total_ns": 292555303
+      },
+      "update_mempool": {
+        "count": 24,
+        "max_ns": 355423,
+        "total_ns": 3337864
+      },
+      "update_pacemaker_timeout": {
+        "count": 36,
+        "max_ns": 1177164,
+        "total_ns": 20112227
+      },
+      "update_proposal_message": {
+        "count": 88,
+        "max_ns": 8833914,
+        "total_ns": 381121130
+      },
+      "update_send_vote_timer": {
+        "count": 73,
+        "max_ns": 820050,
+        "total_ns": 20874795
+      },
+      "update_timestamp": {
+        "count": 3185,
+        "max_ns": 89855,
+        "total_ns": 2370899
+      },
+      "wal_fence": {
+        "count": 203,
+        "max_ns": 3721392,
+        "total_ns": 48433183
+      },
+      "wal_input": {
+        "count": 3839,
+        "max_ns": 14100408,
+        "total_ns": 1568084352
+      }
+    },
+    "timer_fire_lateness": {
+      "pacemaker": {
+        "count": 36,
+        "max_ns": 14411270,
+        "total_ns": 27772927
+      },
+      "send_vote": {
+        "count": 73,
+        "max_ns": 1305885,
+        "total_ns": 12962171
+      }
+    },
+    "timer_scheduled_delay": {
+      "block_sync": {
+        "count": 9,
+        "max_ns": 1050000000,
+        "total_ns": 9450000000
+      },
+      "pacemaker": {
+        "count": 174,
+        "max_ns": 700000000,
+        "total_ns": 121800000000
+      },
+      "send_vote": {
+        "count": 83,
+        "max_ns": 100000000,
+        "total_ns": 8300000000
+      }
+    }
+  },
+  "whole_interval_node_coverage": null,
+  "window": "all"
+}

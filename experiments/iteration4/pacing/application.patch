@@ -1,0 +1,36 @@
+--- application.rs
++++ application.rs
+@@ -1,4 +1,7 @@
+ //! Bounded native CLOB admission at the real MonadState validator and coherency interfaces.
++#[path = "vote_pace.rs"]
++mod vote_pace;
++
+ use std::{
+     path::Path,
+     sync::{Arc, Mutex},
+@@ -192,13 +195,16 @@
+ pub struct App {
++    chain: Chain,
+     policy: Policy,
+     signer: PrivateKeySigner,
+     roster: Vec<(monad_secp::PubKey, BlsPubKey, Stake)>,
+ }
+ impl App {
+     pub fn open(dir: &Path, roster: &[(monad_secp::PubKey, BlsPubKey, Stake)]) -> Result<Self> {
++        let chain = vote_pace::from_environment()?;
+         let signer = PrivateKeySigner::from_bytes(&S1)?;
+         let provider = Provider::open(dir, GENESIS_BLOCK_ID.0 .0)?;
+         Ok(Self {
++            chain,
+             policy: Policy {
+                 stock: Arc::new(Mutex::new(Stock::new(SeqNum(0), 3))),
+                 provider,
+@@ -223,7 +229,7 @@
+         }
+     }
+     pub fn chain(&self) -> Chain {
+-        MockChainConfig::DEFAULT
++        self.chain
+     }
+     pub fn consensus_ready(&self) -> Result<()> {
+         self.policy.provider.consensus_ready()
