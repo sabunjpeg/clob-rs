@@ -10,6 +10,24 @@ import tarfile
 import tempfile
 
 
+def restore_bundle(file, output, key, row):
+    """Verify the compressed digest, archive membership and safe extracted paths."""
+    with file.open("rb") as stream:
+        if row["bytes"] != file.stat().st_size or row["sha256"] != hashlib.file_digest(stream, "sha256").hexdigest():
+            raise ValueError(f"Corrupt archive {file.name}")
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryFile() as tmp:
+        subprocess.run(["zstd", "-qdc", str(file)], stdout=tmp, check=True)
+        tmp.seek(0)
+        with tarfile.open(fileobj=tmp) as tar:
+            members = tar.getmembers()
+            if (len(members) != row["files"] or len({m.name for m in members}) != len(members)
+                    or any(not m.name.startswith(key+"/") or not (m.isfile() or m.islnk()) for m in members)
+                    or any(m.islnk() and not m.linkname.startswith(key+"/") for m in members)):
+                raise ValueError(f"Unexpected contents {file.name}")
+            tar.extractall(output, members=members, filter="data")
+
+
 def restore(archive, output):
     index = json.loads((archive/"inventory.json").read_bytes())
     expected = {}
@@ -30,20 +48,7 @@ def restore(archive, output):
         key = name.removesuffix(".tar.zst")
         expected[group].remove(key)
         file = archive/group/name
-        with file.open("rb") as stream:
-            if row["bytes"] != file.stat().st_size or row["sha256"] != hashlib.file_digest(stream, "sha256").hexdigest():
-                raise ValueError(f"Corrupt archive {name}")
-        (output/group).mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryFile() as tmp:
-            subprocess.run(["zstd", "-qdc", str(file)], stdout=tmp, check=True)
-            tmp.seek(0)
-            with tarfile.open(fileobj=tmp) as tar:
-                members = tar.getmembers()
-                if (len(members) != row["files"] or len({m.name for m in members}) != len(members)
-                        or any(not m.name.startswith(key+"/") or not (m.isfile() or m.islnk()) for m in members)
-                        or any(m.islnk() and not m.linkname.startswith(key+"/") for m in members)):
-                    raise ValueError(f"Unexpected contents {name}")
-                tar.extractall(output/group, members=members, filter="data")
+        restore_bundle(file,output/group,key,row)
     if any(expected.values()):
         raise ValueError(f"Missing planned evidence {expected}")
 
