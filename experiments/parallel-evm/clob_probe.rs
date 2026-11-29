@@ -9,7 +9,7 @@ use revm::{
     primitives::hardfork::SpecId,
     state::Bytecode,
 };
-use std::{error::Error, fs, num::NonZeroUsize, sync::Arc};
+use std::{collections::BTreeMap, error::Error, fs, num::NonZeroUsize, sync::Arc};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -43,23 +43,29 @@ fn main() -> Result<(), Box<dyn Error>> {
             ..Default::default()
         },
     );
-    let mut nonce = 1u64;
+    let mut nonces = BTreeMap::from([(caller, 1u64)]);
     let chain = PevmEthereum::mainnet();
     let mut pevm = Pevm::default();
     for (block_index, encoded) in blocks.trim().split("\n\n").enumerate() {
         let mut txs = Vec::new();
         for line in encoded.lines() {
-            let data = hex::decode(line)?;
+            let (sender, encoded) = if let Some((sender, data)) = line.split_once(' ') {
+                (sender.parse::<Address>()?, data)
+            } else {
+                (caller, line)
+            };
+            let nonce = nonces.entry(sender).or_default();
+            let data = hex::decode(encoded)?;
             txs.push(TxEnv {
-                caller,
+                caller: sender,
                 kind: TransactTo::Call(exchange),
-                nonce,
+                nonce: *nonce,
                 data: Bytes::from(data),
                 gas_limit: 30_000_000,
                 gas_price: 0,
                 ..Default::default()
             });
-            nonce += 1;
+            *nonce += 1;
         }
         let storage = InMemoryStorage::new(state.clone(), codes.clone(), Default::default());
         let env = BlockEnv {

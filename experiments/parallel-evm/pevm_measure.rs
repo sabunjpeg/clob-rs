@@ -1,4 +1,4 @@
-//! One-market, in-memory, canonical Rust receipt construction using the pinned PEVM block API.
+//! In-memory canonical Rust receipt construction using the pinned PEVM block API.
 #[allow(dead_code)]
 #[path = "../clob_types.rs"]
 mod types;
@@ -12,9 +12,9 @@ use revm::{
     primitives::hardfork::SpecId,
     state::Bytecode,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
-use std::{error::Error, fs, num::NonZeroUsize, sync::Arc, time::Instant};
+use std::{collections::BTreeMap, error::Error, fs, num::NonZeroUsize, sync::Arc, time::Instant};
 use types::{Command, Fill, Funding, Outcome, Place, Receipt, Reject, Side, Tif};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -23,8 +23,11 @@ type Result<T> = std::result::Result<T, Box<dyn Error>>;
 struct Input {
     runtime: String,
     funding: Vec<Funding>,
+    #[serde(default)]
     initial_orders: Vec<Place>,
-    batches: Vec<Vec<Command>>,
+    #[serde(default)]
+    initial: Vec<Admitted>,
+    batches: Vec<Vec<Admitted>>,
     getters: Vec<String>,
 }
 
@@ -38,21 +41,73 @@ fn calldata(selector: u32, args: &[u64]) -> Bytes {
     buf.into()
 }
 
-fn encode(cmd: Command) -> Bytes {
-    match cmd {
-        Command::Place(p) => calldata(
-            0x16373717,
-            &[
-                p.id,
-                p.owner,
-                (p.side == Side::Buy) as u64,
-                p.price,
-                p.quantity,
-                (p.tif == Tif::Gtc) as u64,
-            ],
-        ),
-        Command::Cancel { id, owner } => calldata(0x4c3d0cf5, &[id, owner]),
+#[derive(Clone, Copy, Deserialize)]
+#[serde(untagged)]
+enum Admitted {
+    Market { market: u64, command: Command },
+    V1(Command),
+}
+
+impl Admitted {
+    fn command(self) -> Command {
+        match self {
+            Self::Market { command, .. } | Self::V1(command) => command,
+        }
     }
+
+    fn sender(self) -> Address {
+        match self {
+            Self::V1(_) => Address::repeat_byte(1),
+            Self::Market { command, .. } => {
+                let owner = match command {
+                    Command::Place(p) => p.owner,
+                    Command::Cancel { owner, .. } => owner,
+                };
+                let mut bytes = [0x42; 20];
+                bytes[12..].copy_from_slice(&owner.to_be_bytes());
+                Address::new(bytes)
+            }
+        }
+    }
+
+    fn encode(self) -> (Address, Bytes) {
+        let (market, command) = match self {
+            Self::Market { market, command } => (Some(market), command),
+            Self::V1(command) => (None, command),
+        };
+        let data = match command {
+            Command::Place(p) => {
+                let fields = [
+                    p.id,
+                    p.owner,
+                    (p.side == Side::Buy) as u64,
+                    p.price,
+                    p.quantity,
+                    (p.tif == Tif::Gtc) as u64,
+                ];
+                if let Some(m) = market {
+                    let mut full = [0; 7];
+                    full[0] = m;
+                    full[1..].copy_from_slice(&fields);
+                    calldata(0x60a2de92, &full)
+                } else {
+                    calldata(0x16373717, &fields)
+                }
+            }
+            Command::Cancel { id, owner } => match market {
+                Some(m) => calldata(0x44bedbc6, &[m, id, owner]),
+                None => calldata(0x4c3d0cf5, &[id, owner]),
+            },
+        };
+        (self.sender(), data)
+    }
+}
+
+#[derive(Debug, PartialEq, Serialize)]
+#[serde(untagged)]
+enum CanonicalReceipt {
+    Market { market: u64, receipt: Receipt },
+    V1(Receipt),
 }
 
 fn words<const N: usize>(bytes: &[u8]) -> Result<[u64; N]> {
@@ -142,23 +197,27 @@ struct Runner {
     storage: InMemoryStorage,
     vm: Pevm,
     workers: Option<NonZeroUsize>,
-    nonce: u64,
+    nonces: BTreeMap<Address, u64>,
     address: Address,
 }
 impl Runner {
-    fn block(&mut self, calls: impl Iterator<Item = Bytes>) -> Result<Vec<PevmTxExecutionResult>> {
+    fn block(
+        &mut self,
+        calls: impl Iterator<Item = (Address, Bytes)>,
+    ) -> Result<Vec<PevmTxExecutionResult>> {
         let txs = calls
-            .map(|data| {
+            .map(|(caller, data)| {
+                let nonce = self.nonces.entry(caller).or_default();
                 let tx = TxEnv {
-                    caller: Address::repeat_byte(1),
+                    caller,
                     kind: TransactTo::Call(self.address),
-                    nonce: self.nonce,
+                    nonce: *nonce,
                     data,
                     gas_price: 0,
                     gas_limit: 30_000_000,
                     ..Default::default()
                 };
-                self.nonce += 1;
+                *nonce += 1;
                 tx
             })
             .collect();
@@ -194,8 +253,8 @@ impl Runner {
 
 fn replay(
     mut runner: Runner,
-    batches: &[Vec<Command>],
-) -> Result<(Runner, Vec<Receipt>, u128, Vec<u128>, u64)> {
+    batches: &[Vec<Admitted>],
+) -> Result<(Runner, Vec<CanonicalReceipt>, u128, Vec<u128>, u64)> {
     let mut receipts = Vec::with_capacity(batches.iter().map(Vec::len).sum());
     let mut times = Vec::with_capacity(batches.len());
     let trade = keccak256(b"Trade(uint64,uint64,uint64)");
@@ -203,19 +262,26 @@ fn replay(
     let start = Instant::now();
     for batch in batches {
         let clock = Instant::now();
-        let results = runner.block(batch.iter().copied().map(encode))?;
+        let results = runner.block(batch.iter().copied().map(Admitted::encode))?;
         if results.len() != batch.len() {
             return Err("incomplete block".into());
         }
         gas += results.last().map_or(0, |r| r.receipt.cumulative_gas_used);
         for (result, &command) in results.iter().zip(batch) {
-            receipts.push(receipt(
+            let value = receipt(
                 result,
                 receipts.len() as u64,
-                command,
+                command.command(),
                 runner.address,
                 trade,
-            )?);
+            )?;
+            receipts.push(match command {
+                Admitted::Market { market, .. } => CanonicalReceipt::Market {
+                    market,
+                    receipt: value,
+                },
+                Admitted::V1(_) => CanonicalReceipt::V1(value),
+            });
         }
         times.push(clock.elapsed().as_nanos());
     }
@@ -262,17 +328,18 @@ fn main() -> Result<()> {
         storage: InMemoryStorage::new(state, Arc::new(codes), Default::default()),
         vm: Pevm::default(),
         workers: None,
-        nonce: 1,
+        nonces: BTreeMap::from([(caller, 1)]),
         address,
     };
     let funded = input
         .funding
         .iter()
-        .map(|f| calldata(0x348abe46, &[f.owner, f.base, f.quote]));
+        .map(|f| (caller, calldata(0x348abe46, &[f.owner, f.base, f.quote])));
     let placed = input
         .initial_orders
         .iter()
-        .map(|&p| encode(Command::Place(p)));
+        .map(|&p| Admitted::V1(Command::Place(p)).encode())
+        .chain(input.initial.iter().copied().map(Admitted::encode));
     let cells = funded.chain(placed).collect::<Vec<_>>();
     for batch in cells.chunks(128) {
         if genesis
@@ -287,7 +354,7 @@ fn main() -> Result<()> {
         storage: genesis.storage.clone(),
         vm: Pevm::default(),
         workers,
-        nonce: genesis.nonce,
+        nonces: genesis.nonces.clone(),
         address,
     };
     let (_, warm, _, _, _) = replay(fresh(), &input.batches)?;
@@ -302,7 +369,7 @@ fn main() -> Result<()> {
             .iter()
             .map(hex::decode)
             .collect::<std::result::Result<Vec<_>, _>>()?;
-        for result in runner.block(calldata.into_iter().map(Bytes::from))? {
+        for result in runner.block(calldata.into_iter().map(|v| (caller, Bytes::from(v))))? {
             if !result.receipt.status.coerce_status() {
                 return Err("state getter failed".into());
             }
