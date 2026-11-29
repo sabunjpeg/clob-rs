@@ -20,13 +20,15 @@ class MonadNodes(common.Nodes):
     def __init__(self, root, binary, mode, manifest, network_delay, worker_delay_us=0):
         if mode != "overlap":
             raise ValueError("C must use the asynchronous execution policy")
+        if network_delay not in ("50ms", "150ms"):
+            raise ValueError("Supported Monad pacemaker deltas are 50ms and 150ms")
         self.root = root
         self.binary = binary
         self.processes = {}
         self.launches = []
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("CLOB_")}
         self.env.update(TOKIO_WORKER_THREADS="1", RAYON_NUM_THREADS="1", RUST_LOG="warn",
-                        CLOB_EXEC_DELAY_US=str(worker_delay_us), CLOB_MONAD_DELTA_MS="50")
+                        CLOB_EXEC_DELAY_US=str(worker_delay_us), CLOB_MONAD_DELTA_MS=network_delay[:-2])
         subprocess.run([binary, "keygen", root], check=True, capture_output=True)
         self.address = common.bind_endpoints()
         common.write(root / "peers.json", self.address)
