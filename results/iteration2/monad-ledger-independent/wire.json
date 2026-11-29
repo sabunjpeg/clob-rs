@@ -1,0 +1,67 @@
+[
+  {
+    "archive": "hot-41.json.gz",
+    "archive_sha256": "4e149f3b92d2c7ddeb79154a16e98c97a2c6d0f2c62d22091a733096103cae5a",
+    "headers": 28,
+    "bodies": 27,
+    "carrier_transactions": 27,
+    "commands": 1536,
+    "carrier_signer": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE",
+    "genesis_application_id": "f5d60183e4c28d5e11c32d4b7d284fba6ac5771212b636007213d0b821d3b801",
+    "last_upstream_id": "342a802d976f6d18a7c4de3f8fadcebf44da10096246e8ba5258f7f62ac572fd",
+    "last_application_id": "74a296e239f98b3183ae2b71cce33e71cad0a5d805178b8786d2f2e097cafa6b",
+    "delayed_headers": 25
+  },
+  {
+    "archive": "quic-347.json.gz",
+    "archive_sha256": "ad80af3b6f9fce0543e95eb0c04fe52d27a762e717d1d542a53101a3acc3bc35",
+    "headers": 22,
+    "bodies": 21,
+    "carrier_transactions": 21,
+    "commands": 144,
+    "carrier_signer": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE",
+    "genesis_application_id": "73427b5ab127b12a0b248dbe3a0cadd991e420332f2cff1f8d2a1408d98c05d6",
+    "last_upstream_id": "bfe480ff0743756cad3c02a985f76f1348684a1a46c99ca7ce25df51de8db1bc",
+    "last_application_id": "9cb355f508142b9b22f1e0a62e0c277e3b146959465d7c915abf9d18cecfb8e2",
+    "delayed_headers": 19
+  },
+  {
+    "archive": "shared-41.json.gz",
+    "archive_sha256": "d378c0a6d37fa1e06366ff5d3dbdd4f0a3cae02b528b991809fa52924b08bef9",
+    "headers": 28,
+    "bodies": 27,
+    "carrier_transactions": 27,
+    "commands": 1536,
+    "carrier_signer": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE",
+    "genesis_application_id": "cfdb3c52705df9f804fe168a21a98d51f8b04587de33593f6825a6e4cda663db",
+    "last_upstream_id": "e48b61cb4a5c20726f228668c262737aa53e1ba7a8400ab9fbea8d32c8774958",
+    "last_application_id": "44dd982505ccd30dcb723ac507cb92b634a9d3c9af041eaafb2f339e9abd2d37",
+    "delayed_headers": 25
+  },
+  {
+    "archive": "shared-collateral.json.gz",
+    "archive_sha256": "6279a0d07991c3f2325c098fa2ed90c08cb99ef73192dea5032ef2b6f4ebcdba",
+    "headers": 11,
+    "bodies": 10,
+    "carrier_transactions": 10,
+    "commands": 13,
+    "carrier_signer": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE",
+    "genesis_application_id": "2d5942686e95c3a7b6658f45d1a7d8a80f36ece394fb64749fe6f00dc6de9c1b",
+    "last_upstream_id": "8d7e4a8f5de628bc845eb4bfd65ddc2b5fbe29c2667e25e1700a63a5edc4446b",
+    "last_application_id": "51edfbb41d842fde224759d1b808a81636bc88b0def4a557c4b4c003028b92a0",
+    "delayed_headers": 8
+  },
+  {
+    "archive": "uniform-41.json.gz",
+    "archive_sha256": "ee155050ca35aa6ca8d1b5822eae30b331c9e735412d8de6f0710ca8388ae6c2",
+    "headers": 28,
+    "bodies": 27,
+    "carrier_transactions": 27,
+    "commands": 1536,
+    "carrier_signer": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE",
+    "genesis_application_id": "440604b90c06a94bf860acf84f8594508e7146e5c767949b047f74417b75145e",
+    "last_upstream_id": "212427cf81fbb4ac5f75d54ad971cc163b4516044d62f49c0dcae89e85a58510",
+    "last_application_id": "877d2c6851409d8a149646052ac91e0566fe6404d0ec91cd6f4ef6914ef96a35",
+    "delayed_headers": 25
+  }
+]
