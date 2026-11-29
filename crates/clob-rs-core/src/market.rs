@@ -65,7 +65,23 @@ pub struct MultiMarket {
     changed: BTreeMap<Resource, u64>,
 }
 
+/// Instrumented-build observations for one private projection. Timings are
+/// elapsed worker time and can overlap other workers' samples.
+#[cfg(feature = "projection-profile")]
+#[derive(Default, Serialize)]
+pub struct ProjectionProfile {
+    pub clone_ns: u128,
+    pub ledger_preparation_ns: u128,
+    pub execution_and_reads_ns: u128,
+    pub delta_extraction_ns: u128,
+    pub live_orders_cloned: usize,
+    pub consumed_ids_cloned: usize,
+    pub projected_accounts: usize,
+}
+
 pub struct Projection {
+    #[cfg(feature = "projection-profile")]
+    pub profile: ProjectionProfile,
     origin: Arc<()>,
     revision: u64,
     market: usize,
@@ -164,7 +180,18 @@ impl MultiMarket {
 
     /// Execute one book queue privately. Callers choose positions, never balances or read sets.
     pub fn project(&self, market: usize, commands: &[(u64, MarketCommand)]) -> Projection {
+        #[cfg(feature = "projection-profile")]
+        let clone_start = std::time::Instant::now();
         let mut book = self.books[market].clone();
+        #[cfg(feature = "projection-profile")]
+        let mut profile = ProjectionProfile {
+            clone_ns: clone_start.elapsed().as_nanos(),
+            live_orders_cloned: book.orders.len(),
+            consumed_ids_cloned: book.used.len(),
+            ..ProjectionProfile::default()
+        };
+        #[cfg(feature = "projection-profile")]
+        let ledger_start = std::time::Instant::now();
         let mut owners: BTreeMap<_, _> = book.orders().map(|o| (o.id, o.owner)).collect();
         let mut accounts = BTreeMap::new();
         let mut reads = BTreeSet::from([Resource::Book(market)]);
@@ -178,6 +205,13 @@ impl MultiMarket {
                 accounts.insert(owner, balance);
             }
         }
+        #[cfg(feature = "projection-profile")]
+        {
+            profile.ledger_preparation_ns = ledger_start.elapsed().as_nanos();
+            profile.projected_accounts = accounts.len();
+        }
+        #[cfg(feature = "projection-profile")]
+        let execution_start = std::time::Instant::now();
         let mut consumed = Vec::new();
         let mut receipts = Vec::with_capacity(commands.len());
         for &(position, input) in commands {
@@ -197,8 +231,20 @@ impl MultiMarket {
             }
             receipts.push(r);
         }
+        #[cfg(feature = "projection-profile")]
+        {
+            profile.execution_and_reads_ns = execution_start.elapsed().as_nanos();
+        }
+        #[cfg(feature = "projection-profile")]
+        let extraction_start = std::time::Instant::now();
         accounts.retain(|k, v| self.accounts.get(k) != Some(v));
+        #[cfg(feature = "projection-profile")]
+        {
+            profile.delta_extraction_ns = extraction_start.elapsed().as_nanos();
+        }
         Projection {
+            #[cfg(feature = "projection-profile")]
+            profile,
             origin: Arc::clone(&self.identity),
             revision: self.revision,
             market,

@@ -19,6 +19,37 @@ pub struct Stats {
     pub fallback_commands: usize,
     pub graph_levels: usize,
     pub critical_path_max: usize,
+    #[cfg(feature = "profile")]
+    pub diagnostic: Diagnostics,
+}
+
+#[cfg(feature = "profile")]
+#[derive(Default, Serialize)]
+pub struct Diagnostics {
+    pub clone_ns: u128,
+    pub ledger_preparation_ns: u128,
+    pub execution_and_reads_ns: u128,
+    pub delta_extraction_ns: u128,
+    pub live_orders_cloned: usize,
+    pub consumed_ids_cloned: usize,
+    pub projected_accounts: usize,
+    pub dispatches: usize,
+    pub pool_wall_ns: u128,
+    pub busiest_worker_ns: u128,
+    pub publication_wall_ns: u128,
+}
+
+#[cfg(feature = "profile")]
+impl Diagnostics {
+    fn add(&mut self, p: &clob_rs_core::market::ProjectionProfile) {
+        self.clone_ns += p.clone_ns;
+        self.ledger_preparation_ns += p.ledger_preparation_ns;
+        self.execution_and_reads_ns += p.execution_and_reads_ns;
+        self.delta_extraction_ns += p.delta_extraction_ns;
+        self.live_orders_cloned += p.live_orders_cloned;
+        self.consumed_ids_cloned += p.consumed_ids_cloned;
+        self.projected_accounts += p.projected_accounts;
+    }
 }
 
 // The input derives specs from verified local state and canonical block contents.
@@ -62,6 +93,8 @@ fn run_queues(
     pool: &ThreadPool,
     stats: &mut Stats,
 ) -> Vec<MarketReceipt> {
+    #[cfg(feature = "profile")]
+    let dispatch_start = Instant::now();
     let pending = pool.install(|| {
         queues
             .par_iter()
@@ -76,6 +109,18 @@ fn run_queues(
             })
             .collect::<Vec<_>>()
     });
+    #[cfg(feature = "profile")]
+    let publication_start = {
+        stats.diagnostic.dispatches += 1;
+        stats.diagnostic.pool_wall_ns += dispatch_start.elapsed().as_nanos();
+        let mut busy = vec![0u128; pool.current_num_threads()];
+        for (tx, w, ns) in &pending {
+            stats.diagnostic.add(&tx.profile);
+            busy[*w] += ns;
+        }
+        stats.diagnostic.busiest_worker_ns += busy.into_iter().max().unwrap_or(0);
+        Instant::now()
+    };
     stats.projections += pending.len();
     let mut output = Vec::new();
     stats
@@ -91,9 +136,15 @@ fn run_queues(
             stats.retries += queue.len();
             stats.projections += 1;
             let retry = world.project(queue[0].1.market, queue);
+            #[cfg(feature = "profile")]
+            stats.diagnostic.add(&retry.profile);
             world.commit(retry).expect("fresh projection")
         });
         output.extend(receipts);
+    }
+    #[cfg(feature = "profile")]
+    {
+        stats.diagnostic.publication_wall_ns += publication_start.elapsed().as_nanos();
     }
     output
 }
