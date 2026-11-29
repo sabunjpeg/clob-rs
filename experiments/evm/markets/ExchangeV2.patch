@@ -1,0 +1,92 @@
+--- Exchange.sol
++++ ExchangeV2.sol
+@@ -1,7 +1,7 @@
+ pragma solidity 0.8.39;
+ 
+-// Component for trusted replay of admitted v1 commands on an ephemeral VM.
+-contract Exchange {
++// Component for trusted replay of admitted v2 commands on an ephemeral VM.
++contract ExchangeV2 {
+     struct Balance {
+         uint64 baseFree;
+         uint64 baseHeld;
+@@ -16,17 +16,18 @@
+         uint64 remaining;
+         uint64 sequence;
+         bool buy;
++        uint64 market;
+     }
+ 
+     // The heaps are indexed by (side, position). Id zero is a valid order.
+-    mapping(bool => uint64[]) private books;
++    mapping(uint64 => mapping(bool => uint64[])) private books;
+     mapping(uint64 => uint256) private positions;
+     mapping(uint64 => Order) public orders;
+     mapping(uint64 => bool) public used;
+     mapping(uint64 => Balance) public balances;
+     uint64 public baseSupply;
+     uint64 public quoteSupply;
+-    uint64 public nextSequence;
++    mapping(uint64 => uint64) public nextSequence;
+ 
+     error Rejected(uint8 reason);
+     event Trade(uint64 maker, uint64 price, uint64 quantity);
+@@ -61,7 +62,7 @@
+     }
+ 
+     function remove(uint64 id) private {
+-        uint64[] storage heap = books[orders[id].buy];
++        uint64[] storage heap = books[orders[id].market][orders[id].buy];
+         uint256 i = positions[id];
+         uint64 tail = heap[heap.length - 1];
+         heap.pop();
+@@ -93,20 +94,20 @@
+         }
+     }
+ 
+-    function cancel(uint64 id, uint64 owner) external returns (uint64) {
++    function cancel(uint64 market, uint64 id, uint64 owner) external returns (uint64) {
+         Order storage o = orders[id];
+-        if (o.remaining == 0) revert Rejected(7);
++        if (o.remaining == 0 || o.market != market) revert Rejected(7);
+         if (o.owner != owner) revert Rejected(8);
+         release(balances[owner], o.buy, o.price, o.remaining);
+         remove(id);
+         return id;
+     }
+ 
+-    function matchOrder(uint64 owner, bool buy, uint64 limit, uint64 quantity)
++    function matchOrder(uint64 market, uint64 owner, bool buy, uint64 limit, uint64 quantity)
+         private returns (uint64 remaining)
+     {
+         remaining = quantity;
+-        uint64[] storage opposite = books[!buy];
++        uint64[] storage opposite = books[market][!buy];
+         while (remaining != 0 && opposite.length != 0) {
+             uint64 id = opposite[0];
+             Order storage maker = orders[id];
+@@ -129,7 +130,7 @@
+         }
+     }
+ 
+-    function place(uint64 id, uint64 owner, bool buy, uint64 price, uint64 quantity, bool gtc)
++    function place(uint64 market, uint64 id, uint64 owner, bool buy, uint64 price, uint64 quantity, bool gtc)
+         external returns (uint64 orderId, uint64 rested, uint64 expired)
+     {
+         Balance storage bal = balances[owner];
+@@ -149,11 +150,11 @@
+             bal.baseHeld += quantity;
+         }
+         used[id] = true;
+-        uint64 remaining = matchOrder(owner, buy, price, quantity);
++        uint64 remaining = matchOrder(market, owner, buy, price, quantity);
+         if (remaining != 0 && gtc) {
+-            if (nextSequence == type(uint64).max) revert Rejected(4);
+-            orders[id] = Order(owner, price, remaining, nextSequence++, buy);
+-            uint64[] storage heap = books[buy];
++            if (nextSequence[market] == type(uint64).max) revert Rejected(4);
++            orders[id] = Order(owner, price, remaining, nextSequence[market]++, buy, market);
++            uint64[] storage heap = books[market][buy];
+             heap.push(id);
+             bubbleUp(heap, heap.length - 1, id);
+             return (id, remaining, 0);
