@@ -1,0 +1,51 @@
+diff --git a/crates/pevm/src/pevm.rs b/crates/pevm/src/pevm.rs
+index 6489a44..be733fd 100644
+--- a/crates/pevm/src/pevm.rs
++++ b/crates/pevm/src/pevm.rs
+@@ -265,6 +265,7 @@ impl Pevm {
+         if let Some(abort_reason) = self.abort_reason.take() {
+             match abort_reason {
+                 AbortReason::FallbackToSequential => {
++                    eprintln!("PEVM fallback to sequential");
+                     self.dropper.drop((mv_memory, scheduler));
+                     return execute_revm_sequential(chain, storage, spec_id, block_env, txs);
+                 }
+@@ -488,6 +489,7 @@ pub fn execute_revm_sequential<S: Storage + Debug, C: PevmChain>(
+         evm.ctx().db_mut().commit(state.clone());
+ 
+         let mut execution_result = PevmTxExecutionResult {
++            output: result.output().cloned(),
+             receipt: receipt_from_revm(result),
+             state: state_transitions_from_revm(is_eip_161_enabled, state).collect(),
+         };
+diff --git a/crates/pevm/src/vm.rs b/crates/pevm/src/vm.rs
+index ebf4a56..cb053dd 100644
+--- a/crates/pevm/src/vm.rs
++++ b/crates/pevm/src/vm.rs
+@@ -31,6 +31,8 @@ type EvmStateTransitions = HashMap<Address, Option<EvmAccount>, BuildSuffixHashe
+ /// Execution result of a transaction
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub struct PevmTxExecutionResult {
++    /// Captured call return or revert bytes for the CLOB replay oracle.
++    pub output: Option<alloy_primitives::Bytes>,
+     /// Receipt of execution
+     // TODO: Consider promoting to [ReceiptEnvelope] if there is high demand
+     pub receipt: Receipt,
+@@ -722,14 +724,17 @@ impl<'a, S: Storage, C: PevmChain> Vm<'a, S, C> {
+                     flags |= FinishExecFlags::WroteNewLocation;
+                 }
+ 
++                let output = exec_result.output().cloned();
+                 let receipt = receipt_from_revm(exec_result);
+                 let state = state_transitions_from_revm(self.is_eip_161_enabled, state);
+                 if let Some(slot) = result_slot {
++                    slot.output = output;
+                     slot.receipt = receipt;
+                     slot.state.clear();
+                     slot.state.extend(state);
+                 } else {
+                     *result_slot = Some(PevmTxExecutionResult {
++                        output,
+                         receipt,
+                         state: state.collect(),
+                     });
