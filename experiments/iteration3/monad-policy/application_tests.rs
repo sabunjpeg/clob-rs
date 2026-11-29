@@ -109,6 +109,12 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
     assert_eq!(generated.input().as_ref(), batch.as_slice());
     assert_eq!(generated.gas_limit(), 21_000 + 40 * batch.len() as u64);
     assert!(generated.gas_limit() > 2_000_000);
+    // Independently signed by eth-account 0.13.7 with the pinned public S1 fixture.
+    assert_eq!(batch.len(), 102401);
+    assert_eq!(
+        hex::encode(generated.tx_hash()),
+        "428406b80e1723def139af30d0b50e5240809c4af3d5e9e3a37803b8cf0b1c57"
+    );
     let assemble = |tx: TxEnvelope, delayed: Vec<EthHeader>| {
         let body = ConsensusBlockBody::new(ConsensusBlockBodyInner {
             execution_body: EthBlockBody {
@@ -245,6 +251,15 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
         else {
             panic!("missing drain")
         };
+        let expected_tx = [
+            "965b5e826ad931d2b9296b634d44efa7ef595e7a307ce274c973fd96bd9b1f53",
+            "8206f67dfa3e833e078347e1262146e45e9baa5e69ddfe1f1a2d686fd221c351",
+            "0dfc93bd3e9a17d3ff5ffc96451a5233563f753f0eeb4f9c5259c4cb2039881e",
+        ];
+        assert_eq!(
+            hex::encode(proposed_execution_inputs.body.transactions[0].tx_hash()),
+            expected_tx[(height - 2) as usize]
+        );
         let body = ConsensusBlockBody::new(ConsensusBlockBodyInner {
             execution_body: proposed_execution_inputs.body,
         });
@@ -301,6 +316,7 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
                     &app.chain(),
                 );
                 assert_eq!(status, Err(BlockPolicyError::ExecutionResultMismatch));
+                assert!(app.vote_dispatch(candidate.get_id().0 .0).is_err());
                 assert!(!app
                     .policy
                     .provider
