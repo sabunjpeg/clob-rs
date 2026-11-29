@@ -1,0 +1,806 @@
+{
+  "verified_rows_per_sweep": 480,
+  "agreements_on_threshold": 449,
+  "cells": [
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 5,
+      "same_outcome": 5
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 3,
+      "same_outcome": 3
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 5,
+      "replication_passes": 6,
+      "same_outcome": 5
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 4,
+      "replication_passes": 4,
+      "same_outcome": 4
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 4,
+      "replication_passes": 4,
+      "same_outcome": 2
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 1,
+      "replication_passes": 3,
+      "same_outcome": 2
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 5,
+      "replication_passes": 6,
+      "same_outcome": 5
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 5,
+      "replication_passes": 6,
+      "same_outcome": 5
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 1,
+      "same_outcome": 5
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "shared",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "dag",
+      "workers": 4,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 5,
+      "replication_passes": 6,
+      "same_outcome": 5
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 4,
+      "replication_passes": 2,
+      "same_outcome": 4
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "occ",
+      "workers": 4,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 4,
+      "same_outcome": 4
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 4,
+      "replication_passes": 4,
+      "same_outcome": 4
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "seq",
+      "workers": 1,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 16384,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 32768,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 65536,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 131072,
+      "seeds": 6,
+      "primary_passes": 6,
+      "replication_passes": 6,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 262144,
+      "seeds": 6,
+      "primary_passes": 5,
+      "replication_passes": 1,
+      "same_outcome": 0
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 524288,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 1048576,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 2097152,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 4194304,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    },
+    {
+      "scenario": "uniform",
+      "method": "static",
+      "workers": 4,
+      "offered_commands_per_s": 8388608,
+      "seeds": 6,
+      "primary_passes": 0,
+      "replication_passes": 0,
+      "same_outcome": 6
+    }
+  ]
+}
