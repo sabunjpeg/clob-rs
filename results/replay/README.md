@@ -23,3 +23,7 @@ python3 experiments/verify_timed_replay.py
 The first three checks passed with 19 workspace tests. The archive and timed entry-point verifiers passed, including both expected nonzero exits. The latter prints fresh run IDs and report paths.
 
 [Foundation tracker](https://github.com/sabunjpeg/clob-rs/issues/2)
+
+## Retention checks after independent review
+
+The first run identified a gap in evidence for unparseable inputs. At measured revision `9f1e54d`, the release verifier passed five successful runs and three failure controls. The directories under `input-retention/` preserve the failed bytes, reports and process status for the trailing-newline, wrong-genesis and truncated-JSON cases. For each, the verifier compared the archived bytes to the entire original input and recomputed its SHA-256. Truncated JSON failed before the harness could identify a seed. Use the same reproduction commands above.
