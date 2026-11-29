@@ -1,13 +1,20 @@
 //! Normal-entry-point checks for the signed carrier, local body and delayed commitment.
 use super::*;
 use monad_bls::BlsKeyPair;
+use monad_consensus_types::voting::Vote;
 use monad_consensus_types::{
     block::ConsensusFullBlock,
     payload::{ConsensusBlockBody, ConsensusBlockBodyInner, RoundSignature},
     quorum_certificate::QuorumCertificate,
 };
-use monad_crypto::certificate_signature::CertificateKeyPair;
+use monad_crypto::{
+    certificate_signature::{CertificateKeyPair, CertificateSignature},
+    signing_domain,
+};
 use monad_types::{Epoch, NodeId, Round};
+use monad_validator::{
+    signature_collection::SignatureCollection, validator_mapping::ValidatorMapping,
+};
 use sha2::{Digest, Sha256};
 use std::{
     fs,
@@ -177,5 +184,139 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
             "native result never became available"
         );
         std::thread::sleep(std::time::Duration::from_millis(1));
+    }
+    // Reach H4 through real stateless validation and policy callbacks. The
+    // first non-genesis H-3 result must bind its individual economic roots.
+    let mapping = ValidatorMapping::<monad_secp::PubKey, BlsKeyPair>::new(
+        keys.iter()
+            .map(|(id, key)| (NodeId::new(id.pubkey()), key.pubkey())),
+    );
+    let mut lineage = vec![block];
+    let mut reader = app.reader();
+    for height in 2..=4 {
+        let parent = lineage.last().unwrap();
+        let vote = Vote {
+            id: parent.get_id(),
+            round: parent.get_block_round(),
+            epoch: parent.get_epoch(),
+        };
+        let message = alloy_rlp::encode(vote);
+        let votes: Vec<_> = keys
+            .iter()
+            .take(3)
+            .map(|(id, sk)| {
+                (
+                    NodeId::new(id.pubkey()),
+                    monad_bls::BlsSignature::sign::<signing_domain::Vote>(&message, sk),
+                )
+            })
+            .collect();
+        let aggregator = SCT::new::<signing_domain::Vote>(votes, &mapping, &message).unwrap();
+        let qc = QuorumCertificate::new(vote, aggregator);
+        let delayed = app
+            .policy()
+            .get_expected_execution_results(SeqNum(height), lineage.iter().collect(), &mut reader)
+            .unwrap();
+        let round_signature = RoundSignature::new(Round(height), &keys[0].1);
+        let request = Tx::CreateProposal {
+            node_id: author,
+            epoch: Epoch(1),
+            round: Round(height),
+            seq_num: SeqNum(height),
+            high_qc: qc.clone(),
+            round_signature: round_signature.clone(),
+            last_round_tc: None,
+            fresh_proposal_certificate: None,
+            tx_limit: 3750,
+            proposal_gas_limit: 150_000_000,
+            proposal_byte_limit: 1_500_000,
+            beneficiary: [0; 20],
+            timestamp_ns: 1_000_000_000 * height as u128,
+            extending_blocks: lineage.clone(),
+            delayed_execution_results: delayed.clone(),
+        };
+        let Some(MonadEvent::MempoolEvent(MempoolEvent::Proposal {
+            proposed_execution_inputs,
+            base_fee,
+            base_fee_trend,
+            base_fee_moment,
+            ..
+        })) = app.proposal(&request).unwrap()
+        else {
+            panic!("missing drain")
+        };
+        let body = ConsensusBlockBody::new(ConsensusBlockBodyInner {
+            execution_body: proposed_execution_inputs.body,
+        });
+        let hdr = ConsensusBlockHeader::new(
+            author,
+            Epoch(1),
+            Round(height),
+            delayed,
+            proposed_execution_inputs.header,
+            body.get_id(),
+            qc,
+            SeqNum(height),
+            1_000_000_000 * height as u128,
+            round_signature,
+            base_fee,
+            base_fee_trend,
+            base_fee_moment,
+        );
+        let root = || RootInfo {
+            round: Round(0),
+            seq_num: SeqNum(0),
+            epoch: Epoch(1),
+            block_id: GENESIS_BLOCK_ID,
+            timestamp_ns: 0,
+        };
+        let validate = |header| {
+            app.validator()
+                .validate(
+                    header,
+                    body.clone(),
+                    Some(&keys[0].1.pubkey()),
+                    &app.chain(),
+                    &mut Metrics::default(),
+                )
+                .unwrap()
+        };
+        if height == 4 {
+            for field in 0..3 {
+                let mut altered = hdr.clone();
+                let actual = &mut altered.delayed_execution_results[0].0;
+                match field {
+                    0 => actual.state_root = alloy_primitives::B256::repeat_byte(23),
+                    1 => actual.receipts_root = alloy_primitives::B256::repeat_byte(38),
+                    _ => {
+                        actual.extra_data = alloy_primitives::B256::repeat_byte(71).to_vec().into()
+                    }
+                }
+                let candidate = validate(altered);
+                let status = app.policy().check_coherency(
+                    &candidate,
+                    lineage.iter().collect(),
+                    root(),
+                    &mut reader,
+                    &app.chain(),
+                );
+                assert_eq!(status, Err(BlockPolicyError::ExecutionResultMismatch));
+                assert!(!app
+                    .policy
+                    .provider
+                    .has_block(candidate.get_id().0 .0, height, false));
+            }
+        }
+        let valid = validate(hdr);
+        app.policy()
+            .check_coherency(
+                &valid,
+                lineage.iter().collect(),
+                root(),
+                &mut reader,
+                &app.chain(),
+            )
+            .unwrap();
+        lineage.push(valid);
     }
 }
