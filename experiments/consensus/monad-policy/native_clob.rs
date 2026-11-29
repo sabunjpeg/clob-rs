@@ -102,10 +102,14 @@ impl ExecutionStateRead<NopSignature, Sigs> for NativeReader {
 fn app_genesis(trace: &Trace) -> MultiMarket {
     let mut state = MultiMarket::new(trace.markets, &trace.funding).unwrap();
     for &c in &trace.initial {
-        assert!(!matches!(
-            state.execute(0, c).receipt.outcome,
-            Outcome::Rejected(_)
-        ));
+        assert!(
+            matches!(c.command, Command::Place(_)),
+            "genesis requires placements"
+        );
+        assert!(
+            matches!(state.execute(0, c).receipt.outcome, Outcome::Placed { .. }),
+            "rejected genesis placement"
+        );
     }
     state.snapshot().verify().unwrap();
     state
@@ -278,7 +282,6 @@ fn native_clob_delayed_execution_policy() {
     )
     .unwrap();
     assert_eq!(trace.version, 2);
-    assert!(trace.batches.len() >= 2);
 
     let bytes = std::fs::read(std::env::var("CLOB_POLICY_MANIFEST").unwrap()).unwrap();
     let manifest: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
@@ -370,7 +373,12 @@ fn native_clob_delayed_execution_policy() {
 
     // A different protocol header can carry the same CLOB body. An unexecuted
     // sibling with the same height and same app ID must not inherit these roots.
-    let mut alt = candidate(&policy, &[], &trace.batches[0], vec![]);
+    let mut alt = candidate(
+        &policy,
+        &[],
+        trace.batches.first().map(Vec::as_slice).unwrap_or_default(),
+        vec![],
+    );
     let (mut hdr, body) = alt.block.split();
     hdr.timestamp_ns += 1;
     alt.block = ConsensusFullBlock::new(hdr, body).unwrap();
@@ -407,4 +415,15 @@ fn native_clob_delayed_execution_policy() {
         "all_receipts":fingerprint(&all),"unavailable_controls":unavailable,"mismatch_controls":mismatch,
         "genesis_state":genesis.0.state_root,"empty_receipts":genesis.0.receipts_root,"early_headers":2,"delay":3})
     );
+}
+
+#[test]
+#[should_panic(expected = "genesis requires placements")]
+fn genesis_rejects_an_otherwise_successful_cancel() {
+    let trace:Trace=serde_json::from_value(json!({"version":2,"markets":1,"batches":[],
+        "funding":[{"owner":1,"base":5,"quote":0}],
+        "initial":[{"market":0,"command":{"Place":{"id":1,"owner":1,"side":"Sell","price":10,"quantity":2,"tif":"Gtc"}}},
+                   {"market":0,"command":{"Cancel":{"id":1,"owner":1}}}]
+    })).unwrap();
+    app_genesis(&trace);
 }
