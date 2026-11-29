@@ -15,6 +15,8 @@ jobs:
         run: python3 experiments/verify_examples.py
       - name: Check generated and supplied trace replay against v1 evidence
         run: python3 experiments/verify_timed_replay.py
+      - name: Check optional CPU and memory metadata on Linux
+        run: python3 -B experiments/verify_limit_metadata.py
   scheduling:
     runs-on: ubuntu-24.04
     steps:
