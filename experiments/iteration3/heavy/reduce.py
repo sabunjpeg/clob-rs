@@ -216,6 +216,45 @@ def draw(output, effects):
     p.write_text("\n".join(line.rstrip() for line in p.read_text().splitlines())+"\n")
 
 
+def mechanisms(output, rows, native):
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import NullFormatter, NullLocator
+
+    fig, axes=plt.subplots(1,2,figsize=(10,4.4),layout="constrained")
+    batches=[32,256,1024]
+    for panel, marker in [("primary","o"),("repeat","s")]:
+        style = "-" if panel=="primary" else "--"
+        group=[r for r in native if r["panel"]==panel]
+        cpu=[statistics.median(r["thread_cpu_ms_p50"] for r in group if r["size"]==b) for b in batches]
+        axes[0].plot(range(3),cpu,style+marker,color="#1b6879",ms=5,
+                     markerfacecolor="#1b6879" if panel=="primary" else "white",label=panel.capitalize())
+        for mode,color,name in [("gated","#a85432","Gated"),("overlap","#1d6392","Asynchronous")]:
+            rgroup=[r for r in rows if r["panel"]==panel and r["mode"]==mode and not r["sleep_ms"]]
+            work=[statistics.median(r["backlog_last"] for r in rgroup if r["size"]==b) for b in batches]
+            axes[1].plot(range(3),work,style+marker,color=color,ms=5,
+                         markerfacecolor=color if panel=="primary" else "white",
+                         label=f"{name}, {panel}")
+    axes[0].set(yscale="log",ylabel="Native thread CPU per block (ms)",title="Isolated evaluator")
+    axes[0].set_yticks([.08,.2,.5,1,3],["0.08","0.2","0.5","1","3"])
+    axes[0].yaxis.set_minor_locator(NullLocator())
+    axes[0].yaxis.set_minor_formatter(NullFormatter())
+    axes[1].set(ylabel="Mean blocks awaiting verified finality",title="Final quarter of the offer",ylim=(0,None))
+    for ax in axes:
+        ax.set_xticks(range(3),["32","256","1,024"])
+        ax.set_xlabel("Real commands per block")
+        ax.grid(axis="y",alpha=.2)
+        ax.spines[["top","right"]].set_visible(False)
+        ax.legend(fontsize=8)
+    fig.suptitle("Native work and scheduled backlog at 49.5 blocks/s",fontsize=15,fontweight="bold")
+    with matplotlib.rc_context({"svg.fonttype":"none","svg.hashsalt":"native-heavy-3"}):
+        fig.savefig(output/"native-backlog.svg",metadata={"Date": None})
+    plt.close(fig)
+    p=output/"native-backlog.svg"
+    p.write_text("\n".join(line.rstrip() for line in p.read_text().splitlines())+"\n")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
@@ -234,8 +273,10 @@ def main():
     effects=paired(rows)
     save_csv(args.out/"trials.csv",rows)
     save_csv(args.out/"pairs.csv",effects)
-    save_csv(args.out/"native.csv",native_stats([(str(k),v) for k,v in args.native]))
+    native = native_stats([(str(k),v) for k,v in args.native])
+    save_csv(args.out/"native.csv",native)
     draw(args.out,effects)
+    mechanisms(args.out,rows,native)
 
 
 if __name__ == "__main__":

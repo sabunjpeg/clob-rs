@@ -22,6 +22,10 @@ Points are medians and horizontal bars span the complete seed range. For 256-com
 
 **Backlog.** The largest real batches offered 50,688 commands/s. Median primary verified rates were 35,904 commands/s gated and 43,296 asynchronous. The respective median first-to-last-quarter pending counts increased from 8.13 to 32.72 blocks and from 6.85 to 19.26 blocks. Faster confirmation still left growing work at the end of these short windows. The 12 and 30 ms treatments deliberately put the existing worker thread to sleep before each real native call. The resulting gains describe sensitivity to worker availability. [Primary raw measurements](primary) · [Trial-level results](analysis/trials.csv)
 
+![Direct native thread CPU and scheduled backlog across the three real batch sizes](analysis/native-backlog.svg)
+
+Points show medians over three trace seeds. On the left each seed contributes its median block CPU time. On the right each seed contributes its time-average scheduled-to-verified backlog during the final quarter of the offer.
+
 **Retained failure.** The primary asynchronous 809/32/30 trial timed out before verifying its warm-up target. All 16 warm-up bodies had been released. The audit verified five distinct signed quorum certificates and durable commit heights 3, 2, 2 and 3. No validator reported a verified nonempty result and the measured publisher window never began. The logs contain stale-view and duplicate-vote rejections. The evidence does not establish the cause of the stall. All 30 exact independent repeat trials and the four separate held-out trials completed, including the corresponding 809 condition. Ratios for the primary 30 ms row are conditional on the two completed pairs. [Failed public archive](primary/809-32-30-overlap.tar.gz) · [Signed prefix audit](primary/audits/809-32-30-overlap.json) · [Failure table](analysis/failures.csv)
 
 ## Reproduction and limits
