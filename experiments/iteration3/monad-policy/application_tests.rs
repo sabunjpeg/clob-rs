@@ -7,10 +7,7 @@ use monad_consensus_types::{
     payload::{ConsensusBlockBody, ConsensusBlockBodyInner, RoundSignature},
     quorum_certificate::QuorumCertificate,
 };
-use monad_crypto::{
-    certificate_signature::{CertificateKeyPair, CertificateSignature},
-    signing_domain,
-};
+use monad_crypto::signing_domain;
 use monad_types::{Epoch, NodeId, Round};
 use monad_validator::{
     signature_collection::SignatureCollection, validator_mapping::ValidatorMapping,
@@ -124,7 +121,7 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
         });
         let mut inputs = proposed_execution_inputs.header.clone();
         inputs.transactions_root = calculate_transaction_root(&[tx]).0;
-        let hdr = ConsensusBlockHeader::new(
+        let hdr = ConsensusBlockHeader::<ST, SCT, EPT>::new(
             author,
             Epoch(1),
             Round(1),
@@ -263,7 +260,7 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
         let body = ConsensusBlockBody::new(ConsensusBlockBodyInner {
             execution_body: proposed_execution_inputs.body,
         });
-        let hdr = ConsensusBlockHeader::new(
+        let hdr = ConsensusBlockHeader::<ST, SCT, EPT>::new(
             author,
             Epoch(1),
             Round(height),

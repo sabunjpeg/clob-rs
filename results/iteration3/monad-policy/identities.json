@@ -1,0 +1,16 @@
+{
+  "upstream": "4d03eac861510cb0c09f80221e55b5ac430d09d0",
+  "execution_submodule": "833104bca023e02e7fa6fce0a47626c5b91c3372",
+  "runtime_assembly": "f59d69a515b368265ddd6948495d2fea7fc72a0d",
+  "rust": "1.97.1",
+  "dev_debug": 0,
+  "test_debug": 0,
+  "sha256": {
+    "application": "6ff2cd4c09d31af3b629e5566efac63e44f00abdaa182c314ea996636ed91bbd",
+    "application_tests": "eae81ff0782cc4189d1886dafc93f45409090b318d1875f62e6a2b7dccc65b72",
+    "joined_cargo_lock": "44cce6080a37547d40fc43be366941785dc5b7cc691d3d28cd9bea678fc49ca4",
+    "test_executable": "dcfd99c93b5be9511f092c017f6635f24643a208fe3149fe54529cb7d7e79260",
+    "native_evaluator": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+    "qualification_executable": "74ed5f05bc1797c2f378254ec59343b8cc49d0f8f8c993306cdd09b6032545f4"
+  }
+}
