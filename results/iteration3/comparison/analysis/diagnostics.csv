@@ -1,0 +1,5 @@
+arm,case,status,error,seed,victim,kill_to_quorum_h8_ms,down_ms,relaunch_to_all_h18_ms,remote_peer_bytes,self_addressed_bytes,remote_peer_bytes_per_nonempty_block,remote_peer_bytes_per_s,window_s,udp_node0_to_0_bytes,udp_node0_to_1_bytes,udp_node0_to_2_bytes,udp_node0_to_3_bytes,udp_node1_to_0_bytes,udp_node1_to_1_bytes,udp_node1_to_2_bytes,udp_node1_to_3_bytes,udp_node2_to_0_bytes,udp_node2_to_1_bytes,udp_node2_to_2_bytes,udp_node2_to_3_bytes,udp_node3_to_0_bytes,udp_node3_to_1_bytes,udp_node3_to_2_bytes,udp_node3_to_3_bytes
+B,leader,complete,,347,2,9792.179464,9792.872295,3087.800962,,,,,,,,,,,,,,,,,,,,,
+C,leader,complete,,347,0,6432.858837,6433.743557,7067.328929,,,,,,,,,,,,,,,,,,,,,
+B,bandwidth,complete,,347,,,,,57996,0,3222.0,92778.4026007631,0.625102377,0,4783,5028,5028,4244,0,4487,4487,4856,5033,0,5067,4865,5042,5076,0
+C,bandwidth,complete,,347,,,,,192161,61023,10675.611111111111,31062.930020087417,6.186183978,14423,14433,14935,14689,16850,16102,16368,16122,17450,17696,16486,17470,15458,15704,14986,14012

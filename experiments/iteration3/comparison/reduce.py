@@ -127,6 +127,8 @@ def summarize_trial(root, panel, plan, dispatches):
             count = sum(kind == stage and 1 <= h <= n and steady <= t < end for (kind, h), t in thirds.items())
             row[f"tail_{stage}_blocks"] = count
             row[f"tail_{stage}_blocks_s"] = count * 1e9 / (end - steady)
+        row["tail_verified_prelude_blocks"] = sum(h <= warm and steady <= t < end for h,t in verified.items())
+        row["tail_verified_measured_blocks"] = row["tail_verified_blocks"] - row["tail_verified_prelude_blocks"]
         row["tail_verified_commands_s"] = row["tail_verified_blocks_s"] * row["size"]
         row["tail_verified_fills_s"] = row["tail_verified_blocks_s"] * row["size"] / 2
         row["tail_service_fraction"] = row["tail_verified_blocks_s"] / row["rate"]
@@ -283,6 +285,7 @@ def report(trials, pairs, diags):
         return ' / '.join(fmt(index[p['panel'], p['seed'], p['rate'], arm].get('finite_window_pass')) for arm in ARMS)
     text += table(['Panel', 'Seed', 'Blocks/s', 'B fills/s', 'C fills/s', 'C/B fills/s', 'C/B verified p95', 'B / C finite test', 'B / C status'],
                   ([p['panel'], p['seed'], p['rate'], *(p[k] for k in ('B_tail_verified_fills_s','C_tail_verified_fills_s','C_over_B_tail_verified_fills_s','C_over_B_verified_p95_ms')), pass_pair(p), f"{p['B_status']} / {p['C_status']}"] for p in pairs if p['case'] == 'intact'))
+    text += ['', 'Finite-window throughput counts the prelude heights that verify during the tail. The trial CSV reports measured and prelude contributions separately. Bursts of work carried into the tail can raise measured throughput above the offer even when the backlog criterion fails.', '']
     text += ['', '## Descriptive pre-finality signal', '',
              'For each measured height we took the first local vote dispatch for the eventual canonical block across the four nodes. B uses the finalized application ID. C also requires the upstream block ID in the durable height marker. A single local dispatch provides an early timing signal. Quorum ordering and verified fills are measured separately. This post hoc measure conditions on the branch that eventually finalized.', '']
     text += table(['Panel','Offered blocks/s','Arm','Covered / offered heights','First vote p50 (ms)','First vote p95 (ms)','Third ordered p95 (ms)','Third verified p95 (ms)'],
@@ -316,6 +319,7 @@ def report(trials, pairs, diags):
                  'Peer UDP payload totals cover the interval from workload release until all four validators verified H18. They include consensus traffic for empty finality carriers and QUIC overhead where applicable. Self-addressed sends are counted separately. The measurement excludes IP/UDP headers. Tracing and the short separate workload affect the rates.', '']
         text += table(['Arm', 'Status', 'Window (s)', 'Remote peer bytes', 'Self bytes', 'Remote bytes/nonempty block', 'Remote bytes/s'],
                       ([r.get(k) for k in ('arm','status','window_s','remote_peer_bytes','self_addressed_bytes','remote_peer_bytes_per_nonempty_block','remote_peer_bytes_per_s')] for r in diags if r['case'] == 'bandwidth'))
+    text += ['', 'Vote overlap counts all measured-height dispatch events, including multiple rounds, when that validator’s execution frontier was below the proposed height. The first-dispatch data use the distinct canonical-filtered definition above. The timing files and public witness archives support separate reproduction of event reduction and of protocol proof validation.', '']
     failures = [r for r in trials if r['status'] != 'complete']
     if failures:
         text += ['', '## Incomplete trials', '', *table(['Trial', 'Status', 'Error', 'Cohort observed at quorum', 'Planned cohort'],
@@ -490,6 +494,19 @@ def main():
         summary += f"\nThe independent reduction matched {sum(r['fields_compared'] for r in checks)} fields across {len(checks)} repeat trial records.\n"
     if not a.no_figure:
         summary += '\n![Intact load trials, throughput, latency, backlog and dispatched votes](intact-load.png)\n\n![Within-seed C/B ratios at each offer](paired-effects.png)\n'
+    summary += '''
+## Reproduction
+
+From the repository root, supply the extracted trial directories, the four extracted diagnostic directories under `$DIAGNOSTICS`, and the JSON produced by the independent signed-evidence reduction. The figure renderer requires Matplotlib 3.7 or newer.
+
+```sh
+python3 -B experiments/iteration3/comparison/reduce.py \\
+  --calibration "$CALIBRATION" --primary "$PRIMARY" --repeat "$REPEAT" \\
+  --diagnostic "$DIAGNOSTICS/leader-B" --diagnostic "$DIAGNOSTICS/leader-C" \\
+  --diagnostic "$DIAGNOSTICS/bandwidth-B" --diagnostic "$DIAGNOSTICS/bandwidth-C" \\
+  --independent-metrics "$REPEAT_METRICS" --output "$OUTPUT"
+```
+'''
     (a.output/'summary.md').write_text(summary)
     if not a.no_figure:
         plot(trials, a.output)
