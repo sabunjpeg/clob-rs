@@ -127,6 +127,8 @@ def summarize_trial(root, panel, plan, dispatches):
             count = sum(kind == stage and 1 <= h <= n and steady <= t < end for (kind, h), t in thirds.items())
             row[f"tail_{stage}_blocks"] = count
             row[f"tail_{stage}_blocks_s"] = count * 1e9 / (end - steady)
+        row["tail_verified_prelude_blocks"] = sum(h <= warm and steady <= t < end for h,t in verified.items())
+        row["tail_verified_measured_blocks"] = row["tail_verified_blocks"] - row["tail_verified_prelude_blocks"]
         row["tail_verified_commands_s"] = row["tail_verified_blocks_s"] * row["size"]
         row["tail_verified_fills_s"] = row["tail_verified_blocks_s"] * row["size"] / 2
         row["tail_service_fraction"] = row["tail_verified_blocks_s"] / row["rate"]
@@ -283,6 +285,7 @@ def report(trials, pairs, diags):
         return ' / '.join(fmt(index[p['panel'], p['seed'], p['rate'], arm].get('finite_window_pass')) for arm in ARMS)
     text += table(['Panel', 'Seed', 'Blocks/s', 'B fills/s', 'C fills/s', 'C/B fills/s', 'C/B verified p95', 'B / C finite test', 'B / C status'],
                   ([p['panel'], p['seed'], p['rate'], *(p[k] for k in ('B_tail_verified_fills_s','C_tail_verified_fills_s','C_over_B_tail_verified_fills_s','C_over_B_verified_p95_ms')), pass_pair(p), f"{p['B_status']} / {p['C_status']}"] for p in pairs if p['case'] == 'intact'))
+    text += ['', 'Finite-window throughput counts the prelude heights that verify during the tail. The trial CSV reports measured and prelude contributions separately. Bursts of work carried into the tail can raise measured throughput above the offer even when the backlog criterion fails.', '']
     text += ['', '## Descriptive pre-finality signal', '',
              'For each measured height we took the first local vote dispatch for the eventual canonical block across the four nodes. B uses the finalized application ID. C also requires the upstream block ID in the durable height marker. A single local dispatch provides an early timing signal. Quorum ordering and verified fills are measured separately. This post hoc measure conditions on the branch that eventually finalized.', '']
     text += table(['Panel','Offered blocks/s','Arm','Covered / offered heights','First vote p50 (ms)','First vote p95 (ms)','Third ordered p95 (ms)','Third verified p95 (ms)'],
