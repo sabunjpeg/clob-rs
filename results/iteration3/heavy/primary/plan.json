@@ -1,0 +1,314 @@
+{
+  "panel": "primary",
+  "order_seed": 3559,
+  "rate": 49.5,
+  "prelude": 16,
+  "measured_heights": 128,
+  "inputs": {
+    "811-144-32": {
+      "seed": 811,
+      "heights": 144,
+      "batch_size": 32,
+      "manifest_sha256": "ecf966064c0bee399ab6d0e53ffa3f54d565f9c92f8614e58896e33d05132e89",
+      "oracle_sha256": "9622a8ba9c73faa7546dcddd730c0ef7a50570fd9c4fa5bae0d895004bc1d0bc"
+    },
+    "809-144-32": {
+      "seed": 809,
+      "heights": 144,
+      "batch_size": 32,
+      "manifest_sha256": "c8f71adfc5162c69d02a6decaa2f594608cffcfedebe32a3959a80a2627d5875",
+      "oracle_sha256": "7f1745cdc17bfe6bfe72b086761326bb8c27efcf1a739ed8af34e162b273326e"
+    },
+    "809-144-1024": {
+      "seed": 809,
+      "heights": 144,
+      "batch_size": 1024,
+      "manifest_sha256": "0c9ff28dd9173ce3dbdee5acf873303502e60555286373293533fd0a615a188d",
+      "oracle_sha256": "3831e72cf5dff6eb71e3c63165442398b268688baeb51be7680f95836024f305"
+    },
+    "809-144-256": {
+      "seed": 809,
+      "heights": 144,
+      "batch_size": 256,
+      "manifest_sha256": "5ecba730d1d0846d7c567399f595e9f6d8be49afaeb1f84acab83688161508fc",
+      "oracle_sha256": "36d3c9d0ce6ad2148107820a121f771be1bf8f98c606006b9c689b741d46323a"
+    },
+    "821-144-32": {
+      "seed": 821,
+      "heights": 144,
+      "batch_size": 32,
+      "manifest_sha256": "ea591d1058bd7ce731dee7ad96c77ecf2bae62760b0ac3fb161b76c542792176",
+      "oracle_sha256": "32a6a01ff5d1dc12ec88774a1abc3f0477c78679a5dc6c641b81610637d97bd0"
+    },
+    "821-144-256": {
+      "seed": 821,
+      "heights": 144,
+      "batch_size": 256,
+      "manifest_sha256": "667401376d97daaccc81e33f2e9ad589d44f9a63d6d134d8912d0893c57ae79a",
+      "oracle_sha256": "28224aa46baa025a2683971f684778b85a55df664de6268a816e4b2bcec0e2a0"
+    },
+    "811-144-1024": {
+      "seed": 811,
+      "heights": 144,
+      "batch_size": 1024,
+      "manifest_sha256": "6eac94b861d2630b509441c8c83c35f73e34dab7b8ff52ae45bcba467ccd5cdd",
+      "oracle_sha256": "d603fa3fec8f9d29f26311bf92c9043bf61591cf6f659daa11cbe26e1a81ebd5"
+    },
+    "821-144-1024": {
+      "seed": 821,
+      "heights": 144,
+      "batch_size": 1024,
+      "manifest_sha256": "7a9d70639bca6f155f04e3910e4864e6ab855c79cc8befef9522d9e1ca46794f",
+      "oracle_sha256": "b1d1520f1638dd114b9e6c470726f96d365a323dc384f30a7740f85a4124a380"
+    },
+    "811-144-256": {
+      "seed": 811,
+      "heights": 144,
+      "batch_size": 256,
+      "manifest_sha256": "1627d157833c1f89d6f9134e825b7ff1e50e5bc373e3dce0c20e1f8b9dcba3d6",
+      "oracle_sha256": "f35aaeb6855df84d23bbf290551d3b3e92152fed533410ec5c496f7ef3b670df"
+    }
+  },
+  "trials": [
+    {
+      "key": "811-32-12-overlap",
+      "seed": 811,
+      "batch_size": 32,
+      "sleep_ms": 12,
+      "mode": "overlap",
+      "input": "811-144-32"
+    },
+    {
+      "key": "811-32-12-gated",
+      "seed": 811,
+      "batch_size": 32,
+      "sleep_ms": 12,
+      "mode": "gated",
+      "input": "811-144-32"
+    },
+    {
+      "key": "809-32-0-overlap",
+      "seed": 809,
+      "batch_size": 32,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "809-144-32"
+    },
+    {
+      "key": "809-32-0-gated",
+      "seed": 809,
+      "batch_size": 32,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "809-144-32"
+    },
+    {
+      "key": "809-1024-0-gated",
+      "seed": 809,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "809-144-1024"
+    },
+    {
+      "key": "809-1024-0-overlap",
+      "seed": 809,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "809-144-1024"
+    },
+    {
+      "key": "809-256-0-overlap",
+      "seed": 809,
+      "batch_size": 256,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "809-144-256"
+    },
+    {
+      "key": "809-256-0-gated",
+      "seed": 809,
+      "batch_size": 256,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "809-144-256"
+    },
+    {
+      "key": "809-32-30-overlap",
+      "seed": 809,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "overlap",
+      "input": "809-144-32"
+    },
+    {
+      "key": "809-32-30-gated",
+      "seed": 809,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "gated",
+      "input": "809-144-32"
+    },
+    {
+      "key": "821-32-30-gated",
+      "seed": 821,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "gated",
+      "input": "821-144-32"
+    },
+    {
+      "key": "821-32-30-overlap",
+      "seed": 821,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "overlap",
+      "input": "821-144-32"
+    },
+    {
+      "key": "821-32-0-overlap",
+      "seed": 821,
+      "batch_size": 32,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "821-144-32"
+    },
+    {
+      "key": "821-32-0-gated",
+      "seed": 821,
+      "batch_size": 32,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "821-144-32"
+    },
+    {
+      "key": "811-32-30-overlap",
+      "seed": 811,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "overlap",
+      "input": "811-144-32"
+    },
+    {
+      "key": "811-32-30-gated",
+      "seed": 811,
+      "batch_size": 32,
+      "sleep_ms": 30,
+      "mode": "gated",
+      "input": "811-144-32"
+    },
+    {
+      "key": "821-256-0-overlap",
+      "seed": 821,
+      "batch_size": 256,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "821-144-256"
+    },
+    {
+      "key": "821-256-0-gated",
+      "seed": 821,
+      "batch_size": 256,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "821-144-256"
+    },
+    {
+      "key": "811-1024-0-overlap",
+      "seed": 811,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "811-144-1024"
+    },
+    {
+      "key": "811-1024-0-gated",
+      "seed": 811,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "811-144-1024"
+    },
+    {
+      "key": "811-32-0-overlap",
+      "seed": 811,
+      "batch_size": 32,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "811-144-32"
+    },
+    {
+      "key": "811-32-0-gated",
+      "seed": 811,
+      "batch_size": 32,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "811-144-32"
+    },
+    {
+      "key": "821-1024-0-overlap",
+      "seed": 821,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "821-144-1024"
+    },
+    {
+      "key": "821-1024-0-gated",
+      "seed": 821,
+      "batch_size": 1024,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "821-144-1024"
+    },
+    {
+      "key": "811-256-0-gated",
+      "seed": 811,
+      "batch_size": 256,
+      "sleep_ms": 0,
+      "mode": "gated",
+      "input": "811-144-256"
+    },
+    {
+      "key": "811-256-0-overlap",
+      "seed": 811,
+      "batch_size": 256,
+      "sleep_ms": 0,
+      "mode": "overlap",
+      "input": "811-144-256"
+    },
+    {
+      "key": "821-32-12-gated",
+      "seed": 821,
+      "batch_size": 32,
+      "sleep_ms": 12,
+      "mode": "gated",
+      "input": "821-144-32"
+    },
+    {
+      "key": "821-32-12-overlap",
+      "seed": 821,
+      "batch_size": 32,
+      "sleep_ms": 12,
+      "mode": "overlap",
+      "input": "821-144-32"
+    },
+    {
+      "key": "809-32-12-gated",
+      "seed": 809,
+      "batch_size": 32,
+      "sleep_ms": 12,
+      "mode": "gated",
+      "input": "809-144-32"
+    },
+    {
+      "key": "809-32-12-overlap",
+      "seed": 809,
+      "batch_size": 32,
+      "sleep_ms": 12,
+      "mode": "overlap",
+      "input": "809-144-32"
+    }
+  ]
+}

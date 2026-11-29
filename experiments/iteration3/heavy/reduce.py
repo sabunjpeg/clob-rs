@@ -182,6 +182,7 @@ def draw(output, effects):
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
+    from matplotlib.ticker import NullFormatter, NullLocator
     fig, axes = plt.subplots(1, 2, figsize=(11,4.8), sharey=True, layout="constrained")
     conditions = [(32,0),(256,0),(1024,0),(32,12),(32,30)]
     labels = ["32 commands","256 commands","1,024 commands","32 + 12 ms sleep","32 + 30 ms sleep"]
@@ -197,6 +198,10 @@ def draw(output, effects):
                 ax.hlines(i+offset, min(vals), max(vals), color=color, lw=2)
                 ax.plot(point, i+offset, marker=marker, ms=6, color=color, label=panel.capitalize() if i==0 else None)
         ax.set(xscale="log", xlabel="Ratio favoring asynchronous above 1×", title=title)
+        ticks = [.6,1,2,5,10,25] if metric=="verified_p95_ms" else [1,1.25,1.5,2,2.5,3]
+        ax.set_xticks(ticks,[str(x) for x in ticks])
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_yticks(range(5), labels)
         ax.axhline(2.5,color="#bcc1c5",lw=.7)
         ax.grid(axis="x",alpha=.2)
