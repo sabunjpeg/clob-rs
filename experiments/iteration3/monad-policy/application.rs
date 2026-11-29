@@ -52,12 +52,18 @@ fn carrier(height: u64, body: &[u8], signer: &PrivateKeySigner) -> Result<TxEnve
     let tx = TxEip1559 {
         chain_id: 1337,
         nonce: height.checked_sub(1).context("carrier at genesis")?,
-        gas_limit: 2_000_000,
+        // All authorized bodies are canonical JSON. Using the all-nonzero EIP-7623
+        // floor also safely covers any byte sequence checked before decoding.
+        gas_limit: (21_000 + 40 * body.len() as u64).max(2_000_000),
         max_fee_per_gas: 1_000_000_000_000,
         to: TxKind::Call(Address::repeat_byte(0x42)),
         input: body.to_vec().into(),
         ..Default::default()
     };
+    ensure!(
+        tx.gas_limit <= monad_eth_block_policy::validation::TFM_MAX_GAS_LIMIT,
+        "carrier exceeds the pinned Monad transaction gas cap"
+    );
     let signature = signer.sign_hash_sync(&tx.signature_hash())?;
     Ok(tx.into_signed(signature).into())
 }
