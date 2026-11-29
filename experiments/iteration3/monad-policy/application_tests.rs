@@ -165,4 +165,17 @@ fn stock_validation_binds_the_signed_heavy_body_before_coherency() {
     check(&block).unwrap();
     check(&block).unwrap();
     app.vote_dispatch(block.get_id().0 .0).unwrap();
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    while app
+        .policy
+        .provider
+        .result(block.get_id().0 .0, 1, false)
+        .is_none()
+    {
+        assert!(
+            std::time::Instant::now() < deadline,
+            "native result never became available"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(1));
+    }
 }

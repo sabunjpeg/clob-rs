@@ -225,6 +225,10 @@ impl App {
     pub fn chain(&self) -> Chain {
         MockChainConfig::DEFAULT
     }
+    pub fn consensus_ready(&self) -> Result<()> {
+        self.policy.provider.consensus_ready()
+    }
+
     pub fn vote_dispatch(&self, id: [u8; 32]) -> Result<()> {
         self.policy.provider.vote_dispatch(id)
     }
