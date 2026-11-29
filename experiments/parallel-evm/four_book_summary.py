@@ -70,7 +70,7 @@ def main():
                                independent_median=replicated))
     for name,records in [('methods',methods),('ratios',ratios)]:
         with (args.out/f'{name}.csv').open('w',newline='') as f:
-            writer=csv.DictWriter(f,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
+            writer=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n");writer.writeheader();writer.writerows(records)
     fig,axes=plt.subplots(1,2,figsize=(9.5,4),layout='constrained')
     colors={'uniform':'#246a73','hot':'#a75430','shared':'#655491'}
     labels={'uniform':'Uniform','hot':'Hot market','shared':'Shared owners'}
