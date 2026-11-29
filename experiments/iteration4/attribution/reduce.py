@@ -237,10 +237,10 @@ def report(rows, pairs, probes, historical):
     for r in normal:
         group[r["panel"],r["condition"]].append(r)
     parts = ["# Vote pacing at an offered 4.92 blocks/s",
-             "Each trial used four validators on one cloud host, eight prelude blocks, 60 measured blocks, "
+             "Each 4.92 blocks/s trial used four validators on one cloud host, eight prelude blocks, 60 measured blocks, "
              "32 commands and 16 fills per nonempty block. The 4.92 blocks/s offer releases one block every 203.25 ms. "
              "B-stock and C-stock use their original release binaries. The C parameter controls share an experimental release binary. "
-             "Each condition has two primary seeds and one independent seed.",
+             "Each unprofiled condition at this offer has two primary seeds and one independent seed.",
              "## Verification latency and backlog",
              "The primary columns give the median of each trial-level measure across seeds 911 and 929. "
              "The independent columns give seed 1451. Verified p95 measures elapsed time from scheduled release "
@@ -323,7 +323,9 @@ def report(rows, pairs, probes, historical):
     if len(complete) != len(rows):
         parts.append(table(["Panel","Trial","Status","Error"],([r.get(k) for k in ("panel","trial","status","error")]
                             for r in rows if r["status"] != "complete")))
-    parts += ["![Individual seed latency, backlog and plateau probe observations](pacing-results.png)",
+    parts += ["The matched comparisons cover this host, workload and four-validator deployment. "
+              "The direct timing records and signed-stage reconstruction are needed to distinguish where time accumulated.",
+              "![Individual seed latency, backlog and plateau probe observations](pacing-results.png)",
               "[Same-seed contrasts](contrasts.csv) · [Trial-level data](trials.csv) · [H12–H40 per-height clocks](capacity-heights.csv)"]
     return "\n\n".join(parts) + "\n"
 
