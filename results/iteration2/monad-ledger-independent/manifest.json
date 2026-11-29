@@ -1,0 +1,47 @@
+{
+  "source": "1f669af1a21dd80cb4554a5d008b19ee8b641954",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "blake3_python": "1.0.8",
+  "rlp_python": "5.0.0",
+  "eth_account_python": "0.13.7",
+  "scope": "independently created upstream ledger and result cache in a new worktree; shared executable/dependency hashes in observations.json",
+  "full_driver_artifacts": [
+    {
+      "file": "hot-41.json.gz",
+      "primary_sha256": "4e149f3b92d2c7ddeb79154a16e98c97a2c6d0f2c62d22091a733096103cae5a",
+      "independent_sha256": "4e149f3b92d2c7ddeb79154a16e98c97a2c6d0f2c62d22091a733096103cae5a",
+      "bytes": 48753
+    },
+    {
+      "file": "observations.json",
+      "primary_sha256": "70032681cdc7c4c5242c7a0af951b7dc5e89194ed5b25b4be12314f3207548e3",
+      "independent_sha256": "70032681cdc7c4c5242c7a0af951b7dc5e89194ed5b25b4be12314f3207548e3",
+      "bytes": 7187
+    },
+    {
+      "file": "quic-347.json.gz",
+      "primary_sha256": "ad80af3b6f9fce0543e95eb0c04fe52d27a762e717d1d542a53101a3acc3bc35",
+      "independent_sha256": "ad80af3b6f9fce0543e95eb0c04fe52d27a762e717d1d542a53101a3acc3bc35",
+      "bytes": 24612
+    },
+    {
+      "file": "shared-41.json.gz",
+      "primary_sha256": "d378c0a6d37fa1e06366ff5d3dbdd4f0a3cae02b528b991809fa52924b08bef9",
+      "independent_sha256": "d378c0a6d37fa1e06366ff5d3dbdd4f0a3cae02b528b991809fa52924b08bef9",
+      "bytes": 51786
+    },
+    {
+      "file": "shared-collateral.json.gz",
+      "primary_sha256": "6279a0d07991c3f2325c098fa2ed90c08cb99ef73192dea5032ef2b6f4ebcdba",
+      "independent_sha256": "6279a0d07991c3f2325c098fa2ed90c08cb99ef73192dea5032ef2b6f4ebcdba",
+      "bytes": 10149
+    },
+    {
+      "file": "uniform-41.json.gz",
+      "primary_sha256": "ee155050ca35aa6ca8d1b5822eae30b331c9e735412d8de6f0710ca8388ae6c2",
+      "independent_sha256": "ee155050ca35aa6ca8d1b5822eae30b331c9e735412d8de6f0710ca8388ae6c2",
+      "bytes": 52381
+    }
+  ]
+}
