@@ -9,6 +9,12 @@ observable quorum clock, four public SQLite snapshots and the signing roster.
 The snapshots preserve the consecutive-view certificate witnesses. Private
 validator keys are discarded after each trial.
 
+The [figure](analysis/pipeline.png) shows individual primary seeds as small points,
+primary medians as connected circles and the independent repeat as hollow diamonds.
+The latency axis uses a logarithmic scale so the two lower-load comparisons remain
+visible alongside the overload measurements. [Rate table](analysis/rates.csv) ·
+[Paired contrasts](analysis/pairs.csv) · [All per-trial statistics](analysis/summary.json)
+
 ## Read the measurements
 
 Run these commands from the repository root on Linux. Python 3.11 or later

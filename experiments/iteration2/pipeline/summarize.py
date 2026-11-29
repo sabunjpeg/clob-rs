@@ -93,6 +93,10 @@ def render(archives, out):
             ax.set_ylabel(y_label)
             ax.grid(axis="y",alpha=.22)
             ax.spines[["top","right"]].set_visible(False)
+    for ax in axes:
+        ax.set_xticks(rates, [f"{v:,.1f}".rstrip("0").rstrip(".") for v in rates])
+    axes[1].set_yscale("log")
+    axes[1].set_ylabel("Time to verified finality, p95 (ms, log scale)")
     axes[0].plot([min(rates),max(rates)],[min(rates),max(rates)],"--",color="0.65",label="Offered rate")
     axes[0].legend(frameon=False,fontsize=8)
     fig.suptitle("Execution gating and delayed commitment on four local validators")
