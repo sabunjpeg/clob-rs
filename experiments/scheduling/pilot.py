@@ -38,7 +38,6 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=["check","measure"])
     p.add_argument("output", type=Path, help="fresh directory outside the checkout")
-    p.add_argument("--binary",type=Path, default=BIN)
     p.add_argument("--seed",type=int,choices=SEEDS,action="append")
     p.add_argument("--scenario",choices=SCENARIOS,action="append")
     args = p.parse_args()
@@ -46,7 +45,9 @@ def main():
     order = random.Random(ORDER_SEED)
     order.shuffle(cases)
     dest = args.output.resolve()
-    binary = args.binary.resolve()
+    binary = BIN
+    cargo = str(Path.home()/".cargo/bin/cargo")
+    subprocess.run([cargo,"build","--locked","--release","-j1","--manifest-path","experiments/scheduling/Cargo.toml"],cwd=ROOT,check=True)
     dirty = git("status","--porcelain")
     if args.mode == "measure" and dirty:
         raise SystemExit("freeze changes and build the clean measured revision first")

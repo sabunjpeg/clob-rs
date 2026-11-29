@@ -155,6 +155,9 @@ fn main() -> Result<(), Box<dyn Error>> {
                 .into(),
         );
     }
+    if args[1] == "measure" && cfg!(debug_assertions) {
+        return Err("measure requires a release build".into());
+    }
     let workers: usize = args[4].parse()?;
     if workers == 0
         || !["seq", "static", "occ", "dag", "dag-empty-hints"].contains(&args[3].as_str())
