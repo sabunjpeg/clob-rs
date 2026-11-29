@@ -43,3 +43,5 @@ At 38,800 commands/s, native met the criteria on each seed. The EVM met them on 
 ![Scheduled-to-completion batch latency for native and EVM replay](../results/evm/load/batch-latency.png)
 
 Both axes are logarithmic. The horizontal axis covers the range tested for each method. The colored lines connect medians across seeds, with individual seed outcomes and their full range plotted at each rate. The dashed line marks the 20 ms p95 gate. Other acceptance criteria concern completion and backlog.
+
+An independent rerun repeated all 21 cells and reconstructed queue and latency statistics from both sets of raw timestamps. At the shared 38,800 rate, the repeated native median p95 was 0.150 ms (3/3 seeds passed), and the EVM median was 40.934 ms (0/3 passed). At 22,800, one EVM seed passed in the repetition. Both methods again missed the criteria on every seed at their highest offered rate. At the intermediate native rates of 1,455,000 and 2,473,000, two of three seeds passed on repetition. These variations limit threshold estimates on the shared host. [Independent comparison and raw observations](../results/evm/load/reproduction/README.md)
