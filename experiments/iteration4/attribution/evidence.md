@@ -1,0 +1,37 @@
+# Restore and recheck the attribution study
+
+Run the commands below from the integrated checkout. Python 3.11 or later, a current Python tarfile implementation supporting the data extraction filter and the `zstd` executable are required. The output is a fresh directory with the four trial panels, generated inputs, separate sampler streams and independent signed reports. Its plan and archive identities must match all 30 declared trials. Each profile receives a per-file summary of validated sample intervals, CPU time and any incomplete final bytes. A partial final line stays in the public raw sidecar and is excluded from the interval counts.
+
+```bash
+study=results/iteration4/attribution
+driver=experiments/iteration4/attribution
+scratch=$(mktemp -d)
+python3 -B "$driver/evidence.py" restore "$study" "$scratch/restored"
+python3 -B "$driver/reduce.py" --raw "$scratch/restored" --audits "$scratch/restored/audits" \
+  --out "$scratch/analysis" --no-figures
+for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
+  cmp "$study/analysis/$name" "$scratch/analysis/$name"
+done
+```
+
+Both independent history verifiers use the actual signed block and application evidence. Build the locked B and C verifier executables and use a Python environment containing the pinned cryptographic decoders. The output contains one signed replay report per declared trial, keyed by panel and trial. The CI workflow checks all 30 decoded report objects and separately reproduces the unseen seed’s eight metrics records. [CI commands](../../../.github/workflows/attribution-evidence.yml)
+
+```bash
+python3 -m venv "$scratch/decoder"
+source "$scratch/decoder/bin/activate"
+pip install blake3==1.0.8 eth-account==0.13.7 coincurve==21.0.0
+cargo build --locked --release --manifest-path experiments/consensus/vote-check/Cargo.toml
+cargo build --locked --release --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml
+b=experiments/consensus/vote-check/target/release/clob-vote-check
+c=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+python -B "$driver/audit.py" "$scratch/restored" "$scratch/restored/inputs" "$scratch/rechecked" "$b" "$c"
+python -B experiments/iteration4/independent/panel.py "$scratch/restored" "$b" "$c" "$scratch/independent" --panel repeat
+```
+
+The original collector stages the four plans and exact fixture identities, independently calculated signed reports and all node sampler files. Public trial archives reuse the previous comparison’s whitelist and deterministic compressor. Each restored archive must match its recorded SHA-256, byte length and member count. Plans and signed reports have separate recorded hashes. The results directory may already contain analysis or other evidence. Packing requires fresh `raw` and `audits` subdirectories.
+
+```bash
+python -B "$driver/audit.py" /tmp/dsr4-attribution /tmp/dsr4-inputs /tmp/dsr4-audits "$b" "$c"
+python -B "$driver/evidence.py" pack /tmp/dsr4-attribution /tmp/dsr4-inputs \
+  /tmp/dsr4-profiles /tmp/dsr4-audits "$study"
+```

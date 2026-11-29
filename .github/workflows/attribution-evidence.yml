@@ -1,0 +1,62 @@
+name: Vote-pacing attribution evidence
+on:
+  push:
+    paths:
+      - '**/iteration4/**'
+      - 'experiments/iteration3/comparison/**'
+      - 'experiments/iteration3/c-audit/**'
+      - 'experiments/consensus/**'
+      - '.github/workflows/attribution-evidence.yml'
+  pull_request:
+    paths:
+      - '**/iteration4/**'
+      - 'experiments/iteration3/comparison/**'
+      - 'experiments/iteration3/c-audit/**'
+      - 'experiments/consensus/**'
+      - '.github/workflows/attribution-evidence.yml'
+
+jobs:
+  restore-reduce-and-verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore all 30 declared trials, inputs, profiles and signed reports
+        run: |
+          python3 -B experiments/iteration4/attribution/evidence.py restore \
+            results/iteration4/attribution "$RUNNER_TEMP/attribution"
+      - name: Reconstruct numerical results from the restored trials
+        run: |
+          scratch="$RUNNER_TEMP/attribution"
+          study=results/iteration4/attribution
+          python3 -B experiments/iteration4/attribution/reduce.py --raw "$scratch" --audits "$scratch/audits" \
+            --out "$RUNNER_TEMP/table-check" --no-figures
+          for name in trials.csv contrasts.csv capacity.csv capacity-heights.csv provisional-dispatch.csv stock-replication.csv summary.md; do
+            cmp "$study/analysis/$name" "$RUNNER_TEMP/table-check/$name"
+          done
+      - name: Recheck independent signed histories and the unseen-seed numerical result
+        run: |
+          python3 -m venv "$RUNNER_TEMP/attribution-decoder"
+          source "$RUNNER_TEMP/attribution-decoder/bin/activate"
+          pip install blake3==1.0.8 eth-account==0.13.7 coincurve==21.0.0
+          cargo build --locked --release --manifest-path experiments/consensus/vote-check/Cargo.toml
+          cargo build --locked --release --manifest-path experiments/iteration3/c-audit/bls/Cargo.toml
+          b=experiments/consensus/vote-check/target/release/clob-vote-check
+          c=experiments/iteration3/c-audit/bls/target/release/clob-monad-signatures
+          scratch="$RUNNER_TEMP/attribution"
+          python -B experiments/iteration4/attribution/audit.py "$scratch" "$scratch/inputs" "$RUNNER_TEMP/rechecked" "$b" "$c"
+          python -B experiments/iteration4/independent/panel.py "$scratch" "$b" "$c" "$RUNNER_TEMP/independent" --panel repeat
+          python - "$scratch/audits" "$RUNNER_TEMP/rechecked" "$RUNNER_TEMP/independent" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          def reports(folder):
+              return {p.relative_to(folder): json.loads(p.read_bytes()) for p in folder.glob("*/*.json")}
+
+          archived, replayed, independent = map(Path, sys.argv[1:])
+          truth = reports(archived)
+          assert len(truth) == 30 and reports(replayed) == truth
+          assert reports(independent) == {k: v for k, v in truth.items() if k.parts[0] == "repeat"}
+          published = Path("results/iteration4/attribution/independent/metrics.json")
+          assert json.loads((independent/"metrics.json").read_bytes()) == json.loads(published.read_bytes())
+          PY
