@@ -1,0 +1,149 @@
+{
+  "argv": [
+    "target/release/clob-rs-bench",
+    "--config",
+    "/tmp/tmpsxk0edmt/supplied.json"
+  ],
+  "command": [
+    "cargo",
+    "run",
+    "--release",
+    "--locked",
+    "-p",
+    "clob-rs-bench",
+    "--",
+    "--config",
+    "/tmp/tmpsxk0edmt/supplied.json"
+  ],
+  "config": {
+    "repetitions": 3,
+    "trace": "input.json",
+    "warmups": 1
+  },
+  "config_path": "/tmp/tmpsxk0edmt/supplied.json",
+  "config_sha256": "204e5ff1b32ef2fcf1c95b40643e4d8989dc670f719e7887ba20848787baa079",
+  "environment": {
+    "architecture": "x86_64",
+    "available_cpus": 4,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max_bytes": "17179869184",
+    "cpu_affinity": "0-4",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "executable_sha256": "7b2c00b42964d47f5e797a302c4d111989cd1da0ea35dc50304bfbc2765f6ec6",
+    "git_dirty": false,
+    "git_revision": "6d0bf88a46dfe9b89612c8e2e3a94cc4a7a4c4f1",
+    "host_memory_total": "18440100 kB",
+    "kernel": "Linux 6.18.57",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "profile": "release",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "source_sha256": "c748bb7d8af5a2238b2a46bb4f60be647f2f5832334814ba27a0136fcf3dae69"
+  },
+  "format_version": 2,
+  "latency_samples": 0,
+  "measurement": "sequential in-memory execute + ordered receipt collection; preallocated outer receipt vector; includes engine/fill allocations; no per-operation clock",
+  "panel": "native-sequential-component",
+  "run_id": "1795956383435022147-12303",
+  "seeds": [
+    {
+      "initial_state_sha256": "874ca25ba0d8522b0cc91d393c8e161a801d3b97ff5181aefc320f19ca115f14",
+      "initialization_ns": 185679,
+      "policy": "stable-cancels-first/v1",
+      "runs": [
+        {
+          "accepted_commands_per_second": 3702769.7828806886,
+          "attempted_commands_per_second": 3702769.7828806886,
+          "counts": {
+            "accepted_placements": 7000,
+            "attempted_commands": 10000,
+            "completed_commands": 10000,
+            "failed_cancellations": 0,
+            "filled_lots": 2000,
+            "fills": 2000,
+            "rejected_commands": 0,
+            "rejected_placements": 0,
+            "rejections_by_reason": {},
+            "submitted_gtc": 5000,
+            "submitted_ioc": 2000,
+            "successful_cancellations": 3000,
+            "successful_commands": 10000
+          },
+          "elapsed_ns": 2700681,
+          "final_resting_orders": 1460,
+          "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+          "initial_resting_orders": 256,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+          "repetition": 1,
+          "verification_ns": 1951147
+        },
+        {
+          "accepted_commands_per_second": 3677391.288039395,
+          "attempted_commands_per_second": 3677391.288039395,
+          "counts": {
+            "accepted_placements": 7000,
+            "attempted_commands": 10000,
+            "completed_commands": 10000,
+            "failed_cancellations": 0,
+            "filled_lots": 2000,
+            "fills": 2000,
+            "rejected_commands": 0,
+            "rejected_placements": 0,
+            "rejections_by_reason": {},
+            "submitted_gtc": 5000,
+            "submitted_ioc": 2000,
+            "successful_cancellations": 3000,
+            "successful_commands": 10000
+          },
+          "elapsed_ns": 2719319,
+          "final_resting_orders": 1460,
+          "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+          "initial_resting_orders": 256,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+          "repetition": 2,
+          "verification_ns": 1935304
+        },
+        {
+          "accepted_commands_per_second": 3731496.442018143,
+          "attempted_commands_per_second": 3731496.442018143,
+          "counts": {
+            "accepted_placements": 7000,
+            "attempted_commands": 10000,
+            "completed_commands": 10000,
+            "failed_cancellations": 0,
+            "filled_lots": 2000,
+            "fills": 2000,
+            "rejected_commands": 0,
+            "rejected_placements": 0,
+            "rejections_by_reason": {},
+            "submitted_gtc": 5000,
+            "submitted_ioc": 2000,
+            "successful_cancellations": 3000,
+            "successful_commands": 10000
+          },
+          "elapsed_ns": 2679890,
+          "final_resting_orders": 1460,
+          "final_state_sha256": "a0bc79cfc5dc108f4e8bd6e2750d622288ebc8069143cc07e8a0355224443c8e",
+          "initial_resting_orders": 256,
+          "post_run_invariants_passed": true,
+          "receipts_sha256": "7daafc889d8492319dbe92e1aade38471d3e0fa3f3e02906dde63fb0e12cf5c5",
+          "repetition": 3,
+          "verification_ns": 1938689
+        }
+      ],
+      "seed": 41,
+      "summary": {
+        "measured_repetitions": 3,
+        "pooled_accepted_commands_per_second": 3703754.0015975526,
+        "pooled_attempted_commands_per_second": 3703754.0015975526,
+        "total_elapsed_ns": 8099890
+      },
+      "trace": "trace-41.json",
+      "trace_sha256": "2c852f95dab6d6c90b8375e9cb9ba609797b219ccd0e41719cc5889301be4fa3",
+      "untimed_warmups": 1
+    }
+  ],
+  "status": "complete"
+}

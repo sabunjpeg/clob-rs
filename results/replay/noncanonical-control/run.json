@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "target/release/clob-rs-bench",
+    "--config",
+    "/tmp/tmpsxk0edmt/bad-config.json"
+  ],
+  "command": [
+    "cargo",
+    "run",
+    "--release",
+    "--locked",
+    "-p",
+    "clob-rs-bench",
+    "--",
+    "--config",
+    "/tmp/tmpsxk0edmt/bad-config.json"
+  ],
+  "config": {
+    "repetitions": 1,
+    "trace": "bad.json",
+    "warmups": 1
+  },
+  "config_path": "/tmp/tmpsxk0edmt/bad-config.json",
+  "config_sha256": "5330efac387faa4192309e2a324de63c327e2ad20d2e4160778cd65b7efc0000",
+  "environment": {
+    "architecture": "x86_64",
+    "available_cpus": 4,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max_bytes": "17179869184",
+    "cpu_affinity": "0-4",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "executable_sha256": "7b2c00b42964d47f5e797a302c4d111989cd1da0ea35dc50304bfbc2765f6ec6",
+    "git_dirty": false,
+    "git_revision": "6d0bf88a46dfe9b89612c8e2e3a94cc4a7a4c4f1",
+    "host_memory_total": "18440100 kB",
+    "kernel": "Linux 6.18.57",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "profile": "release",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "source_sha256": "c748bb7d8af5a2238b2a46bb4f60be647f2f5832334814ba27a0136fcf3dae69"
+  },
+  "error": "input differs from v1 canonical trace bytes",
+  "failed_seed": 0,
+  "format_version": 2,
+  "latency_samples": 0,
+  "measurement": "sequential in-memory execute + ordered receipt collection; preallocated outer receipt vector; includes engine/fill allocations; no per-operation clock",
+  "panel": "native-sequential-component",
+  "run_id": "1795956383860616075-12383",
+  "seeds": [],
+  "status": "failed"
+}

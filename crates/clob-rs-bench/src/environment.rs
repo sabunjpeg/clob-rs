@@ -57,6 +57,8 @@ pub fn metadata() -> Value {
         "rustc": output("rustc", &["-Vv"]),
         "cargo": output("cargo", &["-V"]),
         "profile": "release",
+        "executable_sha256": std::env::current_exe().ok().and_then(|p| fs::read(p).ok()).map(|bytes| digest_bytes(&bytes)),
+        "cpu_affinity": line("/proc/self/status", "Cpus_allowed_list:"),
         "os": line("/etc/os-release", "PRETTY_NAME=").map(|s| s.trim_matches('"').to_owned()),
         "kernel": output("uname", &["-sr"]),
         "architecture": std::env::consts::ARCH,

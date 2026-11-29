@@ -1,0 +1,55 @@
+{
+  "argv": [
+    "/workspace/clob-replay/target/release/clob-rs-bench",
+    "--config",
+    "/tmp/tmp2fkhwlfq/bad-config.json"
+  ],
+  "command": [
+    "cargo",
+    "run",
+    "--release",
+    "--locked",
+    "-p",
+    "clob-rs-bench",
+    "--",
+    "--config",
+    "/tmp/tmp2fkhwlfq/bad-config.json"
+  ],
+  "config": {
+    "repetitions": 1,
+    "trace": "bad.json",
+    "warmups": 1
+  },
+  "config_path": "/tmp/tmp2fkhwlfq/bad-config.json",
+  "config_sha256": "5330efac387faa4192309e2a324de63c327e2ad20d2e4160778cd65b7efc0000",
+  "environment": {
+    "architecture": "x86_64",
+    "available_cpus": 4,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max_bytes": "17179869184",
+    "cpu_affinity": "0-4",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "executable_sha256": "86b9b1040da595dd46dcb8c98fe7d500cbb36c7f82cbbbac3c7106976bc07280",
+    "git_dirty": false,
+    "git_revision": "9f1e54deb2e0fa38c8ede3b1041137298253b5b0",
+    "host_memory_total": "18440100 kB",
+    "kernel": "Linux 6.18.57",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "profile": "release",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "source_sha256": "8c79fb14a8fe94d6d5d5453d6535ff149086798ffd25f4cd65e417b386bef933"
+  },
+  "error": "EOF while parsing an object at line 1 column 717",
+  "format_version": 2,
+  "latency_samples": 0,
+  "measurement": "sequential in-memory execute + ordered receipt collection; preallocated outer receipt vector; includes engine/fill allocations; no per-operation clock",
+  "panel": "native-sequential-component",
+  "run_id": "1795956538553863220-26437",
+  "seeds": [],
+  "status": "failed",
+  "supplied_input": {
+    "trace": "supplied-input.json",
+    "trace_sha256": "573703bd18b882143431fedee6738d3ddb536957315fbb5e01f04771dd4e2143"
+  }
+}
