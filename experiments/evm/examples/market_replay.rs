@@ -14,7 +14,9 @@ fn bytecode(v: &Value) -> Result<Bytes> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [path] = args.as_slice() else { return Err("usage: market_replay ENVELOPE.json".into()); };
+    let [path] = args.as_slice() else {
+        return Err("usage: market_replay ENVELOPE.json".into());
+    };
     let input: Value = serde_json::from_slice(&fs::read(path)?)?;
     let mut evm = Evm::builder()
         .with_db(InMemoryDB::default())
@@ -23,10 +25,15 @@ fn main() -> Result<()> {
             tx.caller = Address::repeat_byte(1);
             tx.transact_to = TxKind::Create;
             tx.gas_limit = 30_000_000;
-        }).build();
+        })
+        .build();
     evm.context.evm.env.tx.data = bytecode(&input["creation"])?;
     let deploy = evm.transact_commit()?;
-    let ExecutionResult::Success { output: Output::Create(runtime, Some(address)), .. } = deploy else {
+    let ExecutionResult::Success {
+        output: Output::Create(runtime, Some(address)),
+        ..
+    } = deploy
+    else {
         return Err(format!("deployment failed: {deploy:?}").into());
     };
     if runtime != bytecode(&input["runtime"])? || runtime.is_empty() {
@@ -39,10 +46,18 @@ fn main() -> Result<()> {
         let mut rows = Vec::new();
         for encoded in group["calls"].as_array().ok_or("missing call data")? {
             evm.context.evm.env.tx.data = bytecode(encoded)?;
-            let result = if query { evm.transact()?.result } else { evm.transact_commit()? };
+            let result = if query {
+                evm.transact()?.result
+            } else {
+                evm.transact_commit()?
+            };
             let gas = result.gas_used();
             let row = match result {
-                ExecutionResult::Success {output: Output::Call(data), logs, ..} => {
+                ExecutionResult::Success {
+                    output: Output::Call(data),
+                    logs,
+                    ..
+                } => {
                     let mut fills = Vec::new();
                     for log in logs {
                         if log.address != address || log.data.topics() != [trade] {
@@ -52,7 +67,7 @@ fn main() -> Result<()> {
                     }
                     json!({"ok":true, "output":hex::encode(data), "logs":fills, "gas":gas})
                 }
-                ExecutionResult::Revert {output, ..} if !query => {
+                ExecutionResult::Revert { output, .. } if !query => {
                     json!({"ok":false, "output":hex::encode(output),"logs":[],"gas":gas})
                 }
                 _ => return Err(format!("unexpected execution result: {result:?}").into()),
