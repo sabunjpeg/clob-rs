@@ -1,0 +1,65 @@
+{
+  "base_research_revision": "85fd46c",
+  "runtime_source": "f194e89b4ed64805249efcae85f26c0c1b5b6627",
+  "pacing_overlay": "a5c8b24",
+  "qualifier_source": "15948a2d884cb26ec111a2ea3ad2ce16affc4b92",
+  "upstream_monad": "4d03eac861510cb0c09f80221e55b5ac430d09d0",
+  "execution_submodule": "833104bca023e02e7fa6fce0a47626c5b91c3372",
+  "staged_sources_sha256": {
+    "application.rs": "690aadae8774eb50dc233926d12aa340909ab1670894e73e5fcdfa6f5190ac15",
+    "application_tests.rs": "eae81ff0782cc4189d1886dafc93f45409090b318d1875f62e6a2b7dccc65b72",
+    "identity.rs": "30ff4ea758a14eb82ed826472e1f891d4244be78687c8db9972212357296fbac",
+    "ledger.rs": "43a54ac7f4e6fccf535b543c5de16e96ff0dadf34cfe3abf1af58c552ec93425",
+    "main.rs": "30f6ffa2c17b8537c9ae1126fe74bfe87f5fc4399075e9bdfa874ab0aa9f5115",
+    "network.rs": "8cd47e59830cd133fed6c5422fcc6a2eb18eda5ed40d06dbdb0974b1cf2e70fc",
+    "profile.rs": "e59b52e5e4cfcce5601850ee418173bbfa8022df0ecdd2856124f42f669d0757",
+    "provider.rs": "5e8e711ef3e7ff1bb0cd6cd1fc04fa9f13ca52f5dc051e55b731014fc4b057ba",
+    "reader.rs": "e954b1eea6fb4a12938ec0458a4e32c3b5becdc12a136e49dc47da4d2111aa12",
+    "vote_pace.rs": "a2f06c7177bbe8c589b5ba45172d5785d9001398a4c57bee3129350746d4c0a6",
+    "wal.rs": "c8d4bd9ffb37cf8e64c547ea51fa239a72560a166989effe20bb38aea0035878"
+  },
+  "staged_lock_sha256": "44cce6080a37547d40fc43be366941785dc5b7cc691d3d28cd9bea678fc49ca4",
+  "staged_package_manifest_sha256": "47aa785efac59ace430faeaa4f0d96fd323225652a6ae6d531c5997a846dbac5",
+  "compiler": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "binary: rustc",
+    "commit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+    "commit-date: 2026-07-14",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.97.1",
+    "LLVM version: 22.1.6"
+  ],
+  "build_argv": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--offline",
+    "--locked",
+    "--release",
+    "-j2",
+    "-p",
+    "clob-monad-harness"
+  ],
+  "profile": "upstream release, opt-level 3, thin LTO, debug symbols, panic=abort",
+  "profile_binary_sha256": "e2adc4c1ffa7f0aace1c15e29866324af982fa81a7a6852c323ac4d088238aeb",
+  "stock_binary_sha256": "13a435a09f4f6c9de4d94510447fb01c7bb62e55377460d7551c6cb3ca4516ba",
+  "native_library_sha256": "d2b914c4fa1eadccec859a27524b59e9882cb0ce26618959cf82924bd5065548",
+  "cloud_qualification": {
+    "vote_pace_ms": 100,
+    "pacemaker_delta_ms": 150,
+    "worker_delay_us": 75000,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586"
+  },
+  "artifacts_sha256": {
+    "audit.json": "3b37b5c71538dc6abd95586f759cf48223c732f430d83b640b3819f1e83a48af",
+    "profiles.tar.gz": "6d7030b72d37a20ffc437f59d281437c12fbeac2dd7528e39e7d13b42a7fb155",
+    "public.tar.gz": "7455c4b763d9e0b65e8f226d8c353eca1cf3c2b124b9851776a3e1853e1f450a",
+    "summary.json": "b93cfd852c9362408062f11b84dccf8afeb1a8ddb4b98e23d56e29436141777f"
+  }
+}
