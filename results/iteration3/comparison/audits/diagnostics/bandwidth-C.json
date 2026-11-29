@@ -1,0 +1,177 @@
+{
+  "roster_sha256": "5fb3e9382a651a50094da0cc6cdcfcb96af5153a7f9da4d0ff0fdb955949efe5",
+  "manifest_sha256": "2c439ace6495d950ef0259d1855112ef773a78312a09b2497907ea17f5360586",
+  "measurement": {
+    "status": "complete",
+    "case": "bandwidth",
+    "filled_heights": 18,
+    "all_four_verified": true
+  },
+  "required": 18,
+  "signatures": {
+    "vote": 84,
+    "qc": 24,
+    "round": 23,
+    "timeout": 4,
+    "tc_group": 1
+  },
+  "nodes": [
+    {
+      "node": 0,
+      "unique_fenced_vote_rounds": 21,
+      "input_events": 708,
+      "wal_frames": 736,
+      "signing_fences": 28,
+      "fenced_without_dispatch": 1,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 43,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Vote": 39,
+        "AdvanceRound": 13,
+        "Proposal": 5
+      },
+      "final_height": 21,
+      "native": {
+        "Genesis": 1,
+        "Admission": 22,
+        "Execution": 22,
+        "Finalization": 21
+      },
+      "events": {
+        "ordered": 21,
+        "executed": 22,
+        "verified": 18
+      },
+      "frontiers": {
+        "votes": 39,
+        "matched_fenced_votes": 39,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 22,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 1,
+      "unique_fenced_vote_rounds": 21,
+      "input_events": 711,
+      "wal_frames": 739,
+      "signing_fences": 28,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Proposal": 6,
+        "Vote": 39,
+        "AdvanceRound": 15
+      },
+      "final_height": 21,
+      "native": {
+        "Genesis": 1,
+        "Admission": 22,
+        "Execution": 22,
+        "Finalization": 21
+      },
+      "events": {
+        "ordered": 21,
+        "executed": 22,
+        "verified": 18
+      },
+      "frontiers": {
+        "votes": 39,
+        "matched_fenced_votes": 39,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 22,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 2,
+      "unique_fenced_vote_rounds": 21,
+      "input_events": 698,
+      "wal_frames": 726,
+      "signing_fences": 28,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 32,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Vote": 40,
+        "AdvanceRound": 15,
+        "Proposal": 6
+      },
+      "final_height": 21,
+      "native": {
+        "Genesis": 1,
+        "Admission": 22,
+        "Execution": 22,
+        "Finalization": 21
+      },
+      "events": {
+        "ordered": 21,
+        "executed": 22,
+        "verified": 18
+      },
+      "frontiers": {
+        "votes": 40,
+        "matched_fenced_votes": 40,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 22,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    },
+    {
+      "node": 3,
+      "unique_fenced_vote_rounds": 21,
+      "input_events": 703,
+      "wal_frames": 730,
+      "signing_fences": 27,
+      "fenced_without_dispatch": 0,
+      "nonfinal_headers_without_ledger_body": 0,
+      "recovered_nonfinal_bodies_from_local_proposals": 0,
+      "unfinished_protocol_trace_bytes": 0,
+      "unfinished_application_trace_bytes": 0,
+      "fenced_or_authenticated_dispatches": {
+        "Timeout": 1,
+        "Vote": 39,
+        "Proposal": 5,
+        "AdvanceRound": 15
+      },
+      "final_height": 21,
+      "native": {
+        "Genesis": 1,
+        "Admission": 22,
+        "Execution": 22,
+        "Finalization": 21
+      },
+      "events": {
+        "ordered": 21,
+        "executed": 22,
+        "verified": 18
+      },
+      "frontiers": {
+        "votes": 39,
+        "matched_fenced_votes": 39,
+        "votes_before_execution": 0,
+        "max_native_outstanding": 1,
+        "process_starts": 1
+      },
+      "local_headers": 22,
+      "carrier": "0xAAA3C0327909767637A9537DA9cEb2757b1B0DBE"
+    }
+  ],
+  "qualification": null
+}

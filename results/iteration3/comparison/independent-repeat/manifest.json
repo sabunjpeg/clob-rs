@@ -1,0 +1,23 @@
+{
+  "source": "ae6ceb69964bf93b4ed92fff5e895d0c1d3f96fd",
+  "b_script_sha256": "6fbbdc9da550087d124bc5ea27ec84807018103e4336eaa4ce33bbb71c64bbef",
+  "b_source": "ae6ceb69964bf93b4ed92fff5e895d0c1d3f96fd",
+  "b_checker_sha256": "0dd387ce2ff60eece99876d4939870b610cc6419406fcd90f8e10375b8c591a4",
+  "c_script_sha256": "e28e6d310a53b0e5a0a2beac9415d4d67406ce4936a4da8dad340b2e2accc3de",
+  "c_source": "4a751e3dd645cde80fa3fcb0d874f1e3c5feddfc",
+  "c_checker_sha256": "0945cc011bbdddf8b27fbda9c412083e6405ba05ccb6169cc872b267c682e985",
+  "requested": 8,
+  "verified": [
+    "937-4.92-C",
+    "937-4.92-B",
+    "937-3.28-C",
+    "937-3.28-B",
+    "947-3.28-C",
+    "947-3.28-B",
+    "937-1.97-B",
+    "937-1.97-C"
+  ],
+  "censored": [],
+  "audit_failures": [],
+  "status": "complete"
+}
