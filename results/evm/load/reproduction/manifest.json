@@ -1,0 +1,507 @@
+{
+  "issue": 17,
+  "source": "52b6d81f65ce29fc65cc35a9f4aeb664f893f6ab",
+  "status_before": "",
+  "command": [
+    "experiments/evm/open_loop.py",
+    "collect",
+    "experiments/evm/load-matrix.json",
+    "target/independent-full-load"
+  ],
+  "binary_sha256": "5004bee6500691c6eecb381379ad7bc63ce8a3231b8e0aa00797aae3b7fc519b",
+  "compiled_artifact_sha256": "e8965386b8bddd0761de090af1b2f691e958c602c6fe1e68cd895188d4757d70",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "affinity": [
+    0,
+    1
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cpu_quota": "400000 100000",
+  "memory_limit": "17179869184",
+  "clock": "std::time::Instant, same process",
+  "profile": "release",
+  "gas_fork": "Cancun",
+  "producer_threads": 1,
+  "service_threads": 1,
+  "plan": {
+    "phase": "finite cloud load sweep",
+    "commands": 131072,
+    "calibration_sha256": "ae7fcfbdd8964de877b22a9c8853fed1e372738a1edb8c201ead7420572f889e",
+    "pilot_commands_per_s": {
+      "evm": 45620.10641591498,
+      "native": 2909937.1004059287
+    },
+    "seeds": [
+      7,
+      41,
+      109
+    ],
+    "rate_levels": {
+      "evm": [
+        22800,
+        38800,
+        57000
+      ],
+      "native": [
+        38800,
+        1455000,
+        2473000,
+        3637000
+      ]
+    },
+    "order_seed": 20261129,
+    "criteria": {
+      "completion_by_horizon_min": 0.99,
+      "scheduled_p95_ns_max": 20000000,
+      "late_minus_early_mean_backlog_max_commands": 64,
+      "actual_admission_by_horizon_min": 0.99
+    },
+    "cells": [
+      {
+        "seed": 109,
+        "method": "evm",
+        "rate": 22800
+      },
+      {
+        "seed": 109,
+        "method": "native",
+        "rate": 38800
+      },
+      {
+        "seed": 109,
+        "method": "native",
+        "rate": 2473000
+      },
+      {
+        "seed": 41,
+        "method": "native",
+        "rate": 38800
+      },
+      {
+        "seed": 7,
+        "method": "native",
+        "rate": 3637000
+      },
+      {
+        "seed": 109,
+        "method": "native",
+        "rate": 1455000
+      },
+      {
+        "seed": 41,
+        "method": "evm",
+        "rate": 38800
+      },
+      {
+        "seed": 41,
+        "method": "evm",
+        "rate": 22800
+      },
+      {
+        "seed": 109,
+        "method": "evm",
+        "rate": 57000
+      },
+      {
+        "seed": 109,
+        "method": "native",
+        "rate": 3637000
+      },
+      {
+        "seed": 7,
+        "method": "native",
+        "rate": 38800
+      },
+      {
+        "seed": 7,
+        "method": "evm",
+        "rate": 57000
+      },
+      {
+        "seed": 109,
+        "method": "evm",
+        "rate": 38800
+      },
+      {
+        "seed": 41,
+        "method": "native",
+        "rate": 1455000
+      },
+      {
+        "seed": 7,
+        "method": "native",
+        "rate": 1455000
+      },
+      {
+        "seed": 41,
+        "method": "native",
+        "rate": 2473000
+      },
+      {
+        "seed": 7,
+        "method": "evm",
+        "rate": 38800
+      },
+      {
+        "seed": 7,
+        "method": "native",
+        "rate": 2473000
+      },
+      {
+        "seed": 41,
+        "method": "evm",
+        "rate": 57000
+      },
+      {
+        "seed": 41,
+        "method": "native",
+        "rate": 3637000
+      },
+      {
+        "seed": 7,
+        "method": "evm",
+        "rate": 22800
+      }
+    ]
+  },
+  "status": "complete",
+  "runs": [
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 22800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "evm",
+        "22800"
+      ],
+      "status": "complete",
+      "raw": "00-evm-109-22800.json.gz",
+      "raw_sha256": "d5a0ce51dff530f62eb99bc75ce0393799d1938bf341de0ef115bd6fccf330dd"
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 38800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "native",
+        "38800"
+      ],
+      "status": "complete",
+      "raw": "01-native-109-38800.json.gz",
+      "raw_sha256": "11e5a47bb67abd3792fa67528edd59c25cfd5aaa791b0af7694952e561445a87"
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 2473000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "native",
+        "2473000"
+      ],
+      "status": "complete",
+      "raw": "02-native-109-2473000.json.gz",
+      "raw_sha256": "78793f2b10f0e55192e16ce3e27bd2b29667f763de46ef00c0d2b59e80e21ac1"
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 38800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "native",
+        "38800"
+      ],
+      "status": "complete",
+      "raw": "03-native-41-38800.json.gz",
+      "raw_sha256": "cf524167007c903a7a15992adbcb4ab0b6430f8d7e11977a9d6d31401c08bd1b"
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 3637000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "native",
+        "3637000"
+      ],
+      "status": "complete",
+      "raw": "04-native-7-3637000.json.gz",
+      "raw_sha256": "f180eedb3d343a401f8299cd0622fad79a9e9c401089aae2c0e3a893c936f671"
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 1455000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "native",
+        "1455000"
+      ],
+      "status": "complete",
+      "raw": "05-native-109-1455000.json.gz",
+      "raw_sha256": "90b3fc8483788a90a910e95440ec42778e4fcb4476cac6a8a89bcd8b74f8419e"
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 38800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "evm",
+        "38800"
+      ],
+      "status": "complete",
+      "raw": "06-evm-41-38800.json.gz",
+      "raw_sha256": "571bfb9f451774370e7bc36ce70ce7b6007a551769d6d3ad0b50288116d919fc"
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 22800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "evm",
+        "22800"
+      ],
+      "status": "complete",
+      "raw": "07-evm-41-22800.json.gz",
+      "raw_sha256": "029b86a9cefd01f67c008c26029fe964ebca1c4197ae9f3ba2234593553a55bd"
+    },
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 57000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "evm",
+        "57000"
+      ],
+      "status": "complete",
+      "raw": "08-evm-109-57000.json.gz",
+      "raw_sha256": "1b056a28fd7c29c995a0609506dd53236f9736782f295b6081839ebb72a53a97"
+    },
+    {
+      "seed": 109,
+      "method": "native",
+      "rate": 3637000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "native",
+        "3637000"
+      ],
+      "status": "complete",
+      "raw": "09-native-109-3637000.json.gz",
+      "raw_sha256": "9a9431569b74178a46a60cfc8474f3d1c4a3e1f47a263dd71eca9436c51912e9"
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 38800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "native",
+        "38800"
+      ],
+      "status": "complete",
+      "raw": "10-native-7-38800.json.gz",
+      "raw_sha256": "817555b5b457d27a37d156696c60deb10de33c4077da4ce93667330c5f8757a8"
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 57000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "evm",
+        "57000"
+      ],
+      "status": "complete",
+      "raw": "11-evm-7-57000.json.gz",
+      "raw_sha256": "fe7b9d08f357940eb461da9aa1bbe717407d0efa72ea29f4076f90551117e535"
+    },
+    {
+      "seed": 109,
+      "method": "evm",
+      "rate": 38800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/c8cc25dc7e977bbcdf63f74eb1b92c4eb61d8fbde1c80278d21f512875f88401.json",
+        "evm",
+        "38800"
+      ],
+      "status": "complete",
+      "raw": "12-evm-109-38800.json.gz",
+      "raw_sha256": "3ddae9aacedc194bd0ee31c43acda19da25916c8fa0eeade0eaea9de69f312f9"
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 1455000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "native",
+        "1455000"
+      ],
+      "status": "complete",
+      "raw": "13-native-41-1455000.json.gz",
+      "raw_sha256": "28c54e2eed42dd1135b842de797fc29ad4ac986aea06abf411a4bbe72c4f4e97"
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 1455000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "native",
+        "1455000"
+      ],
+      "status": "complete",
+      "raw": "14-native-7-1455000.json.gz",
+      "raw_sha256": "d1b1bae09d388cfbb3bbeb9fb42cdaec17aacf8ea0373af9d8630bcbfaa2df13"
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 2473000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "native",
+        "2473000"
+      ],
+      "status": "complete",
+      "raw": "15-native-41-2473000.json.gz",
+      "raw_sha256": "3d932f1d7c048c9017dbd7849d4a4e0487cf0c50a80457eb9038be64a91a2471"
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 38800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "evm",
+        "38800"
+      ],
+      "status": "complete",
+      "raw": "16-evm-7-38800.json.gz",
+      "raw_sha256": "abffeeea7e4c65382a090fb23dda0e743028c0bba32d12d1a5447b7fe3f96752"
+    },
+    {
+      "seed": 7,
+      "method": "native",
+      "rate": 2473000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "native",
+        "2473000"
+      ],
+      "status": "complete",
+      "raw": "17-native-7-2473000.json.gz",
+      "raw_sha256": "1f6dd030c79449b2271e905ce429e1f22a07cb38263ee3f5870b1eca50152810"
+    },
+    {
+      "seed": 41,
+      "method": "evm",
+      "rate": 57000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "evm",
+        "57000"
+      ],
+      "status": "complete",
+      "raw": "18-evm-41-57000.json.gz",
+      "raw_sha256": "b05de51a6e8d2420f159cb08f0eedc33970ff93107e07b6a79cc79001db14228"
+    },
+    {
+      "seed": 41,
+      "method": "native",
+      "rate": 3637000,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/b6bee5753014fca725b79bf885fba3229fa33d019c6e8b39d105589a8f831acc.json",
+        "native",
+        "3637000"
+      ],
+      "status": "complete",
+      "raw": "19-native-41-3637000.json.gz",
+      "raw_sha256": "ab0c34a52ee108bb7a4d9bb676d898b1606d337d2a6f5d708aead4c5e1cecdf4"
+    },
+    {
+      "seed": 7,
+      "method": "evm",
+      "rate": 22800,
+      "command": [
+        "target/evm-build/release/clob-evm",
+        "load",
+        "target/evm-tools/compiled.json",
+        "target/evm-load-inputs/92ed2cf279621712e317624fdfa8fe858c9d545ff9d3b22f453f6b7a859b8877.json",
+        "evm",
+        "22800"
+      ],
+      "status": "complete",
+      "raw": "20-evm-7-22800.json.gz",
+      "raw_sha256": "be95520f6dea4ded78606f55ce5eaf8a9cddb1094892afa2979cd05d9ff658a6"
+    }
+  ]
+}
