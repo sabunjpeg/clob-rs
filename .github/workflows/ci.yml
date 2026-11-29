@@ -13,3 +13,5 @@ jobs:
       - run: cargo test --workspace --locked
       - name: Replay archived traces and verify digests
         run: python3 experiments/verify_examples.py
+      - name: Check generated and supplied trace replay against v1 evidence
+        run: python3 experiments/verify_timed_replay.py
