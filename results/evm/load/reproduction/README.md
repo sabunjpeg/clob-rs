@@ -24,3 +24,9 @@ cmp results/evm/load/reproduction/comparison.csv /tmp/clob-load-comparison.csv
 To rerun the measured program, check out the measured source, build with `experiments/evm/build.sh` and run `taskset -c 0,1 python3 experiments/evm/open_loop.py collect experiments/evm/load-matrix.json target/independent-full-load`. Use a fresh output directory and verify that CPUs 0,1 are available.
 
 [RQ1 execution](https://github.com/sabunjpeg/clob-rs/issues/17) · [Independent reproduction](https://github.com/sabunjpeg/clob-rs/issues/35)
+
+## Lower EVM offer
+
+After the original sweep, a separate matrix selected 11,400 commands/s, half of the original lowest EVM rate. The independent repeat at `bfc063e` retained the three seeds, fixed finite criteria, 131,072 commands per cell and the same CPU affinity. All three seeds met every criterion in both the first run and the independent repeat. Every command completed before the horizon. Median batch p95 across seeds was 2.797 ms initially and 3.052 ms on repetition. The exact input, initial state, final state, ordered receipts, EVM gas and counts agreed for each pair.
+
+The additional raw records, manifest and per-seed CSV are in [lower-reproduction](../lower-reproduction/). Apply the same comparison script to the original lower-offer directory and this independent directory. These observations apply to the finite input sequence and measured cloud host.
