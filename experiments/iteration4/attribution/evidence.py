@@ -145,12 +145,11 @@ def collect(data, inputs, profiles, audits, out):
         raw.rename(out/"raw")
 
 
-def extract(source, out):
+def restore_evidence(source, out):
     raw = source/"raw"
     inventory = read(raw/"inventory.json")
     if inventory["version"] != 1:
         raise ValueError("unsupported attribution inventory")
-    out.mkdir(parents=True, exist_ok=False)
     planned, names, docs = {}, set(), set()
     for group in PANELS:
         plan_path = f"raw/{group}/plan.json"
@@ -165,7 +164,8 @@ def extract(source, out):
     actual_archives = {p.relative_to(raw).as_posix() for p in raw.rglob("*.tar.zst")}
     if actual_archives != {f"{g}/{k}.tar.zst" for g,k in names}:
         raise ValueError("archive files differ from the complete planned inventory")
-    if docs != set(inventory["documents"]):
+    actual_audits = {p.relative_to(source).as_posix() for p in (source/"audits").rglob("*.json")}
+    if docs != set(inventory["documents"]) or actual_audits != {p for p in docs if p.startswith("audits/")}:
         raise ValueError("missing or surplus plan/report identity")
     for rel in sorted(docs):
         path = source/rel
@@ -189,6 +189,17 @@ def extract(source, out):
     profiles = {t["key"]:profile_streams(out/"profiles"/t["key"]) for t in planned["profile"]}
     if profiles != inventory["profiles"]:
         raise ValueError("restored sampling windows differ from collection")
+
+
+def extract(source, out):
+    if out.exists():
+        raise FileExistsError(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as temp:
+        stage = Path(temp)/"restored"
+        stage.mkdir()
+        restore_evidence(source, stage)
+        stage.rename(out)
 
 
 def main():
