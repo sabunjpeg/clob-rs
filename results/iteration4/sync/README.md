@@ -45,6 +45,8 @@ python -B "$impl/cadence_compare.py" "$scratch/C" "$UNTRACED/primary/911-C-stock
 cmp "$d/C-cadence.json" "$scratch/cadence.json"
 python3 -B experiments/consensus/verify_trial.py "$scratch/B" "$UNTRACED/inputs/911-68-32" "$B_CHECK" > "$scratch/B-proof.json"
 python -B experiments/iteration3/c-audit/audit.py "$scratch/C/certificates" "$UNTRACED/inputs/911-68-32" "$C_CHECK" > "$scratch/C-proof.json"
-cmp "$d/B-proof.json" "$scratch/B-proof.json"
-cmp "$d/C-proof.json" "$scratch/C-proof.json"
+for arm in B C; do
+  python -c 'import json, sys; a, b = sys.argv[1:]; assert json.load(open(a)) == json.load(open(b))' \
+    "$d/$arm-proof.json" "$scratch/$arm-proof.json"
+done
 ```

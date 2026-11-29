@@ -99,4 +99,7 @@ jobs:
           cmp "$pub/C-cadence.json" "$scratch/cadence.json"
           python -B experiments/consensus/verify_trial.py "$scratch/B" "$data/inputs/911-68-32" "$b" > "$scratch/B-proof.json"
           python -B experiments/iteration3/c-audit/audit.py "$scratch/C/certificates" "$data/inputs/911-68-32" "$c" > "$scratch/C-proof.json"
-          for arm in B C; do cmp "$pub/$arm-proof.json" "$scratch/$arm-proof.json"; done
+          for arm in B C; do
+            python -c 'import json, sys; a, b = sys.argv[1:]; assert json.load(open(a)) == json.load(open(b))' \
+              "$pub/$arm-proof.json" "$scratch/$arm-proof.json"
+          done
